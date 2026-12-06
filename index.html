@@ -1,0 +1,3622 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>文识通 — 离线读懂你的万份文档</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23040508'/%3E%3Cpath d='M9.5 6.5h9.5l5 5v14a2 2 0 0 1-2 2h-12.5a2 2 0 0 1-2-2v-17a2 2 0 0 1 2-2Z' fill='none' stroke='%23ffffff' stroke-width='1.9'/%3E%3Cpath d='M18.5 6.5v5.5h5.5' fill='none' stroke='%23ffffff' stroke-width='1.8'/%3E%3Cpath d='M12 16.5h8M12 20.5h5.5' stroke='%2336d67e' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <style>
+    html, body {
+      background: #040508 !important;
+      color: #ffffff;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg: #040508;
+      --card: rgba(20, 23, 32, 0.72);
+      --card-border: rgba(255, 255, 255, 0.11);
+      --card-border-hover: rgba(185, 171, 255, 0.34);
+      --ink: #f4f5f8;
+      --ink-2: rgba(255, 255, 255, 0.68);
+      --ink-3: rgba(255, 255, 255, 0.44);
+      --emerald: #36d67e;
+      --indigo: #818cf8;
+      --lavender: #b9abff;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+    }
+
+    body {
+      min-height: 100%;
+      overflow-x: clip;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; color: inherit; }
+
+    ::selection {
+      background: rgba(185, 171, 255, 0.28);
+      color: #ffffff;
+    }
+
+    :focus-visible {
+      outline: 2px solid rgba(185, 171, 255, 0.9);
+      outline-offset: 3px;
+    }
+
+    /* ── Sticky Floating Glass Nav (appears on scroll) ── */
+    .floating-nav {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-16px);
+      z-index: 50;
+      width: min(1040px, calc(100vw - 28px));
+      height: 52px;
+      padding: 0 18px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(13, 15, 22, 0.8);
+      backdrop-filter: blur(18px) saturate(1.2);
+      -webkit-backdrop-filter: blur(18px) saturate(1.2);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.26s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .floating-nav.is-visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .fnav-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 14.5px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .fnav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 13px;
+      color: var(--ink-2);
+    }
+
+    .fnav-links a {
+      transition: color 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .fnav-links a:hover {
+      color: #ffffff;
+    }
+
+    .fnav-cta {
+      height: 34px;
+      padding: 0 14px;
+      border-radius: 8px;
+      border: 0;
+      background: #ffffff;
+      color: #0b0d12;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.18s ease, transform 0.15s ease;
+    }
+
+    .fnav-cta:hover {
+      background: var(--emerald);
+    }
+
+    .fnav-cta:active {
+      transform: scale(0.97);
+    }
+
+    /* ── Section 1: 3D Physical Optical Glass Hero ── */
+    .hero-section {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      min-height: 680px;
+      overflow: hidden;
+      background: #040508;
+      user-select: none;
+    }
+
+    #webglStage {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    #domOverlay {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    .panel-proxy {
+      position: absolute;
+      top: 0;
+      left: 0;
+      transform-origin: center center;
+      pointer-events: none;
+    }
+
+    .hit-btn {
+      position: absolute;
+      pointer-events: auto;
+      cursor: pointer;
+      background: transparent;
+      border: 0;
+      border-radius: 8px;
+    }
+
+    /* Shattered 5-engine breakdown overlay inside Hero */
+    #termsView {
+      position: absolute;
+      inset: 0;
+      z-index: 6;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    #termsView.is-visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .terms-col {
+      width: min(38vw, 560px);
+      margin-left: 11vw;
+      color: #ffffff;
+    }
+
+    .terms-eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(185, 171, 255, 0.72);
+      margin-bottom: 10px;
+    }
+
+    .terms-title {
+      font-size: clamp(22px, 1.65vw, 30px);
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      margin-bottom: clamp(18px, 1.5vw, 26px);
+    }
+
+    .term-item {
+      font-size: clamp(13px, 0.86vw, 15px);
+      line-height: 1.72;
+      color: rgba(255, 255, 255, 0.64);
+      margin-bottom: clamp(12px, 1.05vw, 18px);
+    }
+
+    .term-item strong {
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .back-hit {
+      position: absolute;
+      left: 13.5%;
+      top: 16%;
+      width: 15%;
+      height: 12%;
+      z-index: 8;
+      cursor: pointer;
+      background: transparent;
+      border: 0;
+      border-radius: 14px;
+      display: none;
+    }
+
+    #termsView.is-visible .back-hit {
+      display: block;
+    }
+
+    .scroll-cue {
+      position: absolute;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 12;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      color: rgba(255, 255, 255, 0.74);
+      font-size: 12px;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      backdrop-filter: blur(10px);
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
+
+    .scroll-cue:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.28);
+      color: #ffffff;
+      transform: translateX(-50%) translateY(-1px);
+    }
+
+    /* Fallback Hero for reduced motion / no WebGL */
+    #fallbackHero {
+      display: none;
+      position: relative;
+      z-index: 10;
+      height: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 64px 28px;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+    }
+    .no-webgl #fallbackHero { display: flex; }
+    .no-webgl #webglStage, .no-webgl #domOverlay { display: none; }
+
+    /* ── Shared Section Layout (Sections 2–6) ── */
+    .section {
+      position: relative;
+      padding: 104px 28px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      background:
+        radial-gradient(65% 45% at 50% 0%, rgba(129, 140, 248, 0.055), transparent 72%),
+        #040508;
+    }
+
+    .container {
+      width: min(1160px, 100%);
+      margin: 0 auto;
+    }
+
+    .sec-head {
+      max-width: 920px;
+      margin-bottom: 44px;
+    }
+
+    .sec-eyebrow {
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--lavender);
+      margin-bottom: 12px;
+    }
+
+    .sec-title {
+      font-size: clamp(28px, 3.6vw, 46px);
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      color: #ffffff;
+      margin-bottom: 14px;
+      text-wrap: balance;
+    }
+
+    .sec-sub {
+      font-size: 15.5px;
+      color: var(--ink-2);
+      line-height: 1.65;
+      text-wrap: pretty;
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transition-delay: var(--rd, 0ms);
+    }
+
+    .reveal.is-in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Smoked-glass card surface */
+    .glass-box {
+      border-radius: 22px;
+      border: 1px solid var(--card-border);
+      background: linear-gradient(155deg, rgba(26, 29, 39, 0.72), rgba(13, 15, 22, 0.86));
+      box-shadow: 0 20px 56px -18px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      transition: border-color 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .glass-box:hover {
+      border-color: var(--card-border-hover);
+    }
+
+    /* ── Section 2: Interactive Mac App Workbench Mockup ── */
+    .wb-tabs {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 5px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.03);
+      margin-bottom: 24px;
+    }
+
+    .wb-tab {
+      border: 0;
+      border-radius: 10px;
+      padding: 8px 16px;
+      background: transparent;
+      color: var(--ink-2);
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .wb-tab:hover { color: #ffffff; }
+
+    .wb-tab.is-active {
+      background: rgba(255, 255, 255, 0.13);
+      color: #ffffff;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    }
+
+    .app-window {
+      border-radius: 22px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: linear-gradient(160deg, rgba(22, 25, 34, 0.92), rgba(11, 13, 19, 0.96));
+      box-shadow: 0 36px 96px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+    }
+
+    .app-titlebar {
+      height: 46px;
+      padding: 0 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.025);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .traffic-lights {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .tl {
+      width: 11px;
+      height: 11px;
+      border-radius: 999px;
+    }
+    .tl-r { background: #ff5f57; }
+    .tl-y { background: #febc2e; }
+    .tl-g { background: #28c840; }
+
+    .app-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(54, 214, 126, 0.12);
+      border: 1px solid rgba(54, 214, 126, 0.3);
+      color: #9bf3bf;
+      font-size: 11.5px;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--emerald);
+      box-shadow: 0 0 8px rgba(54, 214, 126, 0.7);
+    }
+
+    .app-body {
+      display: grid;
+      grid-template-columns: 224px 1fr;
+      min-height: 540px;
+    }
+
+    .app-sidebar {
+      border-right: 1px solid rgba(255, 255, 255, 0.07);
+      background: #0e1018;
+      padding: 14px 10px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .sb-brand-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 8px 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #ffffff;
+    }
+
+    .sb-brand-badge {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: linear-gradient(135deg, #6366f1, #4f46e5);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(99, 102, 241, 0.35);
+      flex-shrink: 0;
+    }
+
+    .sb-search-fake {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 0 2px 10px;
+      padding: 7px 10px;
+      border-radius: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.03);
+      font-size: 11.5px;
+      color: var(--ink-3);
+    }
+
+    .kbd-pill {
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      font-size: 10.5px;
+      color: var(--ink-3);
+      font-family: ui-monospace, SFMono-Regular, monospace;
+    }
+
+    .app-sb-group {
+      font-size: 10.5px;
+      color: var(--ink-3);
+      letter-spacing: 0.06em;
+      padding: 8px 10px 3px;
+    }
+
+    .app-sb-item {
+      border: 0;
+      width: 100%;
+      text-align: left;
+      padding: 7px 10px;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--ink-2);
+      font-size: 12.8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    .app-sb-item-l {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+
+    .app-sb-item:hover {
+      background: rgba(255, 255, 255, 0.04);
+      color: #ffffff;
+    }
+
+    .app-sb-item.is-active {
+      background: rgba(255, 255, 255, 0.095);
+      color: #ffffff;
+      font-weight: 500;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .app-main {
+      padding: 24px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: radial-gradient(60% 50% at 85% 0%, rgba(99, 102, 241, 0.055), transparent 70%);
+    }
+
+    .wb-pane { display: none; flex-direction: column; gap: 16px; }
+    .wb-pane.is-active { display: flex; animation: paneFadeIn 0.24s cubic-bezier(0.22, 1, 0.36, 1); }
+
+    @keyframes paneFadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Pane 0: App Home Replication */
+    .home-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .home-greet { font-size: 24px; font-weight: 600; letter-spacing: -0.02em; color: #ffffff; line-height: 1.2; }
+    .home-sub { font-size: 12.5px; color: var(--ink-3); margin-top: 4px; }
+
+    .home-actions { display: flex; align-items: center; gap: 9px; }
+    .home-btn-ghost {
+      padding: 7px 13px; border-radius: 9px; border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.04); color: #e2e8f0; font-size: 12.5px; cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+    .home-btn-ghost:hover { background: rgba(255, 255, 255, 0.09); border-color: rgba(255, 255, 255, 0.28); }
+
+    .home-btn-accent {
+      padding: 7px 14px; border-radius: 9px; border: 0;
+      background: linear-gradient(135deg, #6366f1, #4f46e5); color: #ffffff; font-size: 12.5px; font-weight: 500;
+      cursor: pointer; box-shadow: 0 6px 18px rgba(79, 70, 229, 0.32);
+      transition: transform 0.15s ease, filter 0.18s ease;
+    }
+    .home-btn-accent:hover { filter: brightness(1.08); }
+    .home-btn-accent:active { transform: scale(0.97); }
+
+    .home-lead-title { font-size: 15px; font-weight: 600; color: #f8fafc; }
+    .home-lead-desc { font-size: 12px; color: var(--ink-3); margin-top: 2px; }
+
+    .home-tool-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .home-tool-card {
+      text-align: left;
+      padding: 12px 12px 13px;
+      border-radius: 13px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.025);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .home-tool-card:hover {
+      border-color: rgba(129, 140, 248, 0.45);
+      background: rgba(129, 140, 248, 0.08);
+      transform: translateY(-2px);
+    }
+
+    .htc-top { display: flex; align-items: center; justify-content: space-between; }
+    .htc-icon {
+      width: 26px; height: 26px; border-radius: 7px;
+      background: rgba(255, 255, 255, 0.055);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      display: inline-flex; align-items: center; justify-content: center; color: #c7d2fe;
+    }
+    .htc-name { font-size: 12.8px; font-weight: 600; color: #f8fafc; }
+    .htc-desc { font-size: 11px; color: var(--ink-3); line-height: 1.4; }
+
+    .home-stat-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .home-stat-card {
+      padding: 13px 14px;
+      border-radius: 13px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.025);
+    }
+    .hsc-val { font-size: 22px; font-weight: 600; color: #ffffff; margin: 7px 0 2px; font-variant-numeric: tabular-nums; }
+    .hsc-title { font-size: 12px; color: #cbd5e1; font-weight: 500; }
+    .hsc-note { font-size: 10.5px; color: var(--ink-3); margin-top: 2px; }
+
+    .home-bottom-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 12px;
+    }
+
+    .home-panel {
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.022);
+      padding: 14px 16px;
+    }
+
+    .hp-head {
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 13px; font-weight: 600; color: #ffffff; margin-bottom: 11px;
+    }
+
+    .recent-chat-row {
+      width: 100%; text-align: left; border: 1px solid rgba(255, 255, 255, 0.06);
+      background: rgba(255, 255, 255, 0.025); border-radius: 10px; padding: 9px 11px;
+      margin-bottom: 8px; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      transition: border-color 0.18s ease, background 0.18s ease;
+    }
+    .recent-chat-row:hover { border-color: rgba(129, 140, 248, 0.35); background: rgba(129, 140, 248, 0.07); }
+
+    .engine-mini-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+    }
+
+    .engine-mini-card {
+      padding: 10px 11px; border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      background: rgba(255, 255, 255, 0.028);
+    }
+    .em-bar { height: 2px; border-radius: 2px; background: rgba(255, 255, 255, 0.08); margin-top: 7px; overflow: hidden; }
+    .em-bar > i { display: block; height: 100%; background: linear-gradient(90deg, #38bdf8, #36d67e); }
+
+    /* OCR, Img2Excel, Convert, Diff & 3D Pet Panes */
+    .split-pane { display: grid; grid-template-columns: 1fr 1.12fr; gap: 14px; }
+    .sub-card {
+      border-radius: 14px; border: 1px solid rgba(255, 255, 255, 0.09);
+      background: rgba(255, 255, 255, 0.028); padding: 15px;
+    }
+
+    .ocr-stage {
+      position: relative; border-radius: 12px; border: 1px solid rgba(34, 211, 238, 0.32);
+      background: linear-gradient(155deg, rgba(16, 22, 36, 0.92), rgba(9, 12, 20, 0.96));
+      padding: 18px; min-height: 230px; overflow: hidden;
+    }
+    .ocr-beam {
+      position: absolute; left: 0; right: 0; height: 2px; top: 14%;
+      background: linear-gradient(90deg, transparent, #22d3ee, #e0faff, #22d3ee, transparent);
+      box-shadow: 0 0 14px rgba(34, 211, 238, 0.85);
+      animation: ocrScan 2.6s ease-in-out infinite;
+    }
+    @keyframes ocrScan {
+      0%, 100% { top: 12%; opacity: 0.7; }
+      50% { top: 86%; opacity: 1; }
+    }
+
+    .excel-tbl { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 8px; }
+    .excel-tbl th, .excel-tbl td {
+      border: 1px solid rgba(255, 255, 255, 0.12); padding: 7px 9px; text-align: left;
+    }
+    .excel-tbl th { background: rgba(99, 102, 241, 0.16); color: #e0e7ff; font-weight: 600; }
+    .excel-tbl tr.total-row td { background: rgba(54, 214, 126, 0.09); color: #86efac; font-weight: 600; }
+
+    .conv-queue-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.025); margin-bottom: 8px;
+    }
+    .conv-prog { width: 130px; height: 6px; border-radius: 99px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
+    .conv-prog > span { display: block; height: 100%; width: 100%; background: linear-gradient(90deg, #818cf8, #36d67e); transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
+
+    .diff-del { background: rgba(248, 113, 113, 0.18); color: #fca5a5; text-decoration: line-through; padding: 1px 4px; border-radius: 4px; }
+    .diff-add { background: rgba(54, 214, 126, 0.18); color: #86efac; padding: 1px 4px; border-radius: 4px; font-weight: 500; }
+
+    /* 3D Pet Stage inside Workbench */
+    .pet-stage-wrap {
+      position: relative;
+      border-radius: 16px;
+      border: 1px solid rgba(129, 140, 248, 0.25);
+      background:
+        radial-gradient(circle at 50% 42%, rgba(99, 102, 241, 0.2), rgba(11, 14, 24, 0.94) 68%);
+      min-height: 310px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .pet-drop-chip {
+      position: absolute;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-40px);
+      opacity: 0;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(99, 102, 241, 0.92);
+      color: #ffffff;
+      font-size: 11.5px;
+      font-weight: 500;
+      box-shadow: 0 10px 24px rgba(79, 70, 229, 0.45);
+      pointer-events: none;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+    }
+    .pet-drop-chip.is-dropping { transform: translateX(-50%) translateY(36px); opacity: 1; }
+
+    .pet-speech {
+      position: absolute;
+      bottom: 14px;
+      left: 16px;
+      right: 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(14, 17, 26, 0.86);
+      backdrop-filter: blur(10px);
+      padding: 9px 13px;
+      font-size: 12px;
+      color: #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .pet-mood-btn {
+      width: 100%; text-align: left; border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.09); background: rgba(255, 255, 255, 0.03);
+      padding: 9px 12px; font-size: 12.5px; color: var(--ink-2); cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between;
+      transition: all 0.18s ease;
+    }
+    .pet-mood-btn:hover { border-color: rgba(185, 171, 255, 0.38); color: #ffffff; }
+    .pet-mood-btn.is-active {
+      background: rgba(99, 102, 241, 0.18);
+      border-color: rgba(129, 140, 248, 0.55);
+      color: #ffffff;
+      font-weight: 500;
+    }
+
+    .chat-chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .file-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 7px;
+      background: rgba(129, 140, 248, 0.14);
+      border: 1px solid rgba(129, 140, 248, 0.3);
+      font-size: 12px;
+      color: #c7d2fe;
+    }
+
+    .user-bubble {
+      align-self: flex-end;
+      max-width: 78%;
+      border-radius: 14px 14px 4px 14px;
+      background: linear-gradient(135deg, #4f46e5, #6366f1);
+      padding: 11px 16px;
+      font-size: 13.5px;
+      color: #ffffff;
+      box-shadow: 0 8px 24px rgba(79, 70, 229, 0.3);
+    }
+
+    .ai-bubble {
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.035);
+      padding: 16px 18px;
+      min-height: 152px;
+      font-size: 13.8px;
+      line-height: 1.75;
+      color: #edf0f7;
+    }
+
+    .stream-char {
+      display: inline;
+      animation: streamBlur 120ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes streamBlur {
+      0% { opacity: 0; filter: blur(6px); }
+      100% { opacity: 1; filter: blur(0); }
+    }
+
+    .cite-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .cite-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .cite-pill {
+      padding: 4px 10px;
+      border-radius: 7px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.04);
+      font-size: 11.5px;
+      color: var(--ink-2);
+    }
+
+    .replay-btn {
+      padding: 5px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(185, 171, 255, 0.3);
+      background: rgba(185, 171, 255, 0.09);
+      color: var(--lavender);
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .replay-btn:hover {
+      background: rgba(185, 171, 255, 0.18);
+    }
+
+    /* Invoice workbench mockup pane */
+    .inv-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.25fr;
+      gap: 16px;
+    }
+
+    .inv-list, .inv-detail {
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      background: rgba(255, 255, 255, 0.03);
+      padding: 14px;
+    }
+
+    .inv-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 10px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      margin-bottom: 6px;
+      border: 1px solid transparent;
+    }
+
+    .inv-row.is-sel {
+      background: rgba(129, 140, 248, 0.14);
+      border-color: rgba(129, 140, 248, 0.32);
+    }
+
+    .badge-ok {
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(54, 214, 126, 0.14);
+      color: #6ee7b7;
+      font-size: 11px;
+    }
+
+    .badge-warn {
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(251, 191, 36, 0.16);
+      color: #fcd34d;
+      font-size: 11px;
+    }
+
+    .kv-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .kv-cell {
+      padding: 9px 11px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .kv-k { font-size: 11px; color: var(--ink-3); }
+    .kv-v { font-size: 13px; color: #ffffff; font-weight: 500; margin-top: 2px; }
+
+    /* Knowledge base pane */
+    .kb-cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .kb-card {
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.035);
+      padding: 14px;
+    }
+
+    .kb-graph-box {
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      background: rgba(8, 10, 16, 0.72);
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    /* ── Section 3: Asymmetric 4-Card Bento Grid ── */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .bento-7 { grid-column: span 7; padding: 28px; display: flex; flex-direction: column; justify-content: space-between; min-height: 280px; }
+    .bento-5 { grid-column: span 5; padding: 28px; display: flex; flex-direction: column; justify-content: space-between; min-height: 280px; }
+
+    .bento-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--lavender);
+      margin-bottom: 12px;
+    }
+
+    .bento-title {
+      font-size: 21px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+      color: #ffffff;
+      text-wrap: balance;
+    }
+
+    .bento-desc {
+      font-size: 14px;
+      color: var(--ink-2);
+      line-height: 1.68;
+      text-wrap: pretty;
+    }
+
+    .bento-vis {
+      margin-top: 22px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.025);
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 12.5px;
+      color: var(--ink-2);
+    }
+
+    /* ── Section 4: Local-First Privacy Architecture ── */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+
+    .cmp-card {
+      padding: 28px;
+    }
+
+    .cmp-card.is-local {
+      border-color: rgba(54, 214, 126, 0.32);
+      background: linear-gradient(155deg, rgba(16, 36, 28, 0.45), rgba(12, 15, 21, 0.92));
+    }
+
+    .cmp-title {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .cmp-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 14px;
+      color: var(--ink-2);
+    }
+
+    .cmp-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      text-wrap: pretty;
+    }
+
+    .stat-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .stat-box {
+      padding: 22px 24px;
+      text-align: left;
+    }
+
+    .stat-num {
+      font-size: clamp(28px, 3vw, 40px);
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-label {
+      font-size: 13px;
+      color: var(--ink-2);
+      margin-top: 4px;
+      text-wrap: pretty;
+    }
+
+    /* ── Section 5: 4-Persona Workflows ── */
+    .wf-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .wf-pill {
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.03);
+      padding: 9px 18px;
+      font-size: 13.5px;
+      color: var(--ink-2);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .wf-pill.is-active {
+      background: #ffffff;
+      color: #0b0d12;
+      border-color: #ffffff;
+      font-weight: 600;
+    }
+
+    .wf-steps {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .wf-step {
+      padding: 24px;
+    }
+
+    .wf-num {
+      font-size: 11.5px;
+      letter-spacing: 0.16em;
+      color: var(--lavender);
+      margin-bottom: 10px;
+    }
+
+    .wf-step-title {
+      font-size: 17px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .wf-step-desc {
+      font-size: 13.5px;
+      color: var(--ink-2);
+      line-height: 1.65;
+      text-wrap: pretty;
+    }
+
+    /* ── Section 6: FAQ + Spotlight CTA Footer ── */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 72px;
+    }
+
+    .faq-item {
+      border-radius: 16px;
+      border: 1px solid var(--card-border);
+      background: rgba(20, 23, 32, 0.56);
+      overflow: hidden;
+    }
+
+    .faq-q {
+      width: 100%;
+      border: 0;
+      background: transparent;
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      text-align: left;
+      font-size: 15px;
+      font-weight: 500;
+      color: #ffffff;
+      cursor: pointer;
+    }
+
+    .faq-plus {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      color: var(--ink-3);
+      transition: transform 0.22s ease;
+    }
+
+    .faq-item.is-open .faq-plus {
+      transform: rotate(45deg);
+      color: var(--lavender);
+    }
+
+    .faq-a {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.28s ease;
+    }
+
+    .faq-item.is-open .faq-a {
+      max-height: 220px;
+    }
+
+    .faq-a-inner {
+      padding: 0 22px 18px;
+      font-size: 14px;
+      line-height: 1.7;
+      color: var(--ink-2);
+      text-wrap: pretty;
+    }
+
+    .cta-spotlight {
+      padding: 54px 32px;
+      text-align: center;
+      background:
+        radial-gradient(600px circle at 50% 0%, rgba(185, 171, 255, 0.14), transparent 72%),
+        linear-gradient(155deg, rgba(24, 27, 38, 0.85), rgba(11, 13, 19, 0.96));
+    }
+
+    .cta-title {
+      font-size: clamp(26px, 3.2vw, 42px);
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      margin-bottom: 14px;
+      text-wrap: balance;
+    }
+
+    .cta-sub {
+      max-width: 760px;
+      margin: 0 auto 28px;
+      font-size: 15px;
+      color: var(--ink-2);
+      text-wrap: pretty;
+    }
+
+    .cta-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn-primary-solid {
+      height: 46px;
+      padding: 0 24px;
+      border-radius: 10px;
+      border: 0;
+      background: #ffffff;
+      color: #0b0d12;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.16s ease;
+    }
+
+    .btn-primary-solid:hover { background: var(--emerald); }
+    .btn-primary-solid:active { transform: scale(0.97); }
+
+    .btn-secondary-glass {
+      height: 46px;
+      padding: 0 22px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.05);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-secondary-glass:hover {
+      border-color: rgba(255, 255, 255, 0.36);
+      background: rgba(255, 255, 255, 0.09);
+    }
+
+    .site-footer {
+      padding: 34px 28px 44px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 12.5px;
+      color: var(--ink-3);
+    }
+
+    .footer-inner {
+      width: min(1160px, 100%);
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* ── Download Modal ── */
+    .glass-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(4, 5, 8, 0.76);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.24s ease, visibility 0.24s ease;
+    }
+
+    .glass-modal.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .glass-modal-card {
+      width: min(640px, 100%);
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: linear-gradient(155deg, rgba(26, 28, 36, 0.96), rgba(11, 13, 18, 0.98));
+      padding: 24px 26px;
+      box-shadow: 0 32px 90px rgba(0, 0, 0, 0.78);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .modal-close {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--ink-2);
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .download-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin: 16px 0 20px;
+    }
+
+    .dl-spec {
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.04);
+      padding: 12px 14px;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 1120px) {
+      .home-tool-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .home-stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .home-bottom-grid, .split-pane { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 960px) {
+      .bento-7, .bento-5 { grid-column: span 12; min-height: auto; }
+      .compare-grid, .wf-steps, .stat-strip, .kb-cards, .inv-grid { grid-template-columns: 1fr; }
+      .app-body { grid-template-columns: 1fr; }
+      .app-sidebar { flex-direction: row; overflow-x: auto; border-right: 0; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+      .app-sb-group, .sb-brand-row, .sb-search-fake { display: none; }
+      .terms-col { width: 100%; margin-left: 0; margin-top: 64px; }
+      .back-hit { left: 20px; top: 18px; width: 148px; height: 46px; }
+      .download-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 600px) {
+      .home-tool-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 720px) {
+      .fnav-links { display: none; }
+      .section { padding: 72px 18px; }
+      .app-main { padding: 18px; }
+      .scroll-cue { bottom: 6px; font-size: 11px; padding: 5px 12px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+      .stream-char { animation: none !important; filter: none !important; }
+    }
+  </style>
+</head>
+<body style="background:#040508;color:#fff">
+
+  <!-- Sticky Floating Nav (visible after scrolling past Hero) -->
+  <header class="floating-nav" id="floatingNav" aria-label="快速导航">
+    <a href="#hero" class="fnav-brand">
+      <svg width="20" height="20" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <rect x="2" y="2" width="28" height="28" rx="7" stroke="rgba(255,255,255,0.85)" stroke-width="1.8"/>
+        <rect x="9" y="11" width="12" height="3.2" rx="1.6" fill="#36d67e"/>
+        <rect x="9" y="17.5" width="8.5" height="3.2" rx="1.6" fill="#ffffff"/>
+      </svg>
+      <span>文识通</span>
+    </a>
+    <nav class="fnav-links">
+      <a href="#workbench">交互工作台</a>
+      <a href="#features">核心能力</a>
+      <a href="#privacy">隐私架构</a>
+      <a href="#workflows">使用场景</a>
+      <a href="#faq">常见问题</a>
+    </nav>
+    <button type="button" class="fnav-cta" data-open-download>获取 macOS 版</button>
+  </header>
+
+  <!-- ══ SECTION 1: 3D Physical Optical Glass Hero ══ -->
+  <section class="hero-section" id="hero">
+    <canvas id="webglStage" aria-label="文识通光学玻璃 3D 主视觉"></canvas>
+
+    <div id="domOverlay">
+      <div class="panel-proxy" id="panelProxy">
+        <button type="button" class="hit-btn" id="btnNavWb" title="交互工作台"></button>
+        <button type="button" class="hit-btn" id="btnNavFeat" title="核心能力"></button>
+        <button type="button" class="hit-btn" id="btnNavPriv" title="隐私架构"></button>
+        <button type="button" class="hit-btn" id="btnNavFlow" title="使用场景"></button>
+        <button type="button" class="hit-btn" id="btnNavFaq" title="常见问题"></button>
+        <button type="button" class="hit-btn" id="btnPrimary" title="获取 macOS 版"></button>
+        <button type="button" class="hit-btn" id="btnShatter" title="探索五大引擎 →"></button>
+      </div>
+    </div>
+
+    <div id="termsView" aria-live="polite">
+      <button type="button" class="back-hit" id="btnBack" aria-label="返回主玻璃视图"></button>
+      <div class="terms-col">
+        <div class="terms-eyebrow">LOCAL ARCHITECTURE · FIVE ENGINES</div>
+        <h2 class="terms-title">端侧文档智能，拆解于五大引擎。</h2>
+        <p class="term-item"><strong>端侧 MLX 推理</strong> — 原生驱动 Apple Silicon 统一内存，本地大模型毫秒响应，流式逐字清晰呈现，上下文绝不离开设备。</p>
+        <p class="term-item"><strong>混合语义知识库</strong> — 融合 BM25 精准检索与密集向量召回，跨多库自动追溯引用来源，并生成知识图谱与思维导图。</p>
+        <p class="term-item"><strong>光学 OCR 与票据核验</strong> — 全局快捷键框选截图识字、复杂表格还原 .xlsx、财务发票批量抽取及价税勾稽查重一步完成。</p>
+        <p class="term-item"><strong>全格式离线互转</strong> — 内置 Word、PDF、PPTX、Excel、Markdown、图片 40+ 组合转换通道与跨文档智能差异对比。</p>
+        <p class="term-item"><strong>隐私脱敏盾与 3D 伴侣</strong> — 外呼与检索前自动识别脱敏敏感字段，搭配常驻桌面 3D 伴侣拖拽投递与文件夹热监听。</p>
+      </div>
+    </div>
+
+    <a href="#workbench" class="scroll-cue" id="scrollCue">向下探索交互工作台 ↓</a>
+
+    <div id="fallbackHero">
+      <div style="font-size:11.5px;letter-spacing:0.2em;color:var(--lavender);margin-bottom:14px;">APPLE SILICON · 本地离线文档 AI</div>
+      <h1 style="font-size:clamp(38px,7vw,68px);font-weight:600;letter-spacing:-0.04em;line-height:1.06;margin-bottom:18px;">文识通<br />离线读懂你的万份文档。</h1>
+      <p style="font-size:16px;color:var(--ink-2);max-width:520px;line-height:1.65;margin-bottom:26px;">本地 MLX 大模型、混合语义知识库、光学 OCR 与票据核验。识读、检索、整理，全链路留驻你的 Mac —— 零云端上传。</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;">
+        <button type="button" class="btn-primary-solid" data-open-download>获取 macOS 版</button>
+        <a href="#workbench" class="btn-secondary-glass" style="display:inline-flex;align-items:center;">探索产品工作台 ↓</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ SECTION 2: Interactive Mac Workbench Mockup (9 Full Local Modules) ══ -->
+  <section class="section" id="workbench">
+    <div class="container">
+      <div class="sec-head reveal">
+        <div class="sec-eyebrow">PRODUCT WORKBENCH</div>
+        <h2 class="sec-title">打开即用的端侧文档工作台。</h2>
+        <p class="sec-sub">告别网页网盘与在线工具来回上传，点击下方模块即可体验文识通全套端侧工作流。</p>
+      </div>
+
+      <div class="wb-tabs reveal" style="--rd:80ms">
+        <button type="button" class="wb-tab is-active" data-wb="home">工作台首页</button>
+        <button type="button" class="wb-tab" data-wb="chat">智能问答</button>
+        <button type="button" class="wb-tab" data-wb="ocr">截图 OCR</button>
+        <button type="button" class="wb-tab" data-wb="invoice">发票票据</button>
+        <button type="button" class="wb-tab" data-wb="img2xls">图片转 Excel</button>
+        <button type="button" class="wb-tab" data-wb="convert">格式转换</button>
+        <button type="button" class="wb-tab" data-wb="diff">文档对比</button>
+        <button type="button" class="wb-tab" data-wb="kb">全部知识库</button>
+        <button type="button" class="wb-tab" data-wb="pet">3D 桌宠</button>
+      </div>
+
+      <div class="app-window reveal" style="--rd:140ms">
+        <div class="app-titlebar">
+          <div class="traffic-lights" aria-hidden="true">
+            <span class="tl tl-r"></span>
+            <span class="tl tl-y"></span>
+            <span class="tl tl-g"></span>
+          </div>
+          <div style="font-size:12.5px;color:var(--ink-2);">文识通 · Apple Silicon 本地端侧中枢</div>
+          <div class="app-status-pill">
+            <span class="status-dot"></span>
+            <span>MLX 本地离线就绪 · 0 字节上传</span>
+          </div>
+        </div>
+
+        <div class="app-body">
+          <aside class="app-sidebar">
+            <div class="sb-brand-row">
+              <span class="sb-brand-badge" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="13" y2="17"/></svg>
+              </span>
+              <span>文识通</span>
+            </div>
+            <div class="sb-search-fake" aria-hidden="true">
+              <span>快速搜索或跳转...</span>
+              <span class="kbd-pill">⌘K</span>
+            </div>
+
+            <div class="app-sb-group">工作台</div>
+            <button type="button" class="app-sb-item is-active" data-wb="home">
+              <span class="app-sb-item-l"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>首页</span></span>
+            </button>
+            <button type="button" class="app-sb-item" data-wb="chat">
+              <span class="app-sb-item-l"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>智能问答</span></span>
+              <span class="kbd-pill">⌘N</span>
+            </button>
+            <button type="button" class="app-sb-item" data-wb="ocr">
+              <span class="app-sb-item-l"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 8V5h3M17 5h3v3M20 16v3h-3M7 19H4v-3"/><rect x="8" y="8" width="8" height="8" rx="1"/></svg><span>截图 OCR</span></span>
+            </button>
+            <button type="button" class="app-sb-item" data-wb="invoice">
+              <span class="app-sb-item-l"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 2v20l3-2 3 2 3-2 3 2 4-2V2l-4 2-3-2-3 2-3-2-3 2Z"/><path d="M8 9h8M8 13h5"/></svg><span>发票票据</span></span>
+            </button>
+            <button type="button" class="app-sb-item" data-wb="img2xls">
+              <span class="app-sb-item-l"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg><span>图片转 Excel</span></span>
+            </button>
+            <button type="button" class="app-sb-item" data-wb="convert">
+              <span class="app-sb-item-l"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 16V4m0 0L3 8m4-4 4 4M17 8v12m0 0 4-4m-4 4-4-4"/></svg><span>格式转换</span></span>
+            </button>
+            <button type="button" class="app-sb-item" data-wb="diff">
+              <span class="app-sb-item-l"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M6 8.5v7a2 2 0 0 0 2 2h7.5"/></svg><span>文档对比</span></span>
+            </button>
+
+            <div class="app-sb-group">知识库</div>
+            <button type="button" class="app-sb-item" data-wb="kb">
+              <span class="app-sb-item-l"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span>全部知识库</span></span>
+            </button>
+
+            <div class="app-sb-group">桌面伴侣</div>
+            <button type="button" class="app-sb-item" data-wb="pet">
+              <span class="app-sb-item-l"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="7"/><circle cx="9.5" cy="11" r="1" fill="currentColor"/><circle cx="14.5" cy="11" r="1" fill="currentColor"/><path d="M8 5.5 12 3l4 2.5"/></svg><span>3D 桌宠「小识」</span></span>
+            </button>
+          </aside>
+
+          <div class="app-main">
+            <!-- Pane 0: App Home (Faithful Interactive Recreation) -->
+            <div class="wb-pane is-active" id="pane-home">
+              <div class="home-header">
+                <div>
+                  <div class="home-greet">晚上好</div>
+                  <div class="home-sub">文识通已就绪 · 本地 MLX 模型离线运行 · 零数据外泄</div>
+                </div>
+                <div class="home-actions">
+                  <button type="button" class="home-btn-ghost" data-wb="kb">导入文档</button>
+                  <button type="button" class="home-btn-accent" data-wb="chat">+ 新建会话</button>
+                </div>
+              </div>
+
+              <div>
+                <div class="home-lead-title">从一段文字、一个截图或一份 PDF 开始</div>
+                <div class="home-lead-desc">所有处理均在本地完成。按 ⌘⇧2 随时截图识字，按 ⌘K 快速检索全库与切换工具。</div>
+              </div>
+
+              <div class="home-tool-grid">
+                <button type="button" class="home-tool-card" data-wb="ocr">
+                  <div class="htc-top"><span class="htc-icon">⌖</span><span class="kbd-pill">⌘⇧2</span></div>
+                  <div class="htc-name">截图 OCR</div>
+                  <div class="htc-desc">框选识字与翻译</div>
+                </button>
+                <button type="button" class="home-tool-card" data-wb="chat">
+                  <div class="htc-top"><span class="htc-icon">💬</span><span class="kbd-pill">⌘N</span></div>
+                  <div class="htc-name">智能问答</div>
+                  <div class="htc-desc">端侧模型 + 检索</div>
+                </button>
+                <button type="button" class="home-tool-card" data-wb="invoice">
+                  <div class="htc-top"><span class="htc-icon">🧾</span></div>
+                  <div class="htc-name">识别发票</div>
+                  <div class="htc-desc">批量抽表与核验</div>
+                </button>
+                <button type="button" class="home-tool-card" data-wb="img2xls">
+                  <div class="htc-top"><span class="htc-icon">⊞</span></div>
+                  <div class="htc-name">图片转 Excel</div>
+                  <div class="htc-desc">表线与合并还原</div>
+                </button>
+                <button type="button" class="home-tool-card" data-wb="convert">
+                  <div class="htc-top"><span class="htc-icon">⇄</span></div>
+                  <div class="htc-name">格式转换</div>
+                  <div class="htc-desc">多格式本地批转</div>
+                </button>
+                <button type="button" class="home-tool-card" data-wb="diff">
+                  <div class="htc-top"><span class="htc-icon">⌥</span></div>
+                  <div class="htc-name">文档对比</div>
+                  <div class="htc-desc">双版条款级差异</div>
+                </button>
+              </div>
+
+              <div class="home-stat-grid">
+                <div class="home-stat-card">
+                  <div class="htc-icon" style="color:#a5b4fc;">▤</div>
+                  <div class="hsc-val">81</div>
+                  <div class="hsc-title">知识库文档</div>
+                  <div class="hsc-note">2,460 个分块 · SQLite WAL</div>
+                </div>
+                <div class="home-stat-card">
+                  <div class="htc-icon" style="color:#7dd3fc;">💬</div>
+                  <div class="hsc-val">14</div>
+                  <div class="hsc-title">对话记录</div>
+                  <div class="hsc-note">端侧持久化留存本机</div>
+                </div>
+                <div class="home-stat-card">
+                  <div class="htc-icon" style="color:#36d67e;">⚡</div>
+                  <div class="hsc-val">在线</div>
+                  <div class="hsc-title">本地引擎</div>
+                  <div class="hsc-note">OCR · LLM · Embed · MLX</div>
+                </div>
+                <div class="home-stat-card">
+                  <div class="htc-icon" style="color:#fbbf24;">🛡</div>
+                  <div class="hsc-val">0</div>
+                  <div class="hsc-title">数据外泄</div>
+                  <div class="hsc-note">全程离线，不出本机</div>
+                </div>
+              </div>
+
+              <div class="home-bottom-grid">
+                <div class="home-panel">
+                  <div class="hp-head">
+                    <span>最近对话</span>
+                    <button type="button" style="border:0;background:transparent;color:#818cf8;font-size:11.5px;cursor:pointer;" data-wb="chat">进入问答 →</button>
+                  </div>
+                  <button type="button" class="recent-chat-row" data-wb="chat">
+                    <div>
+                      <div style="font-size:12.5px;color:#fff;font-weight:500;">供应商协议与补充条款违约金比对</div>
+                      <div style="font-size:11px;color:var(--ink-3);margin-top:2px;">已关联 2 份文档 · 原文页码溯源</div>
+                    </div>
+                    <span class="badge-ok">流式</span>
+                  </button>
+                  <button type="button" class="recent-chat-row" style="margin-bottom:0;" data-wb="kb">
+                    <div>
+                      <div style="font-size:12.5px;color:#fff;font-weight:500;">论文精读库 · 多方法实验对比梳理</div>
+                      <div style="font-size:11px;color:var(--ink-3);margin-top:2px;">混合召回 Top-8 分块 · 支持导出综述</div>
+                    </div>
+                    <span class="cite-pill">38 篇</span>
+                  </button>
+                </div>
+
+                <div class="home-panel">
+                  <div class="hp-head">
+                    <span>引擎状态</span>
+                    <span class="badge-ok">● 全部就绪</span>
+                  </div>
+                  <div class="engine-mini-grid">
+                    <div class="engine-mini-card">
+                      <div style="font-size:11px;color:var(--ink-3);">OCR 文字识别</div>
+                      <div style="font-size:15px;font-weight:600;color:#fff;margin-top:2px;">RapidOCR</div>
+                      <div style="font-size:10.5px;color:var(--ink-3);">本地光学推理</div>
+                      <div class="em-bar"><i style="width:100%;"></i></div>
+                    </div>
+                    <div class="engine-mini-card">
+                      <div style="font-size:11px;color:var(--ink-3);">大语言模型</div>
+                      <div style="font-size:15px;font-weight:600;color:#fff;margin-top:2px;">51.4 <span style="font-size:11px;font-weight:400;color:var(--ink-2);">tok/s</span></div>
+                      <div style="font-size:10.5px;color:var(--ink-3);">Apple Silicon 实测解码</div>
+                      <div class="em-bar"><i style="width:82%;"></i></div>
+                    </div>
+                    <div class="engine-mini-card">
+                      <div style="font-size:11px;color:var(--ink-3);">嵌入向量模型</div>
+                      <div style="font-size:15px;font-weight:600;color:#fff;margin-top:2px;">1024 dim</div>
+                      <div style="font-size:10.5px;color:var(--ink-3);">本地混合向量召回</div>
+                      <div class="em-bar"><i style="width:94%;"></i></div>
+                    </div>
+                    <div class="engine-mini-card">
+                      <div style="font-size:11px;color:var(--ink-3);">推理内存占用</div>
+                      <div style="font-size:15px;font-weight:600;color:#fff;margin-top:2px;">99 MB</div>
+                      <div style="font-size:10.5px;color:var(--ink-3);">按需加载 · 低常驻开销</div>
+                      <div class="em-bar"><i style="width:32%;background:#f59e0b;"></i></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Pane 1: Streaming Blur Chat -->
+            <div class="wb-pane" id="pane-chat">
+              <div class="chat-chip-row">
+                <span class="file-chip">已关联：2026_供应商技术协议.pdf</span>
+                <span class="file-chip">补充条款_终稿.docx</span>
+              </div>
+              <div class="user-bubble">
+                请对比两份文件中的「验收宽限期」与「逾期违约金上限」，并列出关键原文页码。
+              </div>
+              <div class="ai-bubble" id="wbStreamBox"></div>
+              <div class="cite-row">
+                <div class="cite-pills">
+                  <span class="cite-pill">[1] 2026_供应商技术协议.pdf · 第 4 页</span>
+                  <span class="cite-pill">[2] 补充条款_终稿.docx · 第 2 条第 3 款</span>
+                </div>
+                <button type="button" class="replay-btn" id="replayChatBtn">重播流式输出</button>
+              </div>
+            </div>
+
+            <!-- Pane 2: Vision OCR -->
+            <div class="wb-pane" id="pane-ocr">
+              <div class="split-pane">
+                <div class="ocr-stage">
+                  <div class="ocr-beam"></div>
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+                    <span class="badge-ok">⌘⇧2 框选截图识字中</span>
+                    <span style="font-size:11px;color:var(--ink-3);">Vision + RapidOCR</span>
+                  </div>
+                  <div style="border:1px dashed rgba(34,211,238,0.45);border-radius:10px;padding:14px;background:rgba(255,255,255,0.03);font-size:12.5px;line-height:1.8;color:#cbd5e1;">
+                    <div style="color:#7dd3fc;font-size:11px;margin-bottom:6px;">[截图样本 · 英文财报与公式片段]</div>
+                    Operating Margin reached <strong>28.4%</strong> in Q4, driven by on-device inference throughput.<br />
+                    <span style="font-family:ui-monospace,monospace;color:#c7d2fe;">E = mc² · ∑(wᵢ × xᵢ) + b ≥ τ</span>
+                  </div>
+                </div>
+                <div class="sub-card" style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
+                  <div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                      <span style="font-size:13.5px;font-weight:600;">离线识字与双语对照输出</span>
+                      <button type="button" class="replay-btn" id="ocrLangToggle">切换英文原文</button>
+                    </div>
+                    <div id="ocrResultText" style="font-size:13.5px;line-height:1.75;color:#edf0f7;background:rgba(255,255,255,0.025);border-radius:10px;padding:12px 14px;border:1px solid rgba(255,255,255,0.07);">
+                      第四季度营业利润率达到 <strong>28.4%</strong>，主要受益于端侧本地推理吞吐提升。识别结果已自动保留公式符号（E = mc² · ∑(wᵢ × xᵢ) + b ≥ τ），可直接复制文本或一键发往智能问答。
+                    </div>
+                  </div>
+                  <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--ink-3);">
+                    <span>本地 Vision + RapidOCR 耗时 0.18s</span>
+                    <button type="button" class="home-btn-ghost" data-wb="chat">带原文继续提问 →</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Pane 3: Interactive Invoice Verification -->
+            <div class="wb-pane" id="pane-invoice">
+              <div class="inv-grid">
+                <div class="inv-list">
+                  <div style="font-size:12px;color:var(--ink-3);margin-bottom:10px;">点击票据条目切换核验详情（3 份）</div>
+                  <button type="button" class="inv-row is-sel" data-inv="0" style="width:100%;text-align:left;background:rgba(129,140,248,0.14);cursor:pointer;">
+                    <span>数电专票_云计算服务费.pdf</span>
+                    <span class="badge-ok">核验通过</span>
+                  </button>
+                  <button type="button" class="inv-row" data-inv="1" style="width:100%;text-align:left;background:transparent;cursor:pointer;">
+                    <span>差旅住宿电子发票_0412.pdf</span>
+                    <span class="badge-warn">重号预警</span>
+                  </button>
+                  <button type="button" class="inv-row" data-inv="2" style="width:100%;text-align:left;background:transparent;cursor:pointer;">
+                    <span>办公设备采购清单_小票.jpg</span>
+                    <span class="badge-ok">已入表</span>
+                  </button>
+                </div>
+                <div class="inv-detail">
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+                    <span style="font-size:13.5px;font-weight:600;">结构化核验详情</span>
+                    <span class="badge-ok" id="invStatusBadge">价税勾稽一致（不含税 + 税额 = 合计）</span>
+                  </div>
+                  <div class="kv-grid">
+                    <div class="kv-cell"><div class="kv-k">发票号码</div><div class="kv-v" id="invNo">2631 2000 0048 9127</div></div>
+                    <div class="kv-cell"><div class="kv-k">开票日期</div><div class="kv-v" id="invDate">2026-11-18</div></div>
+                    <div class="kv-cell"><div class="kv-k">不含税金额</div><div class="kv-v" id="invPre">¥12,000.00</div></div>
+                    <div class="kv-cell"><div class="kv-k">税额</div><div class="kv-v" id="invTax">¥720.00 (6%)</div></div>
+                    <div class="kv-cell"><div class="kv-k">价税合计</div><div class="kv-v" id="invTotal" style="color:#6ee7b7;">¥12,720.00</div></div>
+                    <div class="kv-cell"><div class="kv-k">导出格式</div><div class="kv-v">标准汇总表 .xlsx</div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Pane 4: Image to Excel -->
+            <div class="wb-pane" id="pane-img2xls">
+              <div class="split-pane">
+                <div class="sub-card">
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                    <span style="font-size:13px;font-weight:600;">扫描表线与合并单元格检测</span>
+                    <span class="badge-ok">网格对齐 99.4%</span>
+                  </div>
+                  <div style="border:1px solid rgba(129,140,248,0.35);border-radius:10px;padding:12px;background:rgba(15,18,28,0.85);">
+                    <div style="font-size:11px;color:#a5b4fc;margin-bottom:8px;">已识别表头跨列结构 & 数值小数对齐：</div>
+                    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;font-size:11px;">
+                      <div style="grid-column:span 3;border:1px dashed #38bdf8;padding:5px 8px;border-radius:5px;color:#e0f2fe;">跨列主表头：2026 年度研发采购季报汇总</div>
+                      <div style="border:1px dashed #818cf8;padding:6px 8px;border-radius:5px;">部门分组</div>
+                      <div style="border:1px dashed #818cf8;padding:6px 8px;border-radius:5px;">算力硬件</div>
+                      <div style="border:1px dashed #818cf8;padding:6px 8px;border-radius:5px;">存储节点</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="sub-card">
+                  <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <span style="font-size:13.5px;font-weight:600;">还原后可编辑 Excel 预览</span>
+                    <button type="button" class="replay-btn" id="exportXlsxBtn">导出标准 .xlsx</button>
+                  </div>
+                  <table class="excel-tbl">
+                    <thead>
+                      <tr><th colspan="3" style="text-align:center;">2026 年度研发采购季报汇总（自动保留合并单元格）</th></tr>
+                      <tr><th>部门名称</th><th>算力硬件 (元)</th><th>存储节点 (元)</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr><td rowspan="2" style="font-weight:500;">端侧算法组</td><td>48,600.00</td><td>14,200.00</td></tr>
+                      <tr><td>32,400.00</td><td>9,800.00</td></tr>
+                      <tr class="total-row"><td>合计</td><td>81,000.00</td><td>24,000.00</td></tr>
+                    </tbody>
+                  </table>
+                  <div id="exportXlsxTip" style="font-size:11.5px;color:var(--ink-3);margin-top:8px;">支持多图合并写入多工作表 Sheet，全程本机生成。</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Pane 5: Format Convert -->
+            <div class="wb-pane" id="pane-convert">
+              <div class="chat-chip-row">
+                <button type="button" class="replay-btn conv-preset is-active" data-preset="pdf-word">PDF ⇄ Word</button>
+                <button type="button" class="replay-btn conv-preset" data-preset="xls-pdf">Excel ⇄ PDF</button>
+                <button type="button" class="replay-btn conv-preset" data-preset="ppt-pdf">PPTX → PDF</button>
+                <button type="button" class="replay-btn conv-preset" data-preset="md-word">Markdown → Word</button>
+              </div>
+              <div class="sub-card">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+                  <span style="font-size:13.5px;font-weight:600;">40+ 格式本地批量互转队列</span>
+                  <button type="button" class="home-btn-accent" id="runConvBtn">模拟本地批量转换</button>
+                </div>
+                <div class="conv-queue-item">
+                  <div>
+                    <div style="font-size:12.8px;color:#fff;" id="convFile1">2026_产品白皮书_定稿.pdf → .docx</div>
+                    <div style="font-size:11px;color:var(--ink-3);">保留排版章节、表格与批注结构 · 14.2 MB</div>
+                  </div>
+                  <div class="conv-prog"><span id="convBar1"></span></div>
+                </div>
+                <div class="conv-queue-item" style="margin-bottom:0;">
+                  <div>
+                    <div style="font-size:12.8px;color:#fff;" id="convFile2">季度财务预算明细表.pdf → .docx</div>
+                    <div style="font-size:11px;color:var(--ink-3);">无单次页数与体积卡限 · 纯离线输出</div>
+                  </div>
+                  <div class="conv-prog"><span id="convBar2"></span></div>
+                </div>
+                <div id="convStatusTip" style="font-size:12px;color:#6ee7b7;margin-top:10px;">就绪：不上传云端，批量导出保留原目录输出。</div>
+              </div>
+            </div>
+
+            <!-- Pane 6: Document Diff -->
+            <div class="wb-pane" id="pane-diff">
+              <div class="split-pane">
+                <div class="sub-card">
+                  <div style="font-size:12px;color:var(--ink-3);margin-bottom:8px;">原稿：2026_技术服务协议_初稿.docx</div>
+                  <div style="font-size:13px;line-height:1.8;color:#cbd5e1;">
+                    第四条 验收与违约责任：<br />
+                    1. 双方确认验收宽限期为 <span class="diff-del">15 个工作日</span>；<br />
+                    2. 逾期交付违约金累计上限不超过合同总金额的 <span class="diff-del">5%</span>；<br />
+                    3. 核心源代码与技术档案交付后保修期为 12 个月。
+                  </div>
+                </div>
+                <div class="sub-card">
+                  <div style="font-size:12px;color:var(--ink-3);margin-bottom:8px;">修订：对方反馈修改版.pdf</div>
+                  <div style="font-size:13px;line-height:1.8;color:#edf0f7;">
+                    第四条 验收与违约责任：<br />
+                    1. 双方确认验收宽限期为 <span class="diff-add">7 个工作日</span>；<br />
+                    2. 逾期交付违约金累计上限不超过合同总金额的 <span class="diff-add">8%</span>；<br />
+                    3. 核心源代码与技术档案交付后保修期为 12 个月。
+                  </div>
+                </div>
+              </div>
+              <div class="sub-card" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-color:rgba(185,171,255,0.28);">
+                <div style="font-size:12.5px;color:#e2e8f0;"><strong style="color:#b9abff;">端侧实质差异摘要：</strong> 检测到 2 处核心商务条款收紧（宽限期缩短 8 天、违约金上限上调 3%），建议法务复核。</div>
+                <button type="button" class="replay-btn" data-wb="chat">结合原文深挖风险 →</button>
+              </div>
+            </div>
+
+            <!-- Pane 7: Knowledge Base & Graph -->
+            <div class="wb-pane" id="pane-kb">
+              <div class="kb-cards">
+                <div class="kb-card" style="border-color:rgba(129,140,248,0.4);">
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                    <span style="font-weight:600;font-size:14px;">论文精读库</span>
+                    <span class="badge-ok">热监听中</span>
+                  </div>
+                  <div style="font-size:12px;color:var(--ink-3);">38 份本地 PDF · 原路径直连同步</div>
+                </div>
+                <div class="kb-card">
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                    <span style="font-weight:600;font-size:14px;">法务合同档案</span>
+                    <span class="badge-ok">已索引</span>
+                  </div>
+                  <div style="font-size:12px;color:var(--ink-3);">24 份 Word / PDF · 支持条款抽取</div>
+                </div>
+                <div class="kb-card">
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                    <span style="font-weight:600;font-size:14px;">技术架构白皮书</span>
+                    <span class="badge-ok">已索引</span>
+                  </div>
+                  <div style="font-size:12px;color:var(--ink-3);">19 份 Markdown · 自动生成导图</div>
+                </div>
+              </div>
+              <div class="kb-graph-box">
+                <div>
+                  <div style="font-size:14px;font-weight:600;margin-bottom:6px;">语义关系图谱 & 思维导图联动</div>
+                  <div style="font-size:12.5px;color:var(--ink-2);max-width:360px;">自动聚类跨文档隐含主题，点击任意关联节点即可一键调起原文预览或追问。</div>
+                </div>
+                <svg width="240" height="92" viewBox="0 0 240 92" fill="none" aria-hidden="true">
+                  <path d="M44 46 L116 20 M44 46 L118 72 M116 20 L196 46 M118 72 L196 46 M116 20 L118 72" stroke="rgba(185,171,255,0.45)" stroke-width="1.4"/>
+                  <circle cx="44" cy="46" r="14" fill="rgba(129,140,248,0.22)" stroke="#818cf8" stroke-width="1.5"/>
+                  <circle cx="116" cy="20" r="11" fill="rgba(54,214,126,0.22)" stroke="#36d67e" stroke-width="1.5"/>
+                  <circle cx="118" cy="72" r="11" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.65)" stroke-width="1.4"/>
+                  <circle cx="196" cy="46" r="15" fill="rgba(185,171,255,0.25)" stroke="#b9abff" stroke-width="1.5"/>
+                </svg>
+              </div>
+            </div>
+
+            <!-- Pane 8: 3D Desktop Pet "Xiao Shi" Live Animation Stage -->
+            <div class="wb-pane" id="pane-pet">
+              <div class="split-pane">
+                <div class="pet-stage-wrap">
+                  <div class="pet-drop-chip" id="petDropChip">📄 合作协议_终稿.pdf</div>
+                  <div id="petStageMount" style="width:270px;height:270px;" aria-label="文识通 3D 桌面伴侣小识动画演示"></div>
+                  <div class="pet-speech">
+                    <span id="petSpeechText">你好！把文档拖给我，或在右侧切换动作查看实时 3D 状态响应。</span>
+                    <button type="button" class="replay-btn" id="petQuickAction" style="display:none;white-space:nowrap;" data-wb="chat">打开摘要</button>
+                  </div>
+                </div>
+                <div class="sub-card" style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
+                  <div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                      <span style="font-size:13.5px;font-weight:600;">3D 伴侣「小识」实时交互演示</span>
+                      <button type="button" class="home-btn-accent" id="petSimDropBtn">模拟拖入 PDF 文件</button>
+                    </div>
+                    <div style="display:flex;flex-direction:column;gap:7px;">
+                      <button type="button" class="pet-mood-btn is-active" data-mood="idle"><span>待机巡航 (idle)</span><span style="font-size:11px;color:var(--ink-3);">自然呼吸悬浮 · 眨眼看鼠标</span></button>
+                      <button type="button" class="pet-mood-btn" data-mood="hover"><span>挥手迎客 (hover)</span><span style="font-size:11px;color:var(--ink-3);">右手轻挥招呼 · 准备接收投递</span></button>
+                      <button type="button" class="pet-mood-btn" data-mood="excited"><span>迎物兴奋 (excited)</span><span style="font-size:11px;color:var(--ink-3);">双臂跃起接住拖入文件</span></button>
+                      <button type="button" class="pet-mood-btn" data-mood="working"><span>青光扫读 (working)</span><span style="font-size:11px;color:var(--ink-3);">面罩青色激光扫描 + 光环加速</span></button>
+                      <button type="button" class="pet-mood-btn" data-mood="happy"><span>完成欢呼 (happy)</span><span style="font-size:11px;color:var(--ink-3);">笑眼弯弯 · 弹出分发动作气泡</span></button>
+                    </div>
+                  </div>
+                  <div style="font-size:11.5px;color:var(--ink-3);">桌面常驻时亦支持全局拖拽投递、快速问答或热监听提醒。</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ SECTION 3: 4-Card Asymmetric Smoked-Glass Bento Grid ══ -->
+  <section class="section" id="features">
+    <div class="container">
+      <div class="sec-head reveal">
+        <div class="sec-eyebrow">CORE CAPABILITIES</div>
+        <h2 class="sec-title">围绕本地文档流，打通高频刚需。</h2>
+        <p class="sec-sub">从截屏识字、表格还原到跨文档比对与批量转换，围绕本地文档流一站打通。</p>
+      </div>
+
+      <div class="bento-grid">
+        <article class="glass-box bento-7 reveal" style="--rd:60ms">
+          <div>
+            <div class="bento-tag">01 · HYBRID RAG & MINDMAP</div>
+            <h3 class="bento-title">长文精读、精准引文与离线思维导图</h3>
+            <p class="bento-desc">融合关键词命中与语义向量召回，上百页合同与论文提问均直指原文页码。按需一键生成交互式思维导图、批量抽取结构化矩阵表或导出排版规范的汇报文档。</p>
+          </div>
+          <div class="bento-vis">
+            <span>引文精准定位原文分块 · 导出 .docx / .xlsx</span>
+            <svg width="96" height="32" viewBox="0 0 96 32" fill="none" aria-hidden="true">
+              <circle cx="12" cy="16" r="5" fill="#818cf8"/><path d="M17 16h20m0 0-8-8m8 8-8 8" stroke="rgba(255,255,255,0.45)" stroke-width="1.4"/>
+              <rect x="44" y="4" width="20" height="10" rx="3" stroke="#36d67e" stroke-width="1.3"/>
+              <rect x="44" y="18" width="20" height="10" rx="3" stroke="rgba(255,255,255,0.5)" stroke-width="1.3"/>
+              <rect x="72" y="11" width="20" height="10" rx="3" fill="rgba(185,171,255,0.22)" stroke="#b9abff" stroke-width="1.3"/>
+            </svg>
+          </div>
+        </article>
+
+        <article class="glass-box bento-5 reveal" style="--rd:120ms">
+          <div>
+            <div class="bento-tag">02 · VISION OCR & INVOICE</div>
+            <h3 class="bento-title">全局截图 OCR 与图片转 Excel</h3>
+            <p class="bento-desc">按下 ⌘⇧2 框选屏幕任意区域，离线识别中英混排、公式与扫描表格，自动保留合并单元格并生成标准 Excel；拖入票据还可同步核验价税合计与重号。</p>
+          </div>
+          <div class="bento-vis">
+            <span>macOS 原生 Vision + RapidOCR</span>
+            <svg width="48" height="32" viewBox="0 0 48 32" fill="none" aria-hidden="true">
+              <path d="M4 10V5h5M39 5h5v5M44 22v5h-5M9 27H4v-5" stroke="#b9abff" stroke-width="1.6" stroke-linecap="round"/>
+              <rect x="13" y="10" width="22" height="12" rx="2" stroke="rgba(255,255,255,0.6)" stroke-width="1.2"/>
+              <path d="M17 15h14M17 19h9" stroke="#36d67e" stroke-width="1.4" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </article>
+
+        <article class="glass-box bento-5 reveal" style="--rd:160ms">
+          <div>
+            <div class="bento-tag">03 · CONVERT & DIFF</div>
+            <h3 class="bento-title">40+ 格式本地互转与跨文档对比</h3>
+            <p class="bento-desc">Word、PDF、PPTX、Excel、Markdown 与图片在本地无损批转，摆脱网页大小卡限；同时可逐段对比两份文档的增删改实质性差异并导出审校意见。</p>
+          </div>
+          <div class="bento-vis">
+            <span>PDF ⇄ DOCX ⇄ XLSX ⇄ MD</span>
+            <svg width="56" height="32" viewBox="0 0 56 32" fill="none" aria-hidden="true">
+              <rect x="4" y="6" width="16" height="20" rx="3" stroke="rgba(255,255,255,0.65)" stroke-width="1.3"/>
+              <path d="M24 13h8m0 0-3-3m3 3-3 3M32 19h-8m0 0 3 3m-3-3 3-3" stroke="#818cf8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="36" y="6" width="16" height="20" rx="3" stroke="#36d67e" stroke-width="1.3"/>
+            </svg>
+          </div>
+        </article>
+
+        <article class="glass-box bento-7 reveal" style="--rd:220ms">
+          <div>
+            <div class="bento-tag">04 · DESKTOP PET & WATCHER</div>
+            <h3 class="bento-title">3D 桌面伴侣「小识」与目录热监听</h3>
+            <p class="bento-desc">常驻桌面的轻量 3D 伴侣可随时接住拖入的文件，一键分发至识字、摘要、转换或提问。绑定本机文件夹到知识库后，新文件自动增量入库并主动提醒。</p>
+          </div>
+          <div class="bento-vis" style="padding:10px 16px;">
+            <div style="display:flex;flex-direction:column;gap:5px;">
+              <span style="color:#fff;font-weight:500;">实时 3D 动画伴侣 · 拖入文件即时解析</span>
+              <span style="font-size:12px;color:var(--ink-3);">访达原路径关联 · 保存即增量重建向量</span>
+              <button type="button" class="replay-btn" id="jumpPetDemoBtn" style="align-self:flex-start;margin-top:2px;">在工作台体验完整 3D 桌宠 →</button>
+            </div>
+            <div id="bentoPetMount" style="width:110px;height:110px;flex-shrink:0;" aria-label="小识 3D 实时预览动画"></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ SECTION 4: Local-First Privacy Architecture ══ -->
+  <section class="section" id="privacy">
+    <div class="container">
+      <div class="sec-head reveal">
+        <div class="sec-eyebrow">LOCAL-FIRST ARCHITECTURE</div>
+        <h2 class="sec-title">数据留在你的 Mac，才是真正的安全。</h2>
+        <p class="sec-sub">涉密标书、未公开论文与财务单据全程留驻你的 Mac，从读取到推理零云端上传。</p>
+      </div>
+
+      <div class="compare-grid">
+        <div class="glass-box cmp-card reveal" style="--rd:60ms">
+          <div class="cmp-title">
+            <span>传统云端 AI 文档工具</span>
+            <span style="font-size:12px;color:var(--ink-3);">远端托管</span>
+          </div>
+          <ul class="cmp-list">
+            <li><span style="color:#f87171;">✕</span><span>原文件必须上传至第三方服务器才能解析检索</span></li>
+            <li><span style="color:#f87171;">✕</span><span>敏感客户姓名、金额与合同条款存在留存风险</span></li>
+            <li><span style="color:#f87171;">✕</span><span>航班高铁断网或隔离内网环境下无法继续工作</span></li>
+            <li><span style="color:#f87171;">✕</span><span>大文件频繁受单次页数、体积或转换额度限制</span></li>
+          </ul>
+        </div>
+
+        <div class="glass-box cmp-card is-local reveal" style="--rd:140ms">
+          <div class="cmp-title">
+            <span>文识通 · Apple Silicon 端侧架构</span>
+            <span class="badge-ok">默认纯离线</span>
+          </div>
+          <ul class="cmp-list">
+            <li><span style="color:var(--emerald);">✓</span><span>Apple Silicon MLX 原生推理，全程零数据传出本机</span></li>
+            <li><span style="color:var(--emerald);">✓</span><span>SQLite 本地向量索引，原目录直连不占双倍磁盘</span></li>
+            <li><span style="color:var(--emerald);">✓</span><span>接入外部接口时，隐私盾自动脱敏敏感字段再外呼</span></li>
+            <li><span style="color:var(--emerald);">✓</span><span>不限文档数量与转换次数，无网与内网同样极速</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="stat-strip">
+        <div class="glass-box stat-box reveal" style="--rd:180ms">
+          <div class="stat-num">0 字节</div>
+          <div class="stat-label">本地模式下向外部上传的用户文档内容</div>
+        </div>
+        <div class="glass-box stat-box reveal" style="--rd:240ms">
+          <div class="stat-num">40+</div>
+          <div class="stat-label">纯本机离线文档、表格与图片互转组合</div>
+        </div>
+        <div class="glass-box stat-box reveal" style="--rd:300ms">
+          <div class="stat-num">100%</div>
+          <div class="stat-label">断网及隔离内网环境下核心功能全可用</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ SECTION 5: 4-Persona Workflows ══ -->
+  <section class="section" id="workflows">
+    <div class="container">
+      <div class="sec-head reveal">
+        <div class="sec-eyebrow">REAL WORKFLOWS</div>
+        <h2 class="sec-title">为真实文档工作流而生。</h2>
+        <p class="sec-sub">按角色选择高频场景，查看文识通如何把繁琐整理收拢为一次端侧闭环。</p>
+      </div>
+
+      <div class="wf-pills reveal" style="--rd:60ms">
+        <button type="button" class="wf-pill is-active" data-wf="research">科研与学术写作</button>
+        <button type="button" class="wf-pill" data-wf="legal">法务与商务合同</button>
+        <button type="button" class="wf-pill" data-wf="finance">财务与报销核验</button>
+        <button type="button" class="wf-pill" data-wf="product">产品与工程研发</button>
+      </div>
+
+      <div class="wf-steps reveal" style="--rd:120ms" id="wfSteps"></div>
+    </div>
+  </section>
+
+  <!-- ══ SECTION 6: FAQ & Download Spotlight ══ -->
+  <section class="section" id="faq">
+    <div class="container">
+      <div class="sec-head reveal">
+        <div class="sec-eyebrow">FAQ</div>
+        <h2 class="sec-title">常见问题。</h2>
+      </div>
+
+      <div class="faq-list reveal" style="--rd:60ms">
+        <div class="faq-item is-open">
+          <button type="button" class="faq-q" aria-expanded="true">
+            <span>文识通支持哪些 Mac 机型？断网时所有功能都能用吗？</span>
+            <svg class="faq-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+          <div class="faq-a"><div class="faq-a-inner">专为搭载 Apple Silicon（M 系列芯片）的 macOS 构建。端侧 MLX 对话模型、混合检索、截图 OCR、发票核验与格式转换全部在本机运行，断网即可完整使用。</div></div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-q" aria-expanded="false">
+            <span>把几千份本地文件加入知识库，会复制占用双倍硬盘空间吗？</span>
+            <svg class="faq-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+          <div class="faq-a"><div class="faq-a-inner">不会。文识通支持原路径直连与文件夹热监听模式，仅在本机目录保存轻量文本分块与向量索引；源文件修改保存后会自动识别变更并增量刷新。</div></div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-q" aria-expanded="false">
+            <span>如果需要用自己的云端 API 模型，隐私怎么保护？</span>
+            <svg class="faq-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+          <div class="faq-a"><div class="faq-a-inner">接入外部 OpenAI 兼容接口或本地 Ollama 时，可开启端侧隐私脱敏盾：请求发出前在本机自动替换手机号、身份证号、银行卡号等字段，收到回复后再本地还原。</div></div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-q" aria-expanded="false">
+            <span>是否提供一键导出可直接汇报的文档产物？</span>
+            <svg class="faq-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+          <div class="faq-a"><div class="faq-a-inner">支持。问答内容与跨文档比对结果可直接导出为排版规范的 Word（.docx）或 Markdown；多文档矩阵抽取、发票汇总与图片识别表格均支持直接导出标准 Excel。</div></div>
+        </div>
+      </div>
+
+      <div class="glass-box cta-spotlight reveal" id="download" style="--rd:120ms">
+        <h2 class="cta-title">准备好把文档智能带回本机了吗？</h2>
+        <p class="cta-sub">立即安装文识通桌面应用，让论文、合同与财务单据在你的 Mac 上安全运转。</p>
+        <div class="cta-actions">
+          <button type="button" class="btn-primary-solid" data-open-download>获取 macOS 安装包</button>
+          <a href="#workbench" class="btn-secondary-glass" style="display:inline-flex;align-items:center;">回到交互工作台 ↑</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>文识通 · Apple Silicon 端侧文档智能中枢</span>
+      <span>Local-First · Offline AI · 零数据云端上传</span>
+    </div>
+  </footer>
+
+  <!-- Smoked-Glass Download Info Modal (Zero Version Numbers) -->
+  <div class="glass-modal" id="downloadModal" role="dialog" aria-modal="true" aria-labelledby="dlModalTitle">
+    <div class="glass-modal-card">
+      <div class="modal-head">
+        <div style="display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600;" id="dlModalTitle">
+          <span class="status-dot"></span>
+          <span>获取文识通 macOS 桌面应用</span>
+        </div>
+        <button type="button" class="modal-close" id="closeDlModal">关闭 Esc</button>
+      </div>
+      <p style="font-size:14px;color:var(--ink-2);line-height:1.7;">
+        文识通为 Apple Silicon 原生构建。安装后所有文档分块索引、OCR 识字、格式互转与 MLX 大模型推理均全程留驻本机运行。
+      </p>
+      <div class="download-grid">
+        <div class="dl-spec"><div style="font-size:11px;color:var(--ink-3);margin-bottom:4px;">芯片支持</div><div style="font-weight:600;">Apple Silicon (arm64)</div></div>
+        <div class="dl-spec"><div style="font-size:11px;color:var(--ink-3);margin-bottom:4px;">隐私保障</div><div style="font-weight:600;">纯本机离线 · 零上传</div></div>
+        <div class="dl-spec"><div style="font-size:11px;color:var(--ink-3);margin-bottom:4px;">核心引擎</div><div style="font-weight:600;">MLX · RAG · OCR</div></div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;">
+        <button type="button" class="btn-primary-solid" style="background:var(--emerald);color:#06140c;" id="confirmDlAction">获取安装镜像 (.dmg)</button>
+        <button type="button" class="btn-secondary-glass" id="jumpWorkbenchBtn">查看交互工作台</button>
+      </div>
+      <div id="dlNote" style="margin-top:14px;font-size:12.5px;color:var(--ink-3);">
+        本项目本地构建产物位于 release/ 目录，包含独立 .app 与品牌图标 .dmg 安装镜像。
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import * as THREE from "./vendor/three.bundle.min.js";
+    import { RoomEnvironment } from "./vendor/three.bundle.min.js";
+
+    /* ══ Sticky Nav + Scroll Reveal Observer ══ */
+    const floatingNav = document.getElementById("floatingNav");
+    const heroEl = document.getElementById("hero");
+    let heroInView = true;
+
+    const heroObserver = new IntersectionObserver(
+      ([entry]) => {
+        heroInView = entry.isIntersecting;
+        const pastThreshold = !entry.isIntersecting || entry.intersectionRatio < 0.45;
+        floatingNav?.classList.toggle("is-visible", pastThreshold);
+      },
+      { threshold: [0, 0.45, 0.9] }
+    );
+    if (heroEl) heroObserver.observe(heroEl);
+
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add("is-in");
+            revealObserver.unobserve(e.target);
+          }
+        });
+      },
+      { threshold: 0.14 }
+    );
+    document.querySelectorAll(".reveal").forEach((el) => revealObserver.observe(el));
+
+    /* ══ Section 2 & 3: Interactive Workbench (9 Modules) + 3D Pet "Xiao Shi" ══ */
+    const STREAM_TEXT =
+      "已完成双文档语义比对：1) 验收宽限期：正式协议第 4 页原定为 15 个工作日，补充条款第 2 条第 3 款已缩短为 7 个工作日；2) 逾期违约金上限：由合同总金额 5% 调整为 8%。所有差异点已附原文页码溯源，可直接导出对比汇报。";
+    const wbStreamBox = document.getElementById("wbStreamBox");
+    let wbTimer = null;
+    let wbPlayedOnce = false;
+
+    function playWorkbenchStream() {
+      if (!wbStreamBox) return;
+      if (wbTimer) clearInterval(wbTimer);
+      wbStreamBox.innerHTML = "";
+      const chars = Array.from(STREAM_TEXT);
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        wbStreamBox.textContent = STREAM_TEXT;
+        return;
+      }
+      let idx = 0;
+      wbTimer = setInterval(() => {
+        if (idx >= chars.length) {
+          clearInterval(wbTimer);
+          wbTimer = null;
+          return;
+        }
+        const span = document.createElement("span");
+        span.className = "stream-char";
+        span.textContent = chars[idx++];
+        wbStreamBox.appendChild(span);
+      }, 30);
+    }
+
+    /* ── Reusable 3D Brand Pet "Xiao Shi" Renderer (ported from Pet3DCanvas.tsx) ── */
+    function makePetShadow(planeSize, y) {
+      const c = document.createElement("canvas");
+      c.width = 128; c.height = 128;
+      const ctx = c.getContext("2d");
+      const g = ctx.createRadialGradient(64, 64, 8, 64, 64, 60);
+      g.addColorStop(0, "rgba(18, 28, 66, 0.38)");
+      g.addColorStop(0.6, "rgba(18, 28, 66, 0.14)");
+      g.addColorStop(1, "rgba(18, 28, 66, 0)");
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, 128, 128);
+      const tex = new THREE.CanvasTexture(c);
+      const mesh = new THREE.Mesh(
+        new THREE.PlaneGeometry(planeSize, planeSize),
+        new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false })
+      );
+      mesh.rotation.x = -Math.PI / 2;
+      mesh.position.set(0, y, 0);
+      return mesh;
+    }
+
+    function makeMiniDocTex() {
+      const c = document.createElement("canvas");
+      c.width = 128; c.height = 160;
+      const ctx = c.getContext("2d");
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, 128, 160);
+      ctx.strokeStyle = "rgba(99, 102, 241, 0.25)";
+      ctx.lineWidth = 3;
+      ctx.strokeRect(2, 2, 124, 156);
+      ctx.fillStyle = "#6366f1";
+      ctx.beginPath(); ctx.moveTo(92, 0); ctx.lineTo(128, 0); ctx.lineTo(128, 36); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = "#C7D2FE";
+      ctx.beginPath(); ctx.moveTo(92, 0); ctx.lineTo(92, 36); ctx.lineTo(128, 36); ctx.closePath(); ctx.fill();
+      const bar = (x, y, w, h, col) => { ctx.fillStyle = col; ctx.beginPath(); ctx.roundRect(x, y, w, h, h / 2); ctx.fill(); };
+      bar(18, 48, 52, 11, "#818CF8");
+      bar(18, 70, 82, 11, "#A5B4FC");
+      bar(18, 92, 66, 11, "#C7D2FE");
+      bar(14, 124, 100, 8, "#22D3EE");
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
+
+    function buildXiaoShiRig() {
+      const root = new THREE.Group();
+      const bodyMat = new THREE.MeshPhysicalMaterial({ color: 0xf7f8fc, roughness: 0.22, metalness: 0.05, clearcoat: 0.85, clearcoatRoughness: 0.14 });
+      const accentMat = new THREE.MeshPhysicalMaterial({ color: 0x4f46e5, emissive: 0x312e81, emissiveIntensity: 0.14, roughness: 0.24, metalness: 0.12, clearcoat: 0.8 });
+      const visorMat = new THREE.MeshPhysicalMaterial({ color: 0x101426, roughness: 0.08, metalness: 0.18, clearcoat: 1.0, clearcoatRoughness: 0.05 });
+      const eyeMat = new THREE.MeshStandardMaterial({ color: 0x7be8ff, emissive: 0x4fd6ff, emissiveIntensity: 1.55, roughness: 0.15 });
+      const cheekMat = new THREE.MeshStandardMaterial({ color: 0xff8fab, emissive: 0xff6b93, emissiveIntensity: 0.55, roughness: 0.4, transparent: true, opacity: 0.72 });
+
+      const bodyGroup = new THREE.Group();
+      root.add(bodyGroup);
+      const shell = new THREE.Mesh(new THREE.SphereGeometry(0.92, 36, 28), bodyMat);
+      shell.scale.set(1.04, 0.94, 0.96);
+      bodyGroup.add(shell);
+
+      const collar = new THREE.Mesh(new THREE.TorusGeometry(0.68, 0.14, 16, 36), accentMat);
+      collar.rotation.x = Math.PI / 2;
+      collar.position.set(0, -0.58, 0);
+      bodyGroup.add(collar);
+
+      const earGeo = new THREE.CylinderGeometry(0.18, 0.18, 0.12, 22);
+      [-0.96, 0.96].forEach((ex) => {
+        const ear = new THREE.Mesh(earGeo, accentMat);
+        ear.rotation.z = Math.PI / 2;
+        ear.position.set(ex, 0.06, 0.02);
+        bodyGroup.add(ear);
+      });
+
+      const visor = new THREE.Mesh(new THREE.SphereGeometry(0.76, 32, 24), visorMat);
+      visor.scale.set(0.98, 0.66, 0.52);
+      visor.position.set(0, 0.06, 0.56);
+      bodyGroup.add(visor);
+
+      const eyeGeo = new THREE.CapsuleGeometry(0.085, 0.12, 8, 14);
+      const leftEye = new THREE.Mesh(eyeGeo, eyeMat);
+      leftEye.position.set(-0.27, 0.1, 0.94);
+      const rightEye = new THREE.Mesh(eyeGeo, eyeMat);
+      rightEye.position.set(0.27, 0.1, 0.94);
+      bodyGroup.add(leftEye, rightEye);
+
+      const cheekGeo = new THREE.SphereGeometry(0.055, 14, 10);
+      [-0.46, 0.46].forEach((cx) => {
+        const chk = new THREE.Mesh(cheekGeo, cheekMat);
+        chk.scale.set(1.25, 0.65, 0.5);
+        chk.position.set(cx, -0.07, 0.87);
+        bodyGroup.add(chk);
+      });
+
+      const scanCurve = new THREE.QuadraticBezierCurve3(new THREE.Vector3(-0.46, 0, -0.11), new THREE.Vector3(0, 0, 0.03), new THREE.Vector3(0.46, 0, -0.11));
+      const scanGlowMat = new THREE.MeshBasicMaterial({ color: 0x22d3ee, transparent: true, opacity: 0, depthWrite: false });
+      const scanCoreMat = new THREE.MeshBasicMaterial({ color: 0xe0faff, transparent: true, opacity: 0, depthWrite: false });
+      const scanGroup = new THREE.Group();
+      scanGroup.add(new THREE.Mesh(new THREE.TubeGeometry(scanCurve, 22, 0.026, 8, false), scanGlowMat));
+      scanGroup.add(new THREE.Mesh(new THREE.TubeGeometry(scanCurve, 22, 0.011, 8, false), scanCoreMat));
+      scanGroup.visible = false;
+      bodyGroup.add(scanGroup);
+
+      const handGeo = new THREE.CapsuleGeometry(0.14, 0.18, 10, 16);
+      const leftHand = new THREE.Mesh(handGeo, bodyMat);
+      leftHand.position.set(-1.12, -0.34, 0.18);
+      leftHand.rotation.z = 0.45;
+      const rightHand = new THREE.Mesh(handGeo, bodyMat);
+      rightHand.position.set(1.12, -0.34, 0.18);
+      rightHand.rotation.z = -0.45;
+      root.add(leftHand, rightHand);
+
+      const haloGroup = new THREE.Group();
+      haloGroup.position.set(0, 1.18, 0);
+      root.add(haloGroup);
+      const docTex = makeMiniDocTex();
+      const docGeo = new THREE.BoxGeometry(0.20, 0.25, 0.024);
+      const docEdgeMat = new THREE.MeshStandardMaterial({ color: 0xe0e7ff, emissive: 0x6366f1, emissiveIntensity: 0.25, roughness: 0.25 });
+      const docFaceMat = new THREE.MeshStandardMaterial({ map: docTex, emissive: 0x6366f1, emissiveIntensity: 0.22, roughness: 0.2 });
+      const docMats = [docEdgeMat, docEdgeMat, docEdgeMat, docEdgeMat, docFaceMat, docFaceMat];
+      const haloCards = [];
+      [{ angle: 0, oy: 0.03, tiltZ: 0.1 }, { angle: (Math.PI * 2) / 3, oy: -0.03, tiltZ: -0.09 }, { angle: (Math.PI * 4) / 3, oy: 0.01, tiltZ: 0.08 }].forEach(({ angle, oy, tiltZ }) => {
+        const card = new THREE.Mesh(docGeo, docMats);
+        card.position.set(Math.cos(angle) * 0.36, oy, Math.sin(angle) * 0.36);
+        card.lookAt(0, oy, 0);
+        card.rotation.z += tiltZ;
+        haloGroup.add(card);
+        haloCards.push({ mesh: card, baseY: oy, tiltZ });
+      });
+
+      const shadowMesh = makePetShadow(2.1, -1.24);
+      let scanAlpha = 0;
+
+      function update(t, dt, mood, blink) {
+        if (mood === "excited") {
+          leftEye.scale.set(1.22, 1.25, 1); rightEye.scale.set(1.22, 1.25, 1);
+          eyeMat.emissive.setHex(0x63f5ff); eyeMat.emissiveIntensity = 2.1;
+        } else if (mood === "happy") {
+          leftEye.scale.set(1.28, 0.45, 1); rightEye.scale.set(1.28, 0.45, 1);
+          eyeMat.emissive.setHex(0x7bffcc); eyeMat.emissiveIntensity = 1.85;
+        } else if (mood === "working") {
+          leftEye.scale.set(1.05, 0.8 + Math.sin(t * 10) * 0.15, 1);
+          rightEye.scale.set(1.05, 0.8 + Math.cos(t * 10) * 0.15, 1);
+          eyeMat.emissive.setHex(0x22d3ee); eyeMat.emissiveIntensity = 1.9;
+        } else {
+          leftEye.scale.set(1, blink, 1); rightEye.scale.set(1, blink, 1);
+          eyeMat.emissive.setHex(0x4fd6ff); eyeMat.emissiveIntensity = 1.5;
+        }
+
+        const targetAlpha = mood === "working" ? 1 : 0;
+        scanAlpha += (targetAlpha - scanAlpha) * Math.min(1, dt * 10);
+        if (scanAlpha > 0.01) {
+          scanGroup.visible = true;
+          const yOff = Math.sin(t * 4.2) * 0.22;
+          const z = 0.56 + 0.395 * Math.sqrt(Math.max(0.25, 1 - (yOff / 0.502) ** 2)) + 0.035;
+          scanGroup.position.set(0, 0.06 + yOff, z);
+          scanGroup.scale.set(Math.sqrt(Math.max(0.45, 1 - (yOff / 0.48) ** 2)), 1, 1);
+          scanGlowMat.opacity = scanAlpha * 0.48;
+          scanCoreMat.opacity = scanAlpha * 0.95;
+        } else {
+          scanGroup.visible = false;
+        }
+
+        if (mood === "excited") {
+          leftHand.position.y = 0.08 + Math.sin(t * 10) * 0.08;
+          rightHand.position.y = 0.08 + Math.cos(t * 10) * 0.08;
+          leftHand.rotation.z = 1.15; rightHand.rotation.z = -1.15;
+        } else if (mood === "hover") {
+          leftHand.position.y = -0.32 + Math.sin(t * 3) * 0.04; leftHand.rotation.z = 0.45;
+          rightHand.position.y = 0.02 + Math.sin(t * 8) * 0.06;
+          rightHand.rotation.z = -1.05 + Math.sin(t * 11) * 0.35;
+        } else if (mood === "happy") {
+          leftHand.position.y = 0.14; rightHand.position.y = 0.14;
+          leftHand.rotation.z = 1.25; rightHand.rotation.z = -1.25;
+        } else {
+          leftHand.position.y = -0.34 + Math.sin(t * 2.4 + 0.5) * 0.05;
+          rightHand.position.y = -0.34 + Math.sin(t * 2.4 + 1.2) * 0.05;
+          leftHand.rotation.z = 0.45; rightHand.rotation.z = -0.45;
+        }
+
+        const haloSpeed = mood === "working" ? 3.8 : mood === "excited" ? 2.6 : 0.95;
+        haloGroup.rotation.y += dt * haloSpeed;
+        haloGroup.position.y = 1.16 + Math.sin(t * 3.1) * 0.05;
+        haloCards.forEach(({ mesh, baseY, tiltZ }, idx) => {
+          mesh.position.y = baseY + Math.sin(t * 2.4 + idx * 2.1) * 0.032;
+          mesh.rotation.x = Math.sin(t * 1.6 + idx * 1.3) * 0.12;
+          mesh.rotation.z = tiltZ + Math.cos(t * 1.4 + idx * 1.7) * 0.06;
+        });
+      }
+
+      return { root, shadowMesh, update };
+    }
+
+    function mountXiaoShiPet(container, { size = 240, autoDemo = false, initialActive = true } = {}) {
+      if (!container) return null;
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
+      camera.position.set(0, 0.25, 4.9);
+
+      const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: "high-performance" });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(size, size);
+      renderer.setClearColor(0x000000, 0);
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      container.innerHTML = "";
+      container.appendChild(renderer.domElement);
+
+      scene.add(new THREE.HemisphereLight(0xffffff, 0x8ea2d6, 1.35));
+      const kl = new THREE.DirectionalLight(0xffffff, 1.45); kl.position.set(2.8, 4.2, 4.5); scene.add(kl);
+      const rl = new THREE.DirectionalLight(0x818cf8, 1.25); rl.position.set(-3.2, 2.0, -2.5); scene.add(rl);
+
+      const stageGroup = new THREE.Group();
+      const rig = buildXiaoShiRig();
+      stageGroup.add(rig.root);
+      scene.add(stageGroup, rig.shadowMesh);
+
+      let mood = "idle";
+      let inView = false;
+      let isActive = initialActive;
+      let rafId = 0;
+      const pointerXY = { x: 0, y: 0 };
+
+      window.addEventListener("pointermove", (e) => {
+        if (!isActive || !inView) return;
+        const rect = container.getBoundingClientRect();
+        if (!rect.width) return;
+        const nx = ((e.clientX - (rect.left + rect.width / 2)) / (rect.width * 1.8));
+        const ny = ((e.clientY - (rect.top + rect.height / 2)) / (rect.height * 1.8));
+        pointerXY.x = Math.max(-1, Math.min(1, nx));
+        pointerXY.y = Math.max(-1, Math.min(1, ny));
+      });
+
+      const obs = new IntersectionObserver(([entry]) => {
+        inView = entry.isIntersecting;
+        if (inView && isActive && !rafId) startLoop();
+      }, { threshold: 0.05 });
+      obs.observe(container);
+
+      const clock = new THREE.Clock();
+      let blinkTimer = 0;
+      let nextBlink = 2.6;
+      let smoothYaw = 0;
+      let smoothPitch = 0;
+      let spinAngle = 0;
+      const demoSeq = ["hover", "working", "happy", "idle"];
+
+      function stepFrame() {
+        if (!inView || !isActive) { rafId = 0; return; }
+        rafId = requestAnimationFrame(stepFrame);
+        const dt = Math.min(clock.getDelta(), 0.05);
+        const t = clock.elapsedTime;
+        const curMood = autoDemo ? demoSeq[Math.floor(t / 2.6) % demoSeq.length] : mood;
+
+        const targetYaw = pointerXY.x * 0.42;
+        const targetPitch = pointerXY.y * 0.24;
+        smoothYaw += (targetYaw - smoothYaw) * Math.min(1, dt * 8);
+        smoothPitch += (targetPitch - smoothPitch) * Math.min(1, dt * 8);
+
+        let bobY = Math.sin(t * 2.4) * 0.08;
+        let targetScale = 1.0;
+        if (curMood === "hover") { bobY = Math.sin(t * 3.6) * 0.1 + 0.06; targetScale = 1.04; }
+        else if (curMood === "excited") { bobY = Math.abs(Math.sin(t * 7.5)) * 0.2 + 0.08; targetScale = 1.08; }
+        else if (curMood === "working") { bobY = Math.sin(t * 5.2) * 0.1; spinAngle += dt * 3.4; }
+        else if (curMood === "happy") { bobY = Math.abs(Math.sin(t * 8.5)) * 0.24 + 0.05; targetScale = 1.07; }
+
+        if (curMood !== "working") spinAngle *= Math.pow(0.08, dt);
+
+        stageGroup.position.y = reduced ? 0 : bobY;
+        const sc = stageGroup.scale.x + (targetScale - stageGroup.scale.x) * Math.min(1, dt * 10);
+        stageGroup.scale.setScalar(sc);
+        stageGroup.rotation.set(smoothPitch + Math.sin(t * 1.4) * 0.05, smoothYaw + spinAngle, 0);
+
+        blinkTimer += dt;
+        let blink = 1;
+        if (blinkTimer >= nextBlink) {
+          const elapsed = blinkTimer - nextBlink;
+          if (elapsed < 0.16) blink = Math.max(0.08, Math.abs(Math.cos((elapsed / 0.16) * Math.PI)));
+          else { blinkTimer = 0; nextBlink = 2.4 + Math.random() * 2.2; }
+        }
+        rig.update(t, dt, curMood, blink);
+        renderer.render(scene, camera);
+      }
+
+      function startLoop() {
+        if (!rafId) {
+          clock.getDelta();
+          rafId = requestAnimationFrame(stepFrame);
+        }
+      }
+
+      // Render one crisp initial frame right away
+      rig.update(0, 0.016, autoDemo ? "hover" : "idle", 1);
+      renderer.render(scene, camera);
+
+      return {
+        setMood(m) { mood = m; if (inView && isActive) startLoop(); },
+        setActive(v) {
+          isActive = v;
+          if (v && inView) startLoop();
+        }
+      };
+    }
+
+    let petStageCtrl = null;
+    try {
+      petStageCtrl = mountXiaoShiPet(document.getElementById("petStageMount"), { size: 270, autoDemo: false, initialActive: false });
+      mountXiaoShiPet(document.getElementById("bentoPetMount"), { size: 110, autoDemo: true, initialActive: true });
+    } catch (e) { console.warn("Pet 3D fallback:", e); }
+
+    const PET_SPEECH = {
+      idle: "你好！把文档拖给我，或在右侧切换动作查看实时 3D 状态响应。",
+      hover: "我准备好啦！请把 PDF、Word 或扫描图片拖进桌面伴侣区域。",
+      excited: "接住文件！正在唤醒本地端侧解析通道……",
+      working: "正在驱动 RapidOCR + MLX 向量引擎深度扫读文档……",
+      happy: "解析完成！已生成要点摘要与条款索引，随时可导出汇报。"
+    };
+
+    function setPetMoodUI(m, showQuickAction = false) {
+      petStageCtrl?.setMood(m);
+      document.querySelectorAll(".pet-mood-btn").forEach((b) => b.classList.toggle("is-active", b.dataset.mood === m));
+      const sp = document.getElementById("petSpeechText");
+      if (sp && PET_SPEECH[m]) sp.textContent = PET_SPEECH[m];
+      const qa = document.getElementById("petQuickAction");
+      if (qa) qa.style.display = showQuickAction ? "inline-flex" : "none";
+    }
+
+    document.querySelectorAll(".pet-mood-btn").forEach((b) => {
+      b.addEventListener("click", () => setPetMoodUI(b.dataset.mood, b.dataset.mood === "happy"));
+    });
+
+    let petDropSeq = [];
+    document.getElementById("petSimDropBtn")?.addEventListener("click", () => {
+      petDropSeq.forEach(clearTimeout);
+      petDropSeq = [];
+      const chip = document.getElementById("petDropChip");
+      chip?.classList.remove("is-dropping");
+      requestAnimationFrame(() => chip?.classList.add("is-dropping"));
+      setPetMoodUI("excited", false);
+      petDropSeq.push(setTimeout(() => { chip?.classList.remove("is-dropping"); setPetMoodUI("working", false); }, 900));
+      petDropSeq.push(setTimeout(() => { setPetMoodUI("happy", true); }, 2500));
+    });
+
+    function switchWorkbenchTab(key) {
+      if (!key) return;
+      document.querySelectorAll(".wb-tab, .app-sb-item").forEach((b) => {
+        b.classList.toggle("is-active", b.dataset.wb === key);
+      });
+      document.querySelectorAll(".wb-pane").forEach((p) => {
+        p.classList.toggle("is-active", p.id === `pane-${key}`);
+      });
+      petStageCtrl?.setActive(key === "pet");
+      if (key === "chat") playWorkbenchStream();
+    }
+
+    document.querySelectorAll("[data-wb]").forEach((btn) => {
+      btn.addEventListener("click", () => switchWorkbenchTab(btn.dataset.wb));
+    });
+    document.getElementById("replayChatBtn")?.addEventListener("click", playWorkbenchStream);
+    document.getElementById("jumpPetDemoBtn")?.addEventListener("click", () => {
+      switchWorkbenchTab("pet");
+      document.getElementById("workbench")?.scrollIntoView({ behavior: "smooth" });
+    });
+
+    // OCR Language Toggle
+    let ocrIsZh = true;
+    document.getElementById("ocrLangToggle")?.addEventListener("click", (e) => {
+      ocrIsZh = !ocrIsZh;
+      e.currentTarget.textContent = ocrIsZh ? "切换英文原文" : "切换中文对照";
+      const box = document.getElementById("ocrResultText");
+      if (!box) return;
+      box.innerHTML = ocrIsZh
+        ? "第四季度营业利润率达到 <strong>28.4%</strong>，主要受益于端侧本地推理吞吐提升。识别结果已自动保留公式符号（E = mc² · ∑(wᵢ × xᵢ) + b ≥ τ），可直接复制文本或一键发往智能问答。"
+        : "Operating Margin reached <strong>28.4%</strong> in Q4, driven by on-device inference throughput. Mathematical expressions (E = mc² · ∑(wᵢ × xᵢ) + b ≥ τ) are preserved locally without cloud OCR.";
+    });
+
+    // Interactive Invoice Switcher
+    const INVOICE_DATA = [
+      { badge: "价税勾稽一致（不含税 + 税额 = 合计）", badgeCls: "badge-ok", no: "2631 2000 0048 9127", date: "2026-11-18", pre: "¥12,000.00", tax: "¥720.00 (6%)", total: "¥12,720.00", totalCol: "#6ee7b7" },
+      { badge: "⚠ 检测到发票号码与 10 月报销记录重复", badgeCls: "badge-warn", no: "2631 2000 0031 5402", date: "2026-11-14", pre: "¥1,480.00", tax: "¥88.80 (6%)", total: "¥1,568.80", totalCol: "#fcd34d" },
+      { badge: "价税勾稽一致 · 已结构化写入明细表", badgeCls: "badge-ok", no: "0310 0230 0199 8821", date: "2026-11-10", pre: "¥3,260.00", tax: "¥423.80 (13%)", total: "¥3,683.80", totalCol: "#6ee7b7" }
+    ];
+    document.querySelectorAll("[data-inv]").forEach((row) => {
+      row.addEventListener("click", () => {
+        const d = INVOICE_DATA[Number(row.dataset.inv)] || INVOICE_DATA[0];
+        document.querySelectorAll("[data-inv]").forEach((r) => {
+          const active = r === row;
+          r.classList.toggle("is-sel", active);
+          r.style.background = active ? "rgba(129,140,248,0.14)" : "transparent";
+        });
+        const badgeEl = document.getElementById("invStatusBadge");
+        if (badgeEl) { badgeEl.className = d.badgeCls; badgeEl.textContent = d.badge; }
+        document.getElementById("invNo").textContent = d.no;
+        document.getElementById("invDate").textContent = d.date;
+        document.getElementById("invPre").textContent = d.pre;
+        document.getElementById("invTax").textContent = d.tax;
+        const tot = document.getElementById("invTotal");
+        if (tot) { tot.textContent = d.total; tot.style.color = d.totalCol; }
+      });
+    });
+
+    // Image to Excel Export Tip
+    document.getElementById("exportXlsxBtn")?.addEventListener("click", () => {
+      const tip = document.getElementById("exportXlsxTip");
+      if (tip) { tip.textContent = "✓ 已在本地生成《2026_研发采购汇总.xlsx》（含完整合并单元格格式）。"; tip.style.color = "#6ee7b7"; }
+    });
+
+    // Format Convert Presets & Progress Simulation
+    const CONV_PRESETS = {
+      "pdf-word": ["2026_产品白皮书_定稿.pdf → .docx", "季度财务预算明细表.pdf → .docx"],
+      "xls-pdf": ["华东区采购流水账.xlsx → .pdf", "研发工时统计表.xlsx → .pdf"],
+      "ppt-pdf": ["年度技术架构汇报.pptx → .pdf", "离线安全解决方案.pptx → .pdf"],
+      "md-word": ["API_设计说明书.md → .docx", "产品需求文档.md → .docx"]
+    };
+    document.querySelectorAll(".conv-preset").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".conv-preset").forEach((b) => b.classList.toggle("is-active", b === btn));
+        const pair = CONV_PRESETS[btn.dataset.preset] || CONV_PRESETS["pdf-word"];
+        document.getElementById("convFile1").textContent = pair[0];
+        document.getElementById("convFile2").textContent = pair[1];
+      });
+    });
+    document.getElementById("runConvBtn")?.addEventListener("click", () => {
+      const b1 = document.getElementById("convBar1");
+      const b2 = document.getElementById("convBar2");
+      const tip = document.getElementById("convStatusTip");
+      if (b1 && b2) {
+        b1.style.width = "12%"; b2.style.width = "8%";
+        if (tip) { tip.textContent = "正在本机离线无损转换中……"; tip.style.color = "#b9abff"; }
+        setTimeout(() => {
+          b1.style.width = "100%"; b2.style.width = "100%";
+          if (tip) { tip.textContent = "✓ 全部离线完成 · 耗时 0.4s，未上传任何字节。"; tip.style.color = "#6ee7b7"; }
+        }, 420);
+      }
+    });
+
+    /* ══ Section 5: Persona Workflow Tabs ══ */
+    const WORKFLOWS = {
+      research: [
+        { n: "01 · 导入文献库", t: "原目录关联数十篇 PDF", d: "直接绑定桌面论文文件夹，保持原有目录结构并自动提取章节与公式。" },
+        { n: "02 · 跨文精读追问", t: "提炼创新点与实验差异", d: "端侧 MLX 联合语义检索一次归纳多篇对比方法，自动附带原文引用页码。" },
+        { n: "03 · 结构化沉淀", t: "生成导图与 Word 综述", d: "一键输出分层思维导图或排版规范的 Word 文献笔记，断网同样可用。" },
+      ],
+      legal: [
+        { n: "01 · 双版文档输入", t: "拖入初稿与对方修订版", d: "支持 Word 与扫描件 PDF 同框解析，绝不把涉密商业条款上传第三方。" },
+        { n: "02 · 条款级差异审计", t: "自动捕获关键权责变更", d: "精确标红金额、违约责任、付款节点及保密期限实质性变化，防遗漏。" },
+        { n: "03 · 风险矩阵导出", t: "输出差异报告与抽表", d: "按自定义列一键对批量合同抽取关键字段汇总为 .xlsx 或对比 Word 报告。" },
+      ],
+      finance: [
+        { n: "01 · 批量票据拖入", t: "混合 PDF 专票与小票截图", d: "支持多格式混合入队，框内支持高倍率缩放平移与快速浏览原文。" },
+        { n: "02 · 价税勾稽核验", t: "自动算平税额与查重预警", d: "本地抽取出开票号、税率与价税合计，发现重号或账目差额立即标红。" },
+        { n: "03 · 一键汇总入账", t: "标准 Excel 明细表交付", d: "校对确认字段后直接导出财务报销明细表 .xlsx 与完整源票存档。" },
+      ],
+      product: [
+        { n: "01 · 目录热监听同步", t: "自动跟踪技术方案与 PRD", d: "绑定本地项目文档库后，保存新版设计说明时后台自动切片更新索引。" },
+        { n: "02 · 截图与表格还原", t: "⌘⇧2 识字提取复杂图表", d: "遇到截图架构数据直接框选识字或还原合并单元格 Excel，省去手抄。" },
+        { n: "03 · 伴侣随时待命", t: "3D 桌面伴侣快速分发", d: "随时把访达文档拖给桌面 3D 伴侣，直接唤起摘要、格式转换或对话。" },
+      ],
+    };
+
+    const wfStepsBox = document.getElementById("wfSteps");
+    function renderWorkflow(key) {
+      const steps = WORKFLOWS[key] || WORKFLOWS.research;
+      if (!wfStepsBox) return;
+      wfStepsBox.innerHTML = steps
+        .map(
+          (s) => `
+          <div class="glass-box wf-step">
+            <div class="wf-num">${s.n}</div>
+            <h3 class="wf-step-title">${s.t}</h3>
+            <p class="wf-step-desc">${s.d}</p>
+          </div>`
+        )
+        .join("");
+    }
+    renderWorkflow("research");
+    document.querySelectorAll(".wf-pill").forEach((p) => {
+      p.addEventListener("click", () => {
+        document.querySelectorAll(".wf-pill").forEach((x) => x.classList.toggle("is-active", x === p));
+        renderWorkflow(p.dataset.wf);
+      });
+    });
+
+    /* ══ Section 6: FAQ Accordion & Download Modal ══ */
+    document.querySelectorAll(".faq-q").forEach((qBtn) => {
+      qBtn.addEventListener("click", () => {
+        const item = qBtn.closest(".faq-item");
+        const open = item.classList.toggle("is-open");
+        qBtn.setAttribute("aria-expanded", String(open));
+      });
+    });
+
+    const dlModal = document.getElementById("downloadModal");
+    const dlNote = document.getElementById("dlNote");
+    function openDlModal() { dlModal?.classList.add("is-open"); }
+    function closeDlModal() { dlModal?.classList.remove("is-open"); }
+
+    document.querySelectorAll("[data-open-download]").forEach((b) => b.addEventListener("click", openDlModal));
+    document.getElementById("closeDlModal")?.addEventListener("click", closeDlModal);
+    document.getElementById("confirmDlAction")?.addEventListener("click", () => {
+      if (dlNote) {
+        dlNote.textContent = "已定位本地发行包路径：release/文识通.app 与对应 .dmg 安装镜像可直接安装运行。";
+        dlNote.style.color = "#36d67e";
+      }
+    });
+    document.getElementById("jumpWorkbenchBtn")?.addEventListener("click", () => {
+      closeDlModal();
+      document.getElementById("workbench")?.scrollIntoView({ behavior: "smooth" });
+    });
+    dlModal?.addEventListener("click", (e) => { if (e.target === dlModal) closeDlModal(); });
+
+    /* ══ Section 1: Fixed-Geometry Real Optical Glass 3D Stage ══ */
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reducedMotion) {
+      document.documentElement.classList.add("no-webgl");
+    } else {
+      try {
+        initHeroGlass();
+      } catch (err) {
+        console.error("WebGL fallback:", err);
+        document.documentElement.classList.add("no-webgl");
+      }
+    }
+
+    function initHeroGlass() {
+      const canvas = document.getElementById("webglStage");
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(heroEl.clientWidth, heroEl.clientHeight);
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.05;
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x040508);
+
+      const pmrem = new THREE.PMREMGenerator(renderer);
+      scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.035).texture;
+      scene.environmentIntensity = 0.28;
+      scene.environmentRotation.set(0.38, 0.72, 0.22);
+
+      const keyLight = new THREE.DirectionalLight(0xf4f8ff, 1.8);
+      keyLight.position.set(-520, 580, 680);
+      scene.add(keyLight);
+
+      const rimLight = new THREE.DirectionalLight(0xdbeafe, 1.5);
+      rimLight.position.set(580, 320, 360);
+      scene.add(rimLight);
+
+      const underLight = new THREE.DirectionalLight(0xa5b4fc, 1.35);
+      underLight.position.set(220, -480, 260);
+      scene.add(underLight);
+
+      // Luminous studio backdrop mesh behind the refracting slabs
+      const bgCanvas = document.createElement("canvas");
+      bgCanvas.width = 1024;
+      bgCanvas.height = 640;
+      const bCtx = bgCanvas.getContext("2d");
+      bCtx.fillStyle = "#040508";
+      bCtx.fillRect(0, 0, 1024, 640);
+
+      const shaft = bCtx.createLinearGradient(80, 0, 740, 640);
+      shaft.addColorStop(0, "rgba(180, 205, 255, 0.24)");
+      shaft.addColorStop(0.38, "rgba(120, 145, 230, 0.10)");
+      shaft.addColorStop(0.75, "rgba(255, 255, 255, 0.02)");
+      shaft.addColorStop(1, "rgba(0, 0, 0, 0)");
+      bCtx.fillStyle = shaft;
+      bCtx.fillRect(0, 0, 1024, 640);
+
+      const orb1 = bCtx.createRadialGradient(280, 200, 10, 280, 200, 340);
+      orb1.addColorStop(0, "rgba(220, 232, 255, 0.22)");
+      orb1.addColorStop(0.5, "rgba(130, 140, 248, 0.08)");
+      orb1.addColorStop(1, "rgba(0, 0, 0, 0)");
+      bCtx.fillStyle = orb1;
+      bCtx.fillRect(0, 0, 1024, 640);
+
+      const orb2 = bCtx.createRadialGradient(780, 440, 10, 780, 440, 300);
+      orb2.addColorStop(0, "rgba(167, 139, 250, 0.16)");
+      orb2.addColorStop(0.6, "rgba(56, 189, 248, 0.06)");
+      orb2.addColorStop(1, "rgba(0, 0, 0, 0)");
+      bCtx.fillStyle = orb2;
+      bCtx.fillRect(0, 0, 1024, 640);
+
+      bCtx.strokeStyle = "rgba(255, 255, 255, 0.065)";
+      bCtx.lineWidth = 1.2;
+      for (let k = -400; k < 1400; k += 120) {
+        bCtx.beginPath();
+        bCtx.moveTo(k, 0);
+        bCtx.lineTo(k + 420, 640);
+        bCtx.stroke();
+      }
+      const bgTex = new THREE.CanvasTexture(bgCanvas);
+      bgTex.colorSpace = THREE.SRGBColorSpace;
+      const backdropMesh = new THREE.Mesh(
+        new THREE.PlaneGeometry(3600, 2250),
+        new THREE.MeshBasicMaterial({ map: bgTex, depthWrite: true })
+      );
+      backdropMesh.position.set(0, 0, -240);
+      scene.add(backdropMesh);
+
+      const camera = new THREE.PerspectiveCamera(30, heroEl.clientWidth / heroEl.clientHeight, 10, 6000);
+
+      let W = heroEl.clientWidth;
+      let H = heroEl.clientHeight;
+      let S = 1;
+      let blockW = 1400;
+      let blockH = 760;
+      let navH = 82;
+      let gapPx = 14;
+      let panelH = blockH - navH - gapPx;
+      let isPortrait = false;
+
+      function updateLayoutMetrics() {
+        W = heroEl.clientWidth;
+        H = heroEl.clientHeight;
+        isPortrait = W < H;
+        const sideM = isPortrait ? 14 : W * 0.055;
+        const vertM = isPortrait ? 30 : H * 0.082;
+        blockW = Math.max(300, W - sideM * 2);
+        blockH = Math.max(460, H - vertM * 2);
+        S = blockW / 1730;
+        navH = isPortrait ? Math.max(54, blockH * 0.092) : blockH * 0.105;
+        gapPx = isPortrait ? 10 : 14 * Math.max(0.65, S);
+        panelH = blockH - navH - gapPx;
+
+        camera.aspect = W / H;
+        const fovRad = THREE.MathUtils.degToRad(30);
+        camera.position.z = H / (2 * Math.tan(fovRad / 2));
+        camera.updateProjectionMatrix();
+        renderer.setSize(W, H);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      }
+      updateLayoutMetrics();
+
+      const glowUniforms = {
+        uCursor: { value: new THREE.Vector3(0, 0, 0) },
+        uGlowAlpha: { value: 0 },
+        uScale: { value: Math.max(0.45, S) },
+      };
+
+      function createGlassMaterial(iridBase = 0.35) {
+        const mat = new THREE.MeshPhysicalMaterial({
+          color: 0x181c26,
+          transmission: 0.74,
+          ior: 1.52,
+          thickness: 32,
+          attenuationColor: new THREE.Color(0x141824),
+          attenuationDistance: 85,
+          roughness: 0.075,
+          metalness: 0.0,
+          clearcoat: 1.0,
+          clearcoatRoughness: 0.12,
+          specularIntensity: 1.0,
+          specularColor: new THREE.Color(0xeef5ff),
+          iridescence: iridBase,
+          iridescenceIOR: 1.38,
+          iridescenceThicknessRange: [260, 560],
+          envMapIntensity: 0.65,
+        });
+        mat.onBeforeCompile = (shader) => {
+          shader.uniforms.uCursor = glowUniforms.uCursor;
+          shader.uniforms.uGlowAlpha = glowUniforms.uGlowAlpha;
+          shader.uniforms.uScale = glowUniforms.uScale;
+          shader.vertexShader = shader.vertexShader
+            .replace("#include <common>", "#include <common>\nvarying vec3 vWorldPos;")
+            .replace("#include <worldpos_vertex>", "#include <worldpos_vertex>\nvWorldPos = (modelMatrix * vec4(transformed, 1.0)).xyz;");
+          shader.fragmentShader = shader.fragmentShader
+            .replace("#include <common>", "#include <common>\nuniform vec3 uCursor;\nuniform float uGlowAlpha;\nuniform float uScale;\nvarying vec3 vWorldPos;")
+            .replace(
+              "#include <emissivemap_fragment>",
+              `#include <emissivemap_fragment>
+               float dCursor = length(vWorldPos.xy - uCursor.xy);
+               float radius = max(140.0, 320.0 * uScale);
+               float glow = exp(-1.55 * pow(dCursor / radius, 2.0));
+               totalEmissiveRadiance += vec3(0.46, 0.44, 0.72) * 0.18 * glow * uGlowAlpha;`
+            );
+        };
+        return mat;
+      }
+
+      let primaryHover = false;
+      let paperHover = false;
+      let hoveredNavIdx = -1;
+
+      function roundFillRect(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); ctx.fill(); }
+      function roundStrokeRect(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); ctx.stroke(); }
+
+      function paintNavTexture(texCanvas) {
+        const dpr = 2;
+        texCanvas.width = Math.round(blockW * dpr);
+        texCanvas.height = Math.round(navH * dpr);
+        const ctx = texCanvas.getContext("2d");
+        ctx.scale(dpr, dpr);
+        ctx.clearRect(0, 0, blockW, navH);
+
+        const ts = isPortrait ? Math.max(0.72, blockW / 440) : Math.max(0.78, S);
+        const padX = isPortrait ? 18 : Math.max(20, 30 * S);
+        const midY = navH / 2;
+
+        const ms = isPortrait ? 20 : Math.max(19, 24 * S);
+        ctx.strokeStyle = "rgba(255,255,255,0.88)";
+        ctx.lineWidth = Math.max(1.3, 1.75 * ts);
+        roundStrokeRect(ctx, padX, midY - ms / 2, ms, ms, 5);
+        ctx.fillStyle = "#36d67e";
+        ctx.fillRect(padX + ms * 0.3, midY - ms * 0.16, ms * 0.4, ms * 0.13);
+        ctx.fillStyle = "rgba(255,255,255,0.88)";
+        ctx.fillRect(padX + ms * 0.3, midY + ms * 0.09, ms * 0.28, ms * 0.12);
+
+        ctx.fillStyle = "#ffffff";
+        ctx.font = `600 ${Math.round(16 * ts)}px "Inter", "PingFang SC", sans-serif`;
+        ctx.textBaseline = "middle";
+        ctx.fillText("文识通", padX + ms + 10, midY);
+
+        if (!isPortrait) {
+          ctx.font = `500 ${Math.max(12, Math.round(13.5 * S))}px "Inter", "PingFang SC", sans-serif`;
+          ctx.textAlign = "center";
+          const links = ["交互工作台", "核心能力", "隐私架构", "使用场景", "常见问题"];
+          const linkStep = Math.max(88, Math.min(132, 146 * S));
+          const midX = blockW * 0.485;
+          links.forEach((label, i) => {
+            const isActiveNav = hoveredNavIdx === i;
+            ctx.fillStyle = isActiveNav ? "#ffffff" : "rgba(255,255,255,0.85)";
+            const lx = midX + (i - 2) * linkStep;
+            ctx.fillText(label, lx, midY);
+            if (isActiveNav) {
+              ctx.fillStyle = "#b9abff";
+              ctx.fillRect(lx - 14, midY + 13, 28, 1.5);
+            }
+          });
+        }
+
+        ctx.textAlign = "right";
+        ctx.font = `500 ${isPortrait ? 12 : Math.max(12, Math.round(13.5 * S))}px "Inter", "PingFang SC", sans-serif`;
+        ctx.fillStyle = "rgba(255,255,255,0.84)";
+        const statusLabel = isPortrait ? "Apple Silicon" : "Apple Silicon · 纯离线";
+        ctx.fillText(statusLabel, blockW - padX, midY);
+
+        const tw = ctx.measureText(statusLabel).width;
+        ctx.fillStyle = "#36d67e";
+        ctx.beginPath();
+        ctx.arc(blockW - padX - tw - 10, midY, 3, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.textAlign = "left";
+      }
+
+      function paintHeroTexture(texCanvas) {
+        const dpr = 2;
+        texCanvas.width = Math.round(blockW * dpr);
+        texCanvas.height = Math.round(panelH * dpr);
+        const ctx = texCanvas.getContext("2d");
+        ctx.scale(dpr, dpr);
+        ctx.clearRect(0, 0, blockW, panelH);
+
+        const ts = isPortrait ? Math.max(0.75, blockW / 440) : Math.max(0.78, S);
+        const leftX = isPortrait ? blockW * 0.06 : blockW * 0.055;
+        const eyebrowY = isPortrait ? panelH * 0.095 : panelH * 0.145;
+
+        // Direction 1 Eyebrow
+        ctx.fillStyle = "rgba(185, 171, 255, 0.78)";
+        ctx.font = `500 ${isPortrait ? 10.5 : Math.max(10.5, Math.round(12 * S))}px "Inter", "PingFang SC", sans-serif`;
+        ctx.fillText("APPLE SILICON · 本地离线文档 AI", leftX, eyebrowY);
+
+        // Direction 1 Headline: 3 crisp lines fitted cleanly inside Shard A
+        const h1Brand = isPortrait ? Math.min(blockW * 0.105, panelH * 0.076) : Math.min(blockW * 0.044, panelH * 0.092);
+        const h1Sub = isPortrait ? Math.min(blockW * 0.088, panelH * 0.064) : Math.min(blockW * 0.036, panelH * 0.078);
+
+        ctx.font = `600 ${h1Brand}px "Inter", "PingFang SC", "Noto Sans SC", sans-serif`;
+        const y1 = eyebrowY + h1Brand * 1.22;
+        const y2 = y1 + h1Sub * 1.32;
+        const y3 = y2 + h1Sub * 1.24;
+
+        const grad = ctx.createLinearGradient(0, y1 - h1Brand, 0, y3 + h1Sub * 0.2);
+        grad.addColorStop(0, "#ffffff");
+        grad.addColorStop(0.55, "#e2e4ec");
+        grad.addColorStop(1, "#aeb2c2");
+        ctx.fillStyle = grad;
+
+        ctx.fillText("文识通", leftX, y1);
+        ctx.font = `600 ${h1Sub}px "Inter", "PingFang SC", "Noto Sans SC", sans-serif`;
+        ctx.fillText("离线读懂你的", leftX, y2);
+        ctx.fillText("万份本地文档。", leftX, y3);
+
+        // Value Proposition Subline
+        const subSize = isPortrait ? 12.5 : Math.max(12.5, Math.round(15 * S));
+        ctx.font = `400 ${subSize}px "Inter", "PingFang SC", sans-serif`;
+        ctx.fillStyle = "rgba(255,255,255,0.62)";
+        const subY = y3 + (isPortrait ? 24 : Math.max(26, 36 * S));
+        if (isPortrait) {
+          ctx.fillText("MLX 端侧模型、混合知识库与光学 OCR。", leftX, subY);
+          ctx.fillText("识读检索全留驻你的 Mac —— 零上传。", leftX, subY + subSize * 1.55);
+        } else {
+          ctx.fillText("本地 MLX 端侧模型、混合知识库、OCR 与票据核验。", leftX, subY);
+          ctx.fillText("识读、检索、整理全驻留你的 Mac —— 零云端上传。", leftX, subY + subSize * 1.55);
+        }
+
+        // Primary & Secondary CTAs
+        const btnW = isPortrait ? 132 : Math.max(132, Math.round(152 * S));
+        const btnH = isPortrait ? 38 : Math.max(38, Math.round(44 * S));
+        const btnY = subY + subSize * 2.45;
+        ctx.fillStyle = primaryHover ? "#36d67e" : "#ffffff";
+        roundFillRect(ctx, leftX, btnY, btnW, btnH, 8);
+        ctx.fillStyle = "#0b0b0f";
+        ctx.font = `600 ${isPortrait ? 13 : Math.max(12.5, Math.round(14 * S))}px "Inter", "PingFang SC", sans-serif`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText("获取 macOS 版", leftX + btnW / 2, btnY + btnH / 2 + 0.5);
+
+        const linkX = leftX + btnW + (isPortrait ? 14 : Math.max(18, Math.round(24 * S)));
+        ctx.textAlign = "left";
+        ctx.fillStyle = paperHover ? "#b9abff" : "rgba(255,255,255,0.9)";
+        ctx.font = `500 ${isPortrait ? 13.5 : Math.max(12.5, Math.round(14 * S))}px "Inter", "PingFang SC", sans-serif`;
+        ctx.fillText("探索五大引擎 →", linkX, btnY + btnH / 2 + 0.5);
+        if (paperHover) {
+          ctx.fillRect(linkX, btnY + btnH / 2 + 11, 108, 1.4);
+        }
+
+        // Bottom corner captions (Right-side optical glass shards intentionally left clean & text-free)
+        ctx.textBaseline = "alphabetic";
+        ctx.font = `500 ${isPortrait ? 10.5 : Math.max(10, Math.round(11.5 * S))}px "Inter", sans-serif`;
+        ctx.fillStyle = "rgba(255,255,255,0.38)";
+        const botY = panelH - (isPortrait ? 26 : Math.max(20, 26 * S));
+        ctx.textAlign = "left";
+        ctx.fillText("© 文识通 · Offline First", leftX, botY);
+        ctx.textAlign = "right";
+        ctx.fillText(isPortrait ? "MLX · RAG · OCR" : "端侧智能 · 零云端上传", blockW - leftX, botY);
+        ctx.textAlign = "left";
+
+        // Sync overlay hit boxes
+        const proxy = document.getElementById("panelProxy");
+        if (proxy) {
+          const offsetY = navH + gapPx;
+          const b1 = document.getElementById("btnPrimary");
+          const b2 = document.getElementById("btnShatter");
+          if (b1) {
+            b1.style.left = `${leftX}px`;
+            b1.style.top = `${offsetY + btnY}px`;
+            b1.style.width = `${btnW}px`;
+            b1.style.height = `${btnH}px`;
+          }
+          if (b2) {
+            b2.style.left = `${linkX - 6}px`;
+            b2.style.top = `${offsetY + btnY}px`;
+            b2.style.width = `134px`;
+            b2.style.height = `${btnH}px`;
+          }
+          const linkStep = Math.max(88, Math.min(132, 146 * S));
+          const midX = blockW * 0.485;
+          ["btnNavWb", "btnNavFeat", "btnNavPriv", "btnNavFlow", "btnNavFaq"].forEach((id, i) => {
+            const el = document.getElementById(id);
+            if (!el) return;
+            if (isPortrait) {
+              el.style.display = "none";
+            } else {
+              el.style.display = "block";
+              el.style.left = `${midX + (i - 2) * linkStep - 44}px`;
+              el.style.top = `${(navH - 36) / 2}px`;
+              el.style.width = `88px`;
+              el.style.height = `36px`;
+            }
+          });
+        }
+      }
+
+      const navCanvas = document.createElement("canvas");
+      const heroCanvas = document.createElement("canvas");
+      paintNavTexture(navCanvas);
+      paintHeroTexture(heroCanvas);
+
+      let navTex = new THREE.CanvasTexture(navCanvas);
+      navTex.colorSpace = THREE.SRGBColorSpace;
+      let heroTex = new THREE.CanvasTexture(heroCanvas);
+      heroTex.colorSpace = THREE.SRGBColorSpace;
+
+      const rootGroup = new THREE.Group();
+      scene.add(rootGroup);
+      const pieces = [];
+
+      function buildRoundedPolygonShape(pts, radius) {
+        const shape = new THREE.Shape();
+        const n = pts.length;
+        for (let i = 0; i < n; i++) {
+          const prev = pts[(i - 1 + n) % n];
+          const curr = pts[i];
+          const next = pts[(i + 1) % n];
+          const v1 = new THREE.Vector2().subVectors(prev, curr);
+          const v2 = new THREE.Vector2().subVectors(next, curr);
+          const r = Math.min(radius, v1.length() * 0.36, v2.length() * 0.36);
+          v1.normalize().multiplyScalar(r);
+          v2.normalize().multiplyScalar(r);
+          const pStart = new THREE.Vector2().addVectors(curr, v1);
+          const pEnd = new THREE.Vector2().addVectors(curr, v2);
+          if (i === 0) shape.moveTo(pStart.x, pStart.y);
+          else shape.lineTo(pStart.x, pStart.y);
+          shape.quadraticCurveTo(curr.x, curr.y, pEnd.x, pEnd.y);
+        }
+        shape.closePath();
+        return shape;
+      }
+
+      function computePieceGeometries(ptsNorm, rectOriginX, rectOriginY, rectW, rectH) {
+        const halfGap = isPortrait ? 5 : 7 * Math.max(0.65, S);
+        const worldPts = ptsNorm.map(([nx, ny]) => {
+          const px = rectOriginX + nx * rectW - blockW / 2;
+          const py = blockH / 2 - (rectOriginY + ny * rectH);
+          return new THREE.Vector2(px, py);
+        });
+        const cx = worldPts.reduce((s, p) => s + p.x, 0) / worldPts.length;
+        const cy = worldPts.reduce((s, p) => s + p.y, 0) / worldPts.length;
+        const insetPts = worldPts.map((p) => {
+          const dx = p.x - cx;
+          const dy = p.y - cy;
+          const len = Math.hypot(dx, dy) || 1;
+          const shrink = Math.min(halfGap, len * 0.25);
+          return new THREE.Vector2(p.x - (dx / len) * shrink - cx, p.y - (dy / len) * shrink - cy);
+        });
+        const cornerR = Math.min(isPortrait ? 12 : 18 * Math.max(0.65, S), rectH * 0.18);
+        const shape = buildRoundedPolygonShape(insetPts, cornerR);
+        const depth = isPortrait ? 11 : 16 * Math.max(0.75, S);
+        const bevel = isPortrait ? 2.1 : 2.8 * Math.max(0.75, S);
+
+        const extGeo = new THREE.ExtrudeGeometry(shape, {
+          depth,
+          bevelEnabled: true,
+          bevelThickness: bevel,
+          bevelSize: bevel,
+          bevelSegments: 5,
+          curveSegments: 10,
+        });
+        extGeo.translate(0, 0, -depth / 2);
+
+        const printGeo = new THREE.ShapeGeometry(shape, 10);
+        const pos = printGeo.attributes.position;
+        const uvs = new Float32Array(pos.count * 2);
+        for (let i = 0; i < pos.count; i++) {
+          const vx = pos.getX(i) + cx + blockW / 2 - rectOriginX;
+          const vy = blockH / 2 - (pos.getY(i) + cy) - rectOriginY;
+          uvs[i * 2] = vx / rectW;
+          uvs[i * 2 + 1] = 1 - vy / rectH;
+        }
+        printGeo.setAttribute("uv", new THREE.BufferAttribute(uvs, 2));
+
+        const rimPts = shape.getPoints(36).map((v) => new THREE.Vector3(v.x, v.y, depth / 2 + bevel * 0.72));
+        const rimGeo = new THREE.BufferGeometry().setFromPoints(rimPts);
+        return { extGeo, printGeo, rimGeo, cx, cy, zPrint: depth / 2 + bevel + 0.65 };
+      }
+
+      function getShardPolys() {
+        if (isPortrait) {
+          return [
+            [[0, 0], [1, 0], [1, 0.56], [0, 0.61]],
+            [[0, 0.61], [0.46, 0.585], [0.38, 0.78], [0, 0.75]],
+            [[0.46, 0.585], [1, 0.56], [1, 0.81], [0.38, 0.78]],
+            [[0, 0.75], [0.55, 0.79], [0.48, 1], [0, 1]],
+            [[0.55, 0.79], [1, 0.81], [1, 1], [0.48, 1]],
+          ];
+        }
+        // Fixed rigid landscape cut pattern (wider Shard A on left for crystal-clear headline!)
+        const tAB = 0.295;
+        const tBC = 0.560;
+        const tCE = 0.840;
+        const bAD = 0.395;
+        const bDE = 0.755;
+        const j0 = [0.440, 0.710];
+        const j1 = [0.530, 0.605];
+        const j2 = [0.735, 0.485];
+
+        return [
+          [[0, 0], [tAB, 0], j0, [bAD, 1], [0, 1]],
+          [[tAB, 0], [tBC, 0], j1, j0],
+          [[tBC, 0], [tCE, 0], j2, j1],
+          [j0, j1, j2, [bDE, 1], [bAD, 1]],
+          [[tCE, 0], [1, 0], [1, 1], [bDE, 1], j2],
+        ];
+      }
+
+      function buildScenePieces() {
+        pieces.forEach((p) => {
+          p.glassMesh.geometry.dispose();
+          p.printMesh.geometry.dispose();
+          p.rimLine.geometry.dispose();
+          rootGroup.remove(p.group);
+        });
+        pieces.length = 0;
+
+        const addPiece = (ptsNorm, ox, oy, rw, rh, tex, introOrder, shardAction) => {
+          const g = computePieceGeometries(ptsNorm, ox, oy, rw, rh);
+          const glassMat = createGlassMaterial(0.35);
+          const glassMesh = new THREE.Mesh(g.extGeo, glassMat);
+          const printMat = new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false });
+          const printMesh = new THREE.Mesh(g.printGeo, printMat);
+          printMesh.position.z = g.zPrint;
+
+          const rimMat = new THREE.LineBasicMaterial({ color: 0xe6efff, transparent: true, opacity: 0.22 });
+          const rimLine = new THREE.LineLoop(g.rimGeo, rimMat);
+
+          const container = new THREE.Group();
+          container.add(glassMesh, printMesh, rimLine);
+          container.position.set(g.cx, g.cy, -220);
+
+          rootGroup.add(container);
+          pieces.push({
+            group: container,
+            glassMesh,
+            glassMat,
+            printMesh,
+            rimLine,
+            rimMat,
+            shardAction,
+            baseX: g.cx,
+            baseY: g.cy,
+            introDelay: introOrder * 0.032,
+            zSpring: 0, zVel: 0,
+            rxSpring: 0, rxVel: 0,
+            rySpring: 0, ryVel: 0,
+            shatterVel: new THREE.Vector3(),
+            shatterRot: new THREE.Vector3(),
+            irid: 0.35, env: 0.65, rimOp: 0.22,
+          });
+        };
+
+        addPiece([[0, 0], [1, 0], [1, 1], [0, 1]], 0, 0, blockW, navH, navTex, 0, null);
+        const actions = [null, null, null, null, null];
+        const polys = getShardPolys();
+        const panelY = navH + gapPx;
+        polys.forEach((poly, i) => addPiece(poly, 0, panelY, blockW, panelH, heroTex, i + 1, actions[i]));
+      }
+      buildScenePieces();
+
+      // Floating "← 返回玻璃视图" sliver
+      const sliverGroup = new THREE.Group();
+      const sliverCanvas = document.createElement("canvas");
+      sliverCanvas.width = 400;
+      sliverCanvas.height = 160;
+      const sCtx = sliverCanvas.getContext("2d");
+      sCtx.fillStyle = "#ffffff";
+      sCtx.font = `500 32px "Inter", "PingFang SC", sans-serif`;
+      sCtx.textAlign = "center";
+      sCtx.textBaseline = "middle";
+      sCtx.fillText("← 返回玻璃视图", 200, 80);
+      const sliverTex = new THREE.CanvasTexture(sliverCanvas);
+      sliverTex.colorSpace = THREE.SRGBColorSpace;
+
+      const sliverShape = buildRoundedPolygonShape(
+        [new THREE.Vector2(-115, 36), new THREE.Vector2(95, 48), new THREE.Vector2(128, -28), new THREE.Vector2(-102, -38)],
+        16
+      );
+      const sliverGeo = new THREE.ExtrudeGeometry(sliverShape, {
+        depth: 12, bevelEnabled: true, bevelSize: 2.5, bevelThickness: 2.5, bevelSegments: 5, curveSegments: 10
+      });
+      sliverGeo.translate(0, 0, -6);
+      const sliverGlass = new THREE.Mesh(sliverGeo, createGlassMaterial(0.35));
+      const sliverRim = new THREE.LineLoop(
+        new THREE.BufferGeometry().setFromPoints(sliverShape.getPoints(36).map((v) => new THREE.Vector3(v.x, v.y, 7.8))),
+        new THREE.LineBasicMaterial({ color: 0xe6efff, transparent: true, opacity: 0.35 })
+      );
+      const sliverPrint = new THREE.Mesh(
+        new THREE.PlaneGeometry(210, 84),
+        new THREE.MeshBasicMaterial({ map: sliverTex, transparent: true, depthWrite: false })
+      );
+      sliverPrint.position.z = 9.2;
+      sliverGroup.add(sliverGlass, sliverRim, sliverPrint);
+      sliverGroup.scale.set(0.001, 0.001, 0.001);
+      sliverGroup.visible = false;
+      scene.add(sliverGroup);
+
+      // Interaction state
+      const pointer = { x: 0, y: 0, nx: 0, ny: 0, active: false };
+      let rotX = 0;
+      let rotY = 0;
+      let hoveredPiece = null;
+      let state = "entering";
+      let animClock = 0;
+      const raycaster = new THREE.Raycaster();
+      const pointerNDC = new THREE.Vector2(99, 99);
+
+      heroEl.addEventListener("pointermove", (e) => {
+        const rect = heroEl.getBoundingClientRect();
+        const lx = e.clientX - rect.left;
+        const ly = e.clientY - rect.top;
+        pointer.active = true;
+        pointer.nx = (lx / W) * 2 - 1;
+        pointer.ny = -(ly / H) * 2 + 1;
+        pointer.x = lx - W / 2;
+        pointer.y = H / 2 - ly;
+        pointerNDC.set(pointer.nx, pointer.ny);
+      });
+      heroEl.addEventListener("pointerleave", () => { pointer.active = false; });
+
+      // Clicking right-side module shards navigates smoothly to Workbench / Features!
+      canvas.addEventListener("click", () => {
+        if (state !== "assembled" || !hoveredPiece || !hoveredPiece.shardAction) return;
+        const act = hoveredPiece.shardAction;
+        if (act === "features") {
+          document.getElementById("features")?.scrollIntoView({ behavior: "smooth" });
+        } else {
+          switchWorkbenchTab(act);
+          document.getElementById("workbench")?.scrollIntoView({ behavior: "smooth" });
+        }
+      });
+
+      function updateHoverFromHits() {
+        if (state !== "assembled" || !heroInView) {
+          hoveredPiece = null;
+          return;
+        }
+        raycaster.setFromCamera(pointerNDC, camera);
+        const hits = raycaster.intersectObjects(pieces.map((p) => p.glassMesh), false);
+        if (hits.length > 0 && pointer.active) {
+          const hitMesh = hits[0].object;
+          hoveredPiece = pieces.find((p) => p.glassMesh === hitMesh) || null;
+          glowUniforms.uCursor.value.copy(hits[0].point);
+          canvas.style.cursor = hoveredPiece?.shardAction ? "pointer" : "default";
+        } else {
+          hoveredPiece = null;
+          canvas.style.cursor = "default";
+        }
+      }
+
+      const btnPrimary = document.getElementById("btnPrimary");
+      const btnShatter = document.getElementById("btnShatter");
+      const btnBack = document.getElementById("btnBack");
+      const termsView = document.getElementById("termsView");
+      const scrollCue = document.getElementById("scrollCue");
+
+      btnPrimary?.addEventListener("mouseenter", () => {
+        primaryHover = true;
+        paintHeroTexture(heroCanvas);
+        heroTex.needsUpdate = true;
+      });
+      btnPrimary?.addEventListener("mouseleave", () => {
+        primaryHover = false;
+        paintHeroTexture(heroCanvas);
+        heroTex.needsUpdate = true;
+      });
+      btnPrimary?.addEventListener("click", openDlModal);
+
+      [
+        ["btnNavWb", "#workbench"],
+        ["btnNavFeat", "#features"],
+        ["btnNavPriv", "#privacy"],
+        ["btnNavFlow", "#workflows"],
+        ["btnNavFaq", "#faq"],
+      ].forEach(([id, targetSel], idx) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.addEventListener("click", () => document.querySelector(targetSel)?.scrollIntoView({ behavior: "smooth" }));
+        el.addEventListener("mouseenter", () => {
+          hoveredNavIdx = idx;
+          paintNavTexture(navCanvas);
+          navTex.needsUpdate = true;
+        });
+        el.addEventListener("mouseleave", () => {
+          if (hoveredNavIdx === idx) hoveredNavIdx = -1;
+          paintNavTexture(navCanvas);
+          navTex.needsUpdate = true;
+        });
+      });
+
+      btnShatter?.addEventListener("mouseenter", () => {
+        paperHover = true;
+        paintHeroTexture(heroCanvas);
+        heroTex.needsUpdate = true;
+      });
+      btnShatter?.addEventListener("mouseleave", () => {
+        paperHover = false;
+        paintHeroTexture(heroCanvas);
+        heroTex.needsUpdate = true;
+      });
+
+      function triggerShatter() {
+        if (state !== "assembled") return;
+        state = "shattering";
+        animClock = 0;
+        if (scrollCue) scrollCue.style.opacity = "0";
+        document.getElementById("domOverlay").style.pointerEvents = "none";
+        pieces.forEach((p, idx) => {
+          const ang = Math.atan2(p.baseY, p.baseX) + (Math.random() - 0.5) * 0.45;
+          const speed = 1080 + Math.random() * 580;
+          p.shatterVel.set(Math.cos(ang) * speed, Math.sin(ang) * speed - 220, 640 + Math.random() * 480);
+          p.shatterRot.set((Math.random() - 0.5) * 3.4, (Math.random() - 0.5) * 3.4, (Math.random() - 0.5) * 2.6);
+          p.delay = idx * 0.022;
+        });
+        setTimeout(() => {
+          termsView.classList.add("is-visible");
+          sliverGroup.visible = true;
+          backdropMesh.visible = false;
+        }, 280);
+        setTimeout(() => {
+          if (state === "shattering") {
+            state = "shattered";
+            pieces.forEach((p) => { p.group.visible = false; });
+          }
+        }, 760);
+      }
+
+      function triggerReassemble() {
+        if (state !== "shattered" && state !== "shattering") return;
+        termsView.classList.remove("is-visible");
+        backdropMesh.visible = true;
+        state = "assembling";
+        animClock = 0;
+        pieces.forEach((p, idx) => {
+          p.group.visible = true;
+          p.startPos = p.group.position.clone();
+          p.startRot = p.group.rotation.clone();
+          p.delay = idx * 0.03;
+        });
+        setTimeout(() => {
+          state = "assembled";
+          sliverGroup.visible = false;
+          if (scrollCue) scrollCue.style.opacity = "1";
+          pieces.forEach((p) => {
+            p.group.position.set(p.baseX, p.baseY, 0);
+            p.group.rotation.set(0, 0, 0);
+          });
+        }, 780);
+      }
+
+      btnShatter?.addEventListener("click", triggerShatter);
+      btnBack?.addEventListener("click", triggerReassemble);
+      window.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          if (dlModal?.classList.contains("is-open")) closeDlModal();
+          else if (state === "shattered") triggerReassemble();
+        }
+      });
+
+      window.addEventListener("resize", () => {
+        updateLayoutMetrics();
+        paintNavTexture(navCanvas);
+        paintHeroTexture(heroCanvas);
+        navTex.dispose();
+        heroTex.dispose();
+        navTex = new THREE.CanvasTexture(navCanvas);
+        navTex.colorSpace = THREE.SRGBColorSpace;
+        heroTex = new THREE.CanvasTexture(heroCanvas);
+        heroTex.colorSpace = THREE.SRGBColorSpace;
+        buildScenePieces();
+        state = "assembled";
+        pieces.forEach((p) => {
+          p.group.position.set(p.baseX, p.baseY, 0);
+          p.group.rotation.set(0, 0, 0);
+        });
+        glowUniforms.uScale.value = Math.max(0.45, S);
+      });
+
+      const panelProxy = document.getElementById("panelProxy");
+      function syncOverlayTransform() {
+        if (!panelProxy || (state !== "assembled" && state !== "entering")) {
+          if (panelProxy) panelProxy.style.opacity = "0";
+          return;
+        }
+        panelProxy.style.opacity = state === "assembled" ? "1" : "0.01";
+        const rx = THREE.MathUtils.radToDeg(rootGroup.rotation.x);
+        const ry = THREE.MathUtils.radToDeg(rootGroup.rotation.y);
+        panelProxy.style.width = `${blockW}px`;
+        panelProxy.style.height = `${blockH}px`;
+        panelProxy.style.left = `${(W - blockW) / 2}px`;
+        panelProxy.style.top = `${(H - blockH) / 2}px`;
+        panelProxy.style.transform = `perspective(${camera.position.z}px) rotateX(${-rx}deg) rotateY(${ry}deg)`;
+      }
+
+      let prevTime = performance.now();
+      let enterStartAt = null;
+
+      function animate(now) {
+        requestAnimationFrame(animate);
+        const dt = Math.min(0.05, (now - prevTime) / 1000);
+        prevTime = now;
+
+        // Power-efficient skip when Hero is completely scrolled out of view
+        if (!heroInView && state === "assembled") return;
+
+        if (state === "entering") {
+          if (enterStartAt === null) enterStartAt = now;
+          const enterElapsed = (now - enterStartAt) / 1000;
+          let allSettled = true;
+          pieces.forEach((p) => {
+            const raw = THREE.MathUtils.clamp((enterElapsed - p.introDelay) / 0.58, 0, 1);
+            if (raw < 1) allSettled = false;
+            const s = 0.72;
+            const t = 1 + (s + 1) * Math.pow(raw - 1, 3) + s * Math.pow(raw - 1, 2);
+            p.group.position.set(p.baseX, p.baseY, THREE.MathUtils.lerp(-220, 0, t));
+          });
+          if (allSettled) {
+            state = "assembled";
+            pieces.forEach((p) => p.group.position.set(p.baseX, p.baseY, 0));
+          }
+        }
+
+        updateHoverFromHits();
+
+        const targetGlow = pointer.active && state === "assembled" ? 1 : 0;
+        glowUniforms.uGlowAlpha.value += (targetGlow - glowUniforms.uGlowAlpha.value) * Math.min(1, dt * 8);
+
+        backdropMesh.position.x += ((pointer.active ? -pointer.nx * 36 : 0) - backdropMesh.position.x) * Math.min(1, dt * 4);
+        backdropMesh.position.y += ((pointer.active ? -pointer.ny * 22 : 0) - backdropMesh.position.y) * Math.min(1, dt * 4);
+
+        if (state === "assembled") {
+          const targetRY = pointer.active ? pointer.nx * THREE.MathUtils.degToRad(6.0) - THREE.MathUtils.degToRad(0.8) : 0;
+          const targetRX = pointer.active ? -pointer.ny * THREE.MathUtils.degToRad(4.5) + THREE.MathUtils.degToRad(0.5) : 0;
+          rotX += (targetRX - rotX) * Math.min(1, dt * 6);
+          rotY += (targetRY - rotY) * Math.min(1, dt * 6);
+          rootGroup.rotation.set(rotX, rotY, 0);
+
+          pieces.forEach((p, idx) => {
+            const isHover = hoveredPiece === p;
+            const targetZ = isHover ? (idx === 0 ? 18 * Math.max(0.7, S) : 24 * Math.max(0.7, S)) : 0;
+            const targetRX = isHover ? THREE.MathUtils.clamp(-(pointer.y - p.baseY) * 0.0005, -0.2, 0.2) : 0;
+            const targetRY = isHover ? THREE.MathUtils.clamp((pointer.x - p.baseX) * 0.00045, -0.2, 0.2) : 0;
+
+            const K = 170, C = 19;
+            p.zVel += ((targetZ - p.zSpring) * K - p.zVel * C) * dt;
+            p.zSpring += p.zVel * dt;
+            p.rxVel += ((targetRX - p.rxSpring) * K - p.rxVel * C) * dt;
+            p.rxSpring += p.rxVel * dt;
+            p.ryVel += ((targetRY - p.rySpring) * K - p.ryVel * C) * dt;
+            p.rySpring += p.ryVel * dt;
+
+            p.group.position.set(p.baseX, p.baseY, p.zSpring);
+            p.group.rotation.set(p.rxSpring, p.rySpring, 0);
+
+            const targetIrid = isHover ? 0.85 : 0.35;
+            const targetEnv = isHover ? 1.15 : 0.65;
+            const targetRim = isHover ? 0.56 : 0.22;
+            p.irid += (targetIrid - p.irid) * Math.min(1, dt * 10);
+            p.env += (targetEnv - p.env) * Math.min(1, dt * 10);
+            p.rimOp += (targetRim - p.rimOp) * Math.min(1, dt * 10);
+            p.glassMat.iridescence = p.irid;
+            p.glassMat.envMapIntensity = p.env;
+            p.rimMat.opacity = p.rimOp;
+          });
+        } else if (state === "shattering") {
+          animClock += dt;
+          pieces.forEach((p) => {
+            const t = Math.max(0, animClock - (p.delay || 0));
+            if (t > 0) {
+              p.group.position.x = p.baseX + p.shatterVel.x * t;
+              p.group.position.y = p.baseY + p.shatterVel.y * t - 420 * t * t;
+              p.group.position.z = p.shatterVel.z * t;
+              p.group.rotation.set(p.shatterRot.x * t, p.shatterRot.y * t, p.shatterRot.z * t);
+            }
+          });
+        } else if (state === "assembling") {
+          animClock += dt;
+          pieces.forEach((p) => {
+            const raw = THREE.MathUtils.clamp((animClock - (p.delay || 0)) / 0.68, 0, 1);
+            const s = 1.15;
+            const t = 1 + (s + 1) * Math.pow(raw - 1, 3) + s * Math.pow(raw - 1, 2);
+            p.group.position.set(
+              THREE.MathUtils.lerp(p.startPos.x, p.baseX, t),
+              THREE.MathUtils.lerp(p.startPos.y, p.baseY, t),
+              THREE.MathUtils.lerp(p.startPos.z, 0, t)
+            );
+            p.group.rotation.set(
+              THREE.MathUtils.lerp(p.startRot.x, 0, t),
+              THREE.MathUtils.lerp(p.startRot.y, 0, t),
+              THREE.MathUtils.lerp(p.startRot.z, 0, t)
+            );
+          });
+        }
+
+        if (sliverGroup.visible) {
+          const sx = isPortrait ? -W * 0.24 : -W * 0.29;
+          const sy = isPortrait ? H * 0.38 : H * 0.27;
+          sliverGroup.position.set(sx, sy, 40);
+          const targetScale = state === "shattering" || state === "shattered" ? (isPortrait ? 0.65 : 0.9 * Math.max(0.75, S)) : 0.001;
+          const sc = sliverGroup.scale.x + (targetScale - sliverGroup.scale.x) * Math.min(1, dt * 10);
+          sliverGroup.scale.set(sc, sc, sc);
+          sliverGroup.rotation.set(0.08 + Math.sin(now * 0.002) * 0.035, -0.16 + Math.cos(now * 0.0016) * 0.04, 0.03);
+        }
+
+        syncOverlayTransform();
+        renderer.render(scene, camera);
+      }
+
+      requestAnimationFrame(animate);
+    }
+  </script>
+</body>
+</html>
