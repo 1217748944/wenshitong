@@ -5,10 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>文识通 — 离线读懂你的万份文档</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23040508'/%3E%3Cpath d='M9.5 6.5h9.5l5 5v14a2 2 0 0 1-2 2h-12.5a2 2 0 0 1-2-2v-17a2 2 0 0 1 2-2Z' fill='none' stroke='%23ffffff' stroke-width='1.9'/%3E%3Cpath d='M18.5 6.5v5.5h5.5' fill='none' stroke='%23ffffff' stroke-width='1.8'/%3E%3Cpath d='M12 16.5h8M12 20.5h5.5' stroke='%2336d67e' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <script>
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    (function () {
+      var q = new URLSearchParams(location.search);
+      if (!q.has("scroll") && (!location.hash || location.hash === "#hero")) {
+        window.scrollTo(0, 0);
+      }
+    })();
+  </script>
   <style>
     html, body {
       background: #040508 !important;
       color: #ffffff;
+      overflow-anchor: none;
     }
 
     *, *::before, *::after {
@@ -2101,7 +2111,7 @@
         <p class="cta-sub">立即安装文识通桌面应用，让论文、合同与财务单据在你的 Mac 上安全运转。</p>
         <div class="cta-actions">
           <button type="button" class="btn-primary-solid" data-open-download>获取 macOS 安装包</button>
-          <a href="#workbench" class="btn-secondary-glass" style="display:inline-flex;align-items:center;">回到交互工作台 ↑</a>
+          <a href="#hero" class="btn-secondary-glass" style="display:inline-flex;align-items:center;">回到首页 ↑</a>
         </div>
       </div>
     </div>
@@ -2163,6 +2173,7 @@
     let targetP = 0;
     let smoothP = 0;
 
+    let userInteractedScroll = false;
     let scrollAnimRaf = 0;
     function cancelScrollAnim() {
       if (scrollAnimRaf) {
@@ -2170,14 +2181,22 @@
         scrollAnimRaf = 0;
       }
     }
-    ["wheel", "touchstart", "pointerdown"].forEach((ev) => {
-      window.addEventListener(ev, cancelScrollAnim, { passive: true });
+    ["wheel", "touchstart"].forEach((ev) => {
+      window.addEventListener(ev, () => {
+        userInteractedScroll = true;
+        cancelScrollAnim();
+      }, { passive: true });
     });
+    window.addEventListener("pointerdown", cancelScrollAnim, { passive: true });
     window.addEventListener("keydown", (e) => {
-      if (["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Space", " "].includes(e.key)) cancelScrollAnim();
+      if (["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Space", " "].includes(e.key)) {
+        userInteractedScroll = true;
+        cancelScrollAnim();
+      }
     });
 
     function animateScrollTo(targetY, duration = 1650) {
+      userInteractedScroll = true;
       cancelScrollAnim();
       const startY = window.scrollY;
       const deltaY = targetY - startY;
@@ -2216,6 +2235,9 @@
     }
 
     function scrollToHero(duration = 1450) {
+      if (location.hash) {
+        history.replaceState(null, "", location.pathname + location.search);
+      }
       animateScrollTo(0, duration);
     }
 
@@ -2254,8 +2276,18 @@
     );
     if (heroGlassLayer) heroObserver.observe(heroGlassLayer);
 
-    // Handle initial ?scroll=0..1 or #workbench location hash cleanly
+    // Handle initial ?scroll=0..1 or #workbench location hash, otherwise enforce Hero top
     const initScrollParam = new URLSearchParams(location.search).get("scroll");
+    function ensureDefaultHeroTop() {
+      if (initScrollParam !== null) return;
+      if (location.hash && location.hash !== "#hero") return;
+      if (userInteractedScroll) return;
+      cancelScrollAnim();
+      window.scrollTo(0, 0);
+      targetP = 0;
+      smoothP = 0;
+    }
+
     if (initScrollParam !== null) {
       const val = clamp01(parseFloat(initScrollParam) || 0);
       targetP = val;
@@ -2269,6 +2301,15 @@
       targetP = 1;
       smoothP = 1;
       requestAnimationFrame(() => window.scrollTo(0, getWorkbenchScrollY()));
+    } else {
+      ensureDefaultHeroTop();
+      window.addEventListener("load", ensureDefaultHeroTop);
+      window.addEventListener("pageshow", (e) => {
+        if (e.persisted || !userInteractedScroll) {
+          userInteractedScroll = false;
+          ensureDefaultHeroTop();
+        }
+      });
     }
 
     const revealObserver = new IntersectionObserver(
