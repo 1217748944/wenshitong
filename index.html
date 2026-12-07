@@ -587,8 +587,8 @@
 
     .home-tool-grid {
       display: grid;
-      grid-template-columns: repeat(6, minmax(0, 1fr));
-      gap: 10px;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 9px;
     }
 
     .home-tool-card {
@@ -1441,6 +1441,7 @@
           <div class="wb-tabs">
             <button type="button" class="wb-tab is-active" data-wb="home">工作台首页</button>
             <button type="button" class="wb-tab" data-wb="chat">智能问答</button>
+            <button type="button" class="wb-tab" data-wb="translate">智能翻译</button>
             <button type="button" class="wb-tab" data-wb="ocr">截图 OCR</button>
             <button type="button" class="wb-tab" data-wb="invoice">发票票据</button>
             <button type="button" class="wb-tab" data-wb="img2xls">图片转 Excel</button>
@@ -1499,6 +1500,9 @@
             </button>
             <button type="button" class="app-sb-item" data-wb="diff">
               <span class="app-sb-item-l"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M6 8.5v7a2 2 0 0 0 2 2h7.5"/></svg><span>文档对比</span></span>
+            </button>
+            <button type="button" class="app-sb-item" data-wb="translate">
+              <span class="app-sb-item-l"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></svg><span>智能翻译</span></span>
             </button>
 
             <div class="app-sb-group">知识库</div>
@@ -1561,6 +1565,11 @@
                   <div class="htc-top"><span class="htc-icon">⌥</span></div>
                   <div class="htc-name">文档对比</div>
                   <div class="htc-desc">双版条款级差异</div>
+                </button>
+                <button type="button" class="home-tool-card" data-wb="translate">
+                  <div class="htc-top"><span class="htc-icon">译</span></div>
+                  <div class="htc-name">智能翻译</div>
+                  <div class="htc-desc">分段双语与术语表</div>
                 </button>
               </div>
 
@@ -1899,6 +1908,47 @@
                     </div>
                   </div>
                   <div style="font-size:11.5px;color:var(--ink-3);">桌面常驻时亦支持全局拖拽投递、快速问答或热监听提醒。</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Pane 9: Offline Streaming & Segmented Document Translation -->
+            <div class="wb-pane" id="pane-translate">
+              <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+                <div class="chat-chip-row">
+                  <button type="button" class="replay-btn tr-style-btn is-active" data-tr-style="academic">学术论文</button>
+                  <button type="button" class="replay-btn tr-style-btn" data-tr-style="legal">商务合同</button>
+                  <button type="button" class="replay-btn tr-style-btn" data-tr-style="technical">技术文档</button>
+                  <span class="file-chip">术语锁定：Apple Silicon → 苹果自研芯片</span>
+                  <span class="badge-ok">保留 LaTeX 公式与排版</span>
+                </div>
+                <div class="chat-chip-row">
+                  <button type="button" class="home-btn-ghost" id="trLangDirBtn">英 → 中</button>
+                  <button type="button" class="home-btn-accent" id="replayTrBtn">重播流式翻译</button>
+                </div>
+              </div>
+              <div class="split-pane">
+                <div class="sub-card">
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                    <span style="font-size:12px;color:var(--ink-3);" id="trSrcLabel">原文（英语 · 分段 #1）</span>
+                    <span class="kbd-pill">本地 MLX 离线引擎 · 0 上传</span>
+                  </div>
+                  <div id="trSrcBox" style="font-size:13px;line-height:1.78;color:#cbd5e1;">
+                    Local-first inference on Apple Silicon guarantees strict data sovereignty: sensitive manuscripts containing equations ($E = mc^2$) and hybrid RAG vectors are never transmitted to third-party servers.
+                  </div>
+                </div>
+                <div class="sub-card" style="display:flex;flex-direction:column;justify-content:space-between;gap:10px;">
+                  <div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                      <span style="font-size:12px;color:var(--ink-3);" id="trTgtLabel">译文（简体中文 · 学术论文风格）</span>
+                      <span class="badge-ok">流式对齐完成</span>
+                    </div>
+                    <div id="trStreamBox" style="font-size:13.2px;line-height:1.78;color:#edf0f7;min-height:92px;"></div>
+                  </div>
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,0.08);padding-top:9px;">
+                    <span id="trExportTip" style="font-size:11.5px;color:var(--ink-3);">支持文档分段批量翻译与逐段双语 Word 导出</span>
+                    <button type="button" class="replay-btn" id="trExportDocxBtn">导出双语对照 .docx</button>
+                  </div>
                 </div>
               </div>
             </div>
@@ -2705,7 +2755,109 @@
       });
       petStageCtrl?.setActive(key === "pet");
       if (key === "chat") playWorkbenchStream();
+      if (key === "translate") playTranslateStream();
     }
+
+    // Intelligent Translation Demo inside Workbench
+    const TR_DEMOS = {
+      academic: {
+        enToZh: {
+          srcLabel: "原文（英语 · 分段 #1）",
+          tgtLabel: "译文（简体中文 · 学术论文风格）",
+          src: "Local-first inference on Apple Silicon guarantees strict data sovereignty: sensitive manuscripts containing equations ($E = mc^2$) and hybrid RAG vectors are never transmitted to third-party servers.",
+          tgt: "基于苹果自研芯片的端侧优先推理架构可确保严格的数据主权：包含公式（$E = mc^2$）与混合语义检索向量的涉密手稿，在全流程中均不会向第三方服务器传输任何数据。",
+        },
+        zhToEn: {
+          srcLabel: "原文（简体中文 · 分段 #1）",
+          tgtLabel: "译文（英语 · 学术论文风格）",
+          src: "基于苹果自研芯片的端侧优先推理架构可确保严格的数据主权：包含公式（$E = mc^2$）与混合语义检索向量的涉密手稿不会外传。",
+          tgt: "A local-first inference architecture on Apple Silicon ensures strict data sovereignty, whereby confidential manuscripts containing equations ($E = mc^2$) and hybrid RAG vectors are never transmitted externally.",
+        },
+      },
+      legal: {
+        enToZh: {
+          srcLabel: "原文（英语 · 商务条款）",
+          tgtLabel: "译文（简体中文 · 商务合同风格）",
+          src: "The grace period for final acceptance shall be seven (7) business days, and cumulative liquidated damages shall not exceed eight percent (8%) of the total Contract Price.",
+          tgt: "终验宽限期应为七（7）个工作日，且累计违约金上限不得超过合同总价的百分之八（8%）。",
+        },
+        zhToEn: {
+          srcLabel: "原文（简体中文 · 商务条款）",
+          tgtLabel: "译文（英语 · 商务合同风格）",
+          src: "终验宽限期应为七（7）个工作日，且累计违约金上限不得超过合同总价的百分之八（8%）。",
+          tgt: "The grace period for final acceptance shall be seven (7) business days, and aggregate liquidated damages shall in no event exceed eight percent (8%) of the Total Contract Price.",
+        },
+      },
+      technical: {
+        enToZh: {
+          srcLabel: "原文（英语 · 技术文档）",
+          tgtLabel: "译文（简体中文 · 技术文档风格）",
+          src: "Invoke `POST /translate/stream` with `preserve_format: true` to keep fenced code blocks and `Apple Silicon` terminology intact across segmented chunks.",
+          tgt: "调用 `POST /translate/stream` 并传入 `preserve_format: true`，即可在长文档分段翻译过程中完整保留代码块结构与「苹果自研芯片」专业术语。",
+        },
+        zhToEn: {
+          srcLabel: "原文（简体中文 · 技术文档）",
+          tgtLabel: "译文（英语 · 技术文档风格）",
+          src: "调用 `POST /translate/stream` 并传入 `preserve_format: true`，即可在长文档分段翻译时完整保留代码块结构。",
+          tgt: "Invoke `POST /translate/stream` with `preserve_format: true` to preserve fenced code blocks across segmented long-document translation.",
+        },
+      },
+    };
+    let trStyle = "academic";
+    let trEnToZh = true;
+    let trTimer = null;
+
+    function playTranslateStream() {
+      const box = document.getElementById("trStreamBox");
+      const srcBox = document.getElementById("trSrcBox");
+      const srcLab = document.getElementById("trSrcLabel");
+      const tgtLab = document.getElementById("trTgtLabel");
+      if (!box || !srcBox) return;
+      const sample = (TR_DEMOS[trStyle] || TR_DEMOS.academic)[trEnToZh ? "enToZh" : "zhToEn"];
+      if (srcLab) srcLab.textContent = sample.srcLabel;
+      if (tgtLab) tgtLab.textContent = sample.tgtLabel;
+      srcBox.textContent = sample.src;
+      if (trTimer) clearInterval(trTimer);
+      box.innerHTML = "";
+      const chars = Array.from(sample.tgt);
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        box.textContent = sample.tgt;
+        return;
+      }
+      let idx = 0;
+      trTimer = setInterval(() => {
+        if (idx >= chars.length) {
+          clearInterval(trTimer);
+          trTimer = null;
+          return;
+        }
+        const span = document.createElement("span");
+        span.className = "stream-char";
+        span.textContent = chars[idx++];
+        box.appendChild(span);
+      }, 22);
+    }
+
+    document.querySelectorAll(".tr-style-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        trStyle = btn.dataset.trStyle || "academic";
+        document.querySelectorAll(".tr-style-btn").forEach((b) => b.classList.toggle("is-active", b === btn));
+        playTranslateStream();
+      });
+    });
+    document.getElementById("trLangDirBtn")?.addEventListener("click", (e) => {
+      trEnToZh = !trEnToZh;
+      e.currentTarget.textContent = trEnToZh ? "英 → 中" : "中 → 英";
+      playTranslateStream();
+    });
+    document.getElementById("replayTrBtn")?.addEventListener("click", playTranslateStream);
+    document.getElementById("trExportDocxBtn")?.addEventListener("click", () => {
+      const tip = document.getElementById("trExportTip");
+      if (tip) {
+        tip.textContent = "✓ 已生成《双语对照译文.docx》（含保留公式与术语对齐）。";
+        tip.style.color = "#6ee7b7";
+      }
+    });
 
     document.querySelectorAll("[data-wb]").forEach((btn) => {
       btn.addEventListener("click", () => switchWorkbenchTab(btn.dataset.wb));
