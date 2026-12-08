@@ -1300,7 +1300,9 @@
     }
 
     .glass-modal-card {
-      width: min(640px, 100%);
+      width: min(740px, 100%);
+      max-height: 90vh;
+      overflow-y: auto;
       border-radius: 20px;
       border: 1px solid rgba(255, 255, 255, 0.15);
       background: linear-gradient(155deg, rgba(26, 28, 36, 0.96), rgba(11, 13, 18, 0.98));
@@ -1325,6 +1327,83 @@
       color: var(--ink-2);
       font-size: 12px;
       cursor: pointer;
+    }
+
+    .dl-platform-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin: 16px 0;
+    }
+
+    .dl-platform-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.035);
+      padding: 16px 18px;
+    }
+
+    .dl-platform-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      width: fit-content;
+    }
+
+    .dl-platform-meta {
+      font-size: 12.5px;
+      color: var(--ink-2);
+      line-height: 1.65;
+    }
+
+    .dl-sub-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--ink-3);
+    }
+
+    .dl-sub-actions a {
+      color: var(--lavender);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .dl-copy-btn {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--ink-2);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 11.5px;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    .dl-copy-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+    }
+
+    .dl-install-tips {
+      margin-top: 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.025);
+      padding: 10px 14px;
+      font-size: 12px;
+      color: var(--ink-3);
+      line-height: 1.65;
     }
 
     .download-grid {
@@ -1355,6 +1434,10 @@
       .app-sidebar { flex-direction: row; overflow-x: auto; border-right: 0; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
       .app-sb-group, .sb-brand-row, .sb-search-fake { display: none; }
       .download-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 760px) {
+      .dl-platform-grid { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 600px) {
@@ -1397,7 +1480,7 @@
       <a href="#workflows">使用场景</a>
       <a href="#faq">常见问题</a>
     </nav>
-    <button type="button" class="fnav-cta" data-open-download>获取 macOS 版</button>
+    <button type="button" class="fnav-cta" data-open-download>下载桌面版</button>
   </header>
 
   <!-- ══ SECTION 1 & 2: Scroll-Driven 3D Optical Glass Shatter -> Workbench ══ -->
@@ -1412,18 +1495,18 @@
           <button type="button" class="hit-btn" id="btnNavPriv" title="隐私架构"></button>
           <button type="button" class="hit-btn" id="btnNavFlow" title="使用场景"></button>
           <button type="button" class="hit-btn" id="btnNavFaq" title="常见问题"></button>
-          <button type="button" class="hit-btn" id="btnPrimary" title="获取 macOS 版"></button>
+          <button type="button" class="hit-btn" id="btnPrimary" title="下载桌面版（macOS / Windows）"></button>
         </div>
       </div>
 
       <button type="button" class="scroll-cue" id="scrollCue">向下探索交互工作台 ↓</button>
 
       <div id="fallbackHero">
-        <div style="font-size:11.5px;letter-spacing:0.2em;color:var(--lavender);margin-bottom:14px;">APPLE SILICON · 本地离线文档 AI</div>
+        <div style="font-size:11.5px;letter-spacing:0.2em;color:var(--lavender);margin-bottom:14px;">MACOS & WINDOWS · 本地离线文档 AI</div>
         <h1 style="font-size:clamp(38px,7vw,68px);font-weight:600;letter-spacing:-0.04em;line-height:1.06;margin-bottom:18px;">文识通<br />离线读懂你的万份文档。</h1>
-        <p style="font-size:16px;color:var(--ink-2);max-width:520px;line-height:1.65;margin-bottom:26px;">本地 MLX 大模型、混合语义知识库、光学 OCR 与票据核验。识读、检索、整理，全链路留驻你的 Mac —— 零云端上传。</p>
+        <p style="font-size:16px;color:var(--ink-2);max-width:520px;line-height:1.65;margin-bottom:26px;">本地大模型（MLX / Ollama）、混合语义知识库、光学 OCR 与票据核验。识读、检索、整理，全链路留驻你的电脑 —— 零云端上传。</p>
         <div style="display:flex;gap:12px;flex-wrap:wrap;">
-          <button type="button" class="btn-primary-solid" data-open-download>获取 macOS 版</button>
+          <button type="button" class="btn-primary-solid" data-open-download>下载桌面版</button>
           <a href="#workbench" class="btn-secondary-glass" style="display:inline-flex;align-items:center;">探索产品工作台 ↓</a>
         </div>
       </div>
@@ -2125,10 +2208,10 @@
       <div class="faq-list reveal" style="--rd:60ms">
         <div class="faq-item is-open">
           <button type="button" class="faq-q" aria-expanded="true">
-            <span>文识通支持哪些 Mac 机型？断网时所有功能都能用吗？</span>
+            <span>文识通支持哪些系统平台？断网时所有功能都能用吗？</span>
             <svg class="faq-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
           </button>
-          <div class="faq-a"><div class="faq-a-inner">专为搭载 Apple Silicon（M 系列芯片）的 macOS 构建。端侧 MLX 对话模型、混合检索、截图 OCR、发票核验与格式转换全部在本机运行，断网即可完整使用。</div></div>
+          <div class="faq-a"><div class="faq-a-inner">现已同时支持 <strong>macOS（Apple Silicon M 系列，原生 MLX 加速）</strong> 与 <strong>Windows 10/11（64 位自包含安装器，内置 RapidOCR / ONNX 向量 / Pandoc）</strong>。首次打开向导支持一键下载本地模型或接入自有 API Key，离线检索、截图 OCR、发票核验与格式转换均在本机完成。</div></div>
         </div>
 
         <div class="faq-item">
@@ -2158,9 +2241,11 @@
 
       <div class="glass-box cta-spotlight reveal" id="download" style="--rd:120ms">
         <h2 class="cta-title">准备好把文档智能带回本机了吗？</h2>
-        <p class="cta-sub">立即安装文识通桌面应用，让论文、合同与财务单据在你的 Mac 上安全运转。</p>
+        <p class="cta-sub">立即下载文识通桌面应用（macOS / Windows 双平台），让论文、合同与财务单据在你的电脑上安全运转。</p>
         <div class="cta-actions">
-          <button type="button" class="btn-primary-solid" data-open-download>获取 macOS 安装包</button>
+          <a href="https://wenshitong.wenshitong.workers.dev/downloads/mac" data-dl-platform="mac" class="btn-primary-solid" style="display:inline-flex;align-items:center;gap:6px;">下载 macOS 版 (.dmg)</a>
+          <a href="https://wenshitong.wenshitong.workers.dev/downloads/win" data-dl-platform="win" class="btn-primary-solid" style="display:inline-flex;align-items:center;gap:6px;background:var(--emerald);color:#06140c;">下载 Windows 版 (.exe)</a>
+          <button type="button" class="btn-secondary-glass" data-open-download>查看校验与安装说明</button>
           <a href="#hero" class="btn-secondary-glass" style="display:inline-flex;align-items:center;">回到首页 ↑</a>
         </div>
       </div>
@@ -2169,35 +2254,78 @@
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <span>文识通 · Apple Silicon 端侧文档智能中枢</span>
+      <span>文识通 · macOS & Windows 端侧文档智能中枢</span>
       <span>Local-First · Offline AI · 零数据云端上传</span>
     </div>
   </footer>
 
-  <!-- Smoked-Glass Download Info Modal (Zero Version Numbers) -->
+  <!-- Smoked-Glass Dual-Platform Download Modal -->
   <div class="glass-modal" id="downloadModal" role="dialog" aria-modal="true" aria-labelledby="dlModalTitle">
     <div class="glass-modal-card">
       <div class="modal-head">
         <div style="display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600;" id="dlModalTitle">
           <span class="status-dot"></span>
-          <span>获取文识通 macOS 桌面应用</span>
+          <span>下载文识通桌面应用 · v0.73.3</span>
         </div>
         <button type="button" class="modal-close" id="closeDlModal">关闭 Esc</button>
       </div>
-      <p style="font-size:14px;color:var(--ink-2);line-height:1.7;">
-        文识通为 Apple Silicon 原生构建。安装后所有文档分块索引、OCR 识字、格式互转与 MLX 大模型推理均全程留驻本机运行。
+      <p style="font-size:13.5px;color:var(--ink-2);line-height:1.7;">
+        提供 macOS 与 Windows 双平台安装包，均支持离线文档检索、RapidOCR、发票识别与格式互转；国内访客点击主按钮将通过 Cloudflare 边缘通道加速流式下载。
       </p>
-      <div class="download-grid">
-        <div class="dl-spec"><div style="font-size:11px;color:var(--ink-3);margin-bottom:4px;">芯片支持</div><div style="font-weight:600;">Apple Silicon (arm64)</div></div>
-        <div class="dl-spec"><div style="font-size:11px;color:var(--ink-3);margin-bottom:4px;">隐私保障</div><div style="font-weight:600;">纯本机离线 · 零上传</div></div>
-        <div class="dl-spec"><div style="font-size:11px;color:var(--ink-3);margin-bottom:4px;">核心引擎</div><div style="font-weight:600;">MLX · RAG · OCR</div></div>
+
+      <div class="dl-platform-grid">
+        <div class="dl-platform-card">
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <div class="dl-platform-badge" style="background:rgba(167,139,250,0.16);color:#c4b5fd;border:1px solid rgba(167,139,250,0.28);">
+              macOS · Apple Silicon (arm64)
+            </div>
+            <div style="font-size:16px;font-weight:600;color:#fff;">文识通 macOS 安装镜像</div>
+            <div class="dl-platform-meta">
+              · 格式：<code style="font-family:var(--mono);">.dmg</code>（约 35 MB）<br />
+              · 原生 Apple MLX GPU 推理 · 内置国内镜像一键下载本地模型<br />
+              · 兼容 M1 / M2 / M3 / M4 系列芯片
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <a href="https://wenshitong.wenshitong.workers.dev/downloads/mac" data-dl-platform="mac" class="btn-primary-solid" style="display:inline-flex;justify-content:center;align-items:center;text-align:center;">
+              国内高速下载 (.dmg · 35 MB)
+            </a>
+            <div class="dl-sub-actions">
+              <a href="https://github.com/1217748944/wenshitong/releases/download/v0.73.3/Wenshitong-0.73.3-macOS-arm64.dmg" target="_blank" rel="noopener noreferrer">GitHub 备用直链</a>
+              <button type="button" class="dl-copy-btn" data-copy-sha="d945f443f958e856261a219c2b507854cb69725fa5741b7a3e7cc5f9d0be33c5">复制 SHA256</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="dl-platform-card">
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <div class="dl-platform-badge" style="background:rgba(54,214,126,0.15);color:#36d67e;border:1px solid rgba(54,214,126,0.28);">
+              Windows 10/11 · 64 位自包含版
+            </div>
+            <div style="font-size:16px;font-weight:600;color:#fff;">文识通 Windows 安装包</div>
+            <div class="dl-platform-meta">
+              · 格式：<code style="font-family:var(--mono);">.exe</code>（约 241 MB · 免装 Python）<br />
+              · 内置 RapidOCR + ONNX 向量引擎 + Pandoc<br />
+              · 向导一键装本机 Ollama 模型或接入 API Key
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <a href="https://wenshitong.wenshitong.workers.dev/downloads/win" data-dl-platform="win" class="btn-primary-solid" style="display:inline-flex;justify-content:center;align-items:center;text-align:center;background:var(--emerald);color:#06140c;">
+              国内高速下载 (.exe · 241 MB)
+            </a>
+            <div class="dl-sub-actions">
+              <a href="https://github.com/1217748944/wenshitong/releases/download/v0.73.3/Wenshitong-0.73.3-Windows-x64-setup.exe" target="_blank" rel="noopener noreferrer">GitHub 备用直链</a>
+              <button type="button" class="dl-copy-btn" data-copy-sha="b0f0905a1a73708b56e3a44deb9f74efd078f558c574e18efcc422f0183a8358">复制 SHA256</button>
+            </div>
+          </div>
+        </div>
       </div>
-      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;">
-        <button type="button" class="btn-primary-solid" style="background:var(--emerald);color:#06140c;" id="confirmDlAction">获取安装镜像 (.dmg)</button>
-        <button type="button" class="btn-secondary-glass" id="jumpWorkbenchBtn">查看交互工作台</button>
+
+      <div class="dl-install-tips">
+        <strong>首次打开提示：</strong>macOS 安装版如提示“无法验证开发者”，请在「系统设置 → 隐私与安全性」底部点击<strong>仍要打开</strong>；Windows 版如遇 SmartScreen 提示，点击<strong>更多信息 → 仍要运行</strong>即可。
       </div>
-      <div id="dlNote" style="margin-top:14px;font-size:12.5px;color:var(--ink-3);">
-        本项目本地构建产物位于 release/ 目录，包含独立 .app 与品牌图标 .dmg 安装镜像。
+      <div id="dlNote" style="margin-top:12px;font-size:12.5px;color:var(--ink-3);">
+        所有安装包均附带 GitHub Release 公开校验指纹（v0.73.3），可点击卡片下方按钮核对 SHA256。
       </div>
     </div>
   </div>
@@ -2998,21 +3126,54 @@
 
     const dlModal = document.getElementById("downloadModal");
     const dlNote = document.getElementById("dlNote");
+    const CF_PROXY_ORIGIN = "https://wenshitong.wenshitong.workers.dev";
+    const useSameOriginDownloads =
+      window.location.hostname.endsWith(".workers.dev") ||
+      window.location.hostname === "localhost" ||
+      window.location.hostname === "127.0.0.1";
+    const dlBase = useSameOriginDownloads ? "" : CF_PROXY_ORIGIN;
+
+    document.querySelectorAll("[data-dl-platform]").forEach((el) => {
+      const plat = el.getAttribute("data-dl-platform");
+      const href = plat === "win" ? `${dlBase}/downloads/win` : `${dlBase}/downloads/mac`;
+      el.setAttribute("href", href);
+      el.addEventListener("click", () => {
+        if (dlNote) {
+          dlNote.textContent =
+            plat === "win"
+              ? "已触发 Windows x64 自包含安装包（约 241 MB）流式下载，若浏览器无响应可点击卡片下方 GitHub 备用直链。"
+              : "已触发 macOS Apple Silicon 安装镜像（约 35 MB）流式下载，若浏览器无响应可点击卡片下方 GitHub 备用直链。";
+          dlNote.style.color = "#36d67e";
+        }
+      });
+    });
+
+    document.querySelectorAll("[data-copy-sha]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const sha = btn.getAttribute("data-copy-sha") || "";
+        try {
+          await navigator.clipboard.writeText(sha);
+          const orig = btn.textContent;
+          btn.textContent = "已复制";
+          if (dlNote) {
+            dlNote.textContent = `已复制 SHA256：${sha}`;
+            dlNote.style.color = "#c4b5fd";
+          }
+          setTimeout(() => { btn.textContent = orig || "复制 SHA256"; }, 1800);
+        } catch {
+          if (dlNote) {
+            dlNote.textContent = `SHA256：${sha}`;
+            dlNote.style.color = "#c4b5fd";
+          }
+        }
+      });
+    });
+
     function openDlModal() { dlModal?.classList.add("is-open"); }
     function closeDlModal() { dlModal?.classList.remove("is-open"); }
 
     document.querySelectorAll("[data-open-download]").forEach((b) => b.addEventListener("click", openDlModal));
     document.getElementById("closeDlModal")?.addEventListener("click", closeDlModal);
-    document.getElementById("confirmDlAction")?.addEventListener("click", () => {
-      if (dlNote) {
-        dlNote.textContent = "已定位本地发行包路径：release/文识通.app 与对应 .dmg 安装镜像可直接安装运行。";
-        dlNote.style.color = "#36d67e";
-      }
-    });
-    document.getElementById("jumpWorkbenchBtn")?.addEventListener("click", () => {
-      closeDlModal();
-      scrollToWorkbench(1200);
-    });
     dlModal?.addEventListener("click", (e) => { if (e.target === dlModal) closeDlModal(); });
 
     /* ══ Section 1: Fixed-Geometry Real Optical Glass 3D Stage ══ */
@@ -3244,7 +3405,7 @@
         ctx.textAlign = "right";
         ctx.font = `500 ${isPortrait ? 12 : Math.max(12, Math.round(13.5 * S))}px "Inter", "PingFang SC", sans-serif`;
         ctx.fillStyle = "rgba(255,255,255,0.84)";
-        const statusLabel = isPortrait ? "Apple Silicon" : "Apple Silicon · 纯离线";
+        const statusLabel = isPortrait ? "Mac · Win" : "macOS · Windows 纯离线";
         ctx.fillText(statusLabel, blockW - padX, midY);
 
         const tw = ctx.measureText(statusLabel).width;
@@ -3270,7 +3431,7 @@
         // Direction 1 Eyebrow
         ctx.fillStyle = "rgba(185, 171, 255, 0.78)";
         ctx.font = `500 ${isPortrait ? 10.5 : Math.max(10.5, Math.round(12 * S))}px "Inter", "PingFang SC", sans-serif`;
-        ctx.fillText("APPLE SILICON · 本地离线文档 AI", leftX, eyebrowY);
+        ctx.fillText("MACOS & WINDOWS · 本地离线文档 AI", leftX, eyebrowY);
 
         // Direction 1 Headline: 3 crisp lines fitted cleanly inside Shard A
         const h1Brand = isPortrait ? Math.min(blockW * 0.105, panelH * 0.076) : Math.min(blockW * 0.044, panelH * 0.092);
@@ -3298,11 +3459,11 @@
         ctx.fillStyle = "rgba(255,255,255,0.68)";
         const subY = y3 + (isPortrait ? 24 : Math.max(26, 36 * S));
         if (isPortrait) {
-          ctx.fillText("MLX 端侧模型、混合知识库与光学 OCR。", leftX, subY);
-          ctx.fillText("识读检索全留驻你的 Mac —— 零上传。", leftX, subY + subSize * 1.55);
+          ctx.fillText("MLX / Ollama 模型、混合知识库与 OCR。", leftX, subY);
+          ctx.fillText("支持 macOS & Windows —— 零上传。", leftX, subY + subSize * 1.55);
         } else {
-          ctx.fillText("本地 MLX 端侧模型、混合知识库、OCR 与票据核验。", leftX, subY);
-          ctx.fillText("识读、检索、整理全驻留你的 Mac —— 零云端上传。", leftX, subY + subSize * 1.55);
+          ctx.fillText("本地大模型、混合知识库、OCR 与票据核验。", leftX, subY);
+          ctx.fillText("支持 macOS & Windows —— 零云端上传。", leftX, subY + subSize * 1.55);
         }
 
         // Primary CTA (secondary "探索五大引擎" removed; scroll down seamlessly reveals workbench)
@@ -3315,7 +3476,7 @@
         ctx.font = `600 ${isPortrait ? 13 : Math.max(12.5, Math.round(14 * S))}px "Inter", "PingFang SC", sans-serif`;
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
-        ctx.fillText("获取 macOS 版", leftX + btnW / 2, btnY + btnH / 2 + 0.5);
+        ctx.fillText("下载桌面版", leftX + btnW / 2, btnY + btnH / 2 + 0.5);
 
         // Bottom corner captions (Right-side optical glass shards intentionally left clean & text-free)
         ctx.textBaseline = "alphabetic";
