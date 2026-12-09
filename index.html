@@ -9,7 +9,10 @@
     if ("scrollRestoration" in history) history.scrollRestoration = "manual";
     (function () {
       var q = new URLSearchParams(location.search);
-      if (!q.has("scroll") && (!location.hash || location.hash === "#hero")) {
+      if (!q.has("scroll")) {
+        if (location.hash) {
+          history.replaceState(null, "", location.pathname + location.search);
+        }
         window.scrollTo(0, 0);
       }
     })();
@@ -2243,8 +2246,8 @@
         <h2 class="cta-title">准备好把文档智能带回本机了吗？</h2>
         <p class="cta-sub">立即下载文识通桌面应用（macOS / Windows 双平台），让论文、合同与财务单据在你的电脑上安全运转。</p>
         <div class="cta-actions">
-          <a href="https://wenshitong.wenshitong.workers.dev/downloads/mac" data-dl-platform="mac" class="btn-primary-solid" style="display:inline-flex;align-items:center;gap:6px;">下载 macOS 版 (.dmg)</a>
-          <a href="https://wenshitong.wenshitong.workers.dev/downloads/win" data-dl-platform="win" class="btn-primary-solid" style="display:inline-flex;align-items:center;gap:6px;background:var(--emerald);color:#06140c;">下载 Windows 版 (.exe)</a>
+          <a href="https://ghfile.geekertao.top/https://github.com/1217748944/wenshitong/releases/download/v0.73.3/Wenshitong-0.73.3-macOS-arm64.dmg" data-dl-platform="mac" class="btn-primary-solid" style="display:inline-flex;align-items:center;gap:6px;">下载 macOS 版 (.dmg)</a>
+          <a href="https://ghfile.geekertao.top/https://github.com/1217748944/wenshitong/releases/download/v0.73.3/Wenshitong-0.73.3-Windows-x64-setup.exe" data-dl-platform="win" class="btn-primary-solid" style="display:inline-flex;align-items:center;gap:6px;background:var(--emerald);color:#06140c;">下载 Windows 版 (.exe)</a>
           <button type="button" class="btn-secondary-glass" data-open-download>查看校验与安装说明</button>
           <a href="#hero" class="btn-secondary-glass" style="display:inline-flex;align-items:center;">回到首页 ↑</a>
         </div>
@@ -2270,7 +2273,7 @@
         <button type="button" class="modal-close" id="closeDlModal">关闭 Esc</button>
       </div>
       <p style="font-size:13.5px;color:var(--ink-2);line-height:1.7;">
-        提供 macOS 与 Windows 双平台安装包，均支持离线文档检索、RapidOCR、发票识别与格式互转；国内访客点击主按钮将通过 Cloudflare 边缘通道加速流式下载。
+        提供多条国内直连加速线路与 GitHub 原链，如遇某条线路偏慢可随时切换下方备用节点。
       </p>
 
       <div class="dl-platform-grid">
@@ -2287,11 +2290,13 @@
             </div>
           </div>
           <div style="display:flex;flex-direction:column;gap:10px;">
-            <a href="https://wenshitong.wenshitong.workers.dev/downloads/mac" data-dl-platform="mac" class="btn-primary-solid" style="display:inline-flex;justify-content:center;align-items:center;text-align:center;">
+            <a href="https://ghfile.geekertao.top/https://github.com/1217748944/wenshitong/releases/download/v0.73.3/Wenshitong-0.73.3-macOS-arm64.dmg" data-dl-platform="mac" class="btn-primary-solid" style="display:inline-flex;justify-content:center;align-items:center;text-align:center;">
               国内高速下载 (.dmg · 35 MB)
             </a>
             <div class="dl-sub-actions">
-              <a href="https://github.com/1217748944/wenshitong/releases/download/v0.73.3/Wenshitong-0.73.3-macOS-arm64.dmg" target="_blank" rel="noopener noreferrer">GitHub 备用直链</a>
+              <a href="https://gh.ddlc.top/https://github.com/1217748944/wenshitong/releases/download/v0.73.3/Wenshitong-0.73.3-macOS-arm64.dmg" target="_blank" rel="noopener noreferrer">国内备用 2</a>
+              <a href="https://gh.dpik.top/https://github.com/1217748944/wenshitong/releases/download/v0.73.3/Wenshitong-0.73.3-macOS-arm64.dmg" target="_blank" rel="noopener noreferrer">国内备用 3</a>
+              <a href="https://github.com/1217748944/wenshitong/releases/download/v0.73.3/Wenshitong-0.73.3-macOS-arm64.dmg" target="_blank" rel="noopener noreferrer">GitHub 原链</a>
               <button type="button" class="dl-copy-btn" data-copy-sha="d945f443f958e856261a219c2b507854cb69725fa5741b7a3e7cc5f9d0be33c5">复制 SHA256</button>
             </div>
           </div>
@@ -2310,11 +2315,13 @@
             </div>
           </div>
           <div style="display:flex;flex-direction:column;gap:10px;">
-            <a href="https://wenshitong.wenshitong.workers.dev/downloads/win" data-dl-platform="win" class="btn-primary-solid" style="display:inline-flex;justify-content:center;align-items:center;text-align:center;background:var(--emerald);color:#06140c;">
+            <a href="https://ghfile.geekertao.top/https://github.com/1217748944/wenshitong/releases/download/v0.73.3/Wenshitong-0.73.3-Windows-x64-setup.exe" data-dl-platform="win" class="btn-primary-solid" style="display:inline-flex;justify-content:center;align-items:center;text-align:center;background:var(--emerald);color:#06140c;">
               国内高速下载 (.exe · 241 MB)
             </a>
             <div class="dl-sub-actions">
-              <a href="https://github.com/1217748944/wenshitong/releases/download/v0.73.3/Wenshitong-0.73.3-Windows-x64-setup.exe" target="_blank" rel="noopener noreferrer">GitHub 备用直链</a>
+              <a href="https://gh.ddlc.top/https://github.com/1217748944/wenshitong/releases/download/v0.73.3/Wenshitong-0.73.3-Windows-x64-setup.exe" target="_blank" rel="noopener noreferrer">国内备用 2</a>
+              <a href="https://gh.dpik.top/https://github.com/1217748944/wenshitong/releases/download/v0.73.3/Wenshitong-0.73.3-Windows-x64-setup.exe" target="_blank" rel="noopener noreferrer">国内备用 3</a>
+              <a href="https://github.com/1217748944/wenshitong/releases/download/v0.73.3/Wenshitong-0.73.3-Windows-x64-setup.exe" target="_blank" rel="noopener noreferrer">GitHub 原链</a>
               <button type="button" class="dl-copy-btn" data-copy-sha="b0f0905a1a73708b56e3a44deb9f74efd078f558c574e18efcc422f0183a8358">复制 SHA256</button>
             </div>
           </div>
@@ -2454,11 +2461,13 @@
     );
     if (heroGlassLayer) heroObserver.observe(heroGlassLayer);
 
-    // Handle initial ?scroll=0..1 or #workbench location hash, otherwise enforce Hero top
+    // Handle initial ?scroll=0..1 debug param, otherwise always enforce Hero top (clear #workbench/#... hash)
     const initScrollParam = new URLSearchParams(location.search).get("scroll");
     function ensureDefaultHeroTop() {
       if (initScrollParam !== null) return;
-      if (location.hash && location.hash !== "#hero") return;
+      if (location.hash) {
+        history.replaceState(null, "", location.pathname + location.search);
+      }
       if (userInteractedScroll) return;
       cancelScrollAnim();
       window.scrollTo(0, 0);
@@ -2475,10 +2484,6 @@
       };
       snapToInit();
       requestAnimationFrame(snapToInit);
-    } else if (location.hash === "#workbench") {
-      targetP = 1;
-      smoothP = 1;
-      requestAnimationFrame(() => window.scrollTo(0, getWorkbenchScrollY()));
     } else {
       ensureDefaultHeroTop();
       window.addEventListener("load", ensureDefaultHeroTop);
@@ -3126,23 +3131,25 @@
 
     const dlModal = document.getElementById("downloadModal");
     const dlNote = document.getElementById("dlNote");
-    const CF_PROXY_ORIGIN = "https://wenshitong.wenshitong.workers.dev";
-    const useSameOriginDownloads =
-      window.location.hostname.endsWith(".workers.dev") ||
-      window.location.hostname === "localhost" ||
-      window.location.hostname === "127.0.0.1";
-    const dlBase = useSameOriginDownloads ? "" : CF_PROXY_ORIGIN;
+    const RELEASE_ASSETS = {
+      mac: "https://github.com/1217748944/wenshitong/releases/download/v0.73.3/Wenshitong-0.73.3-macOS-arm64.dmg",
+      win: "https://github.com/1217748944/wenshitong/releases/download/v0.73.3/Wenshitong-0.73.3-Windows-x64-setup.exe",
+    };
+    const PRIMARY_MIRROR_PREFIX = "https://ghfile.geekertao.top/";
+    const isCfWorkerHost = window.location.hostname.endsWith(".workers.dev");
 
     document.querySelectorAll("[data-dl-platform]").forEach((el) => {
-      const plat = el.getAttribute("data-dl-platform");
-      const href = plat === "win" ? `${dlBase}/downloads/win` : `${dlBase}/downloads/mac`;
+      const plat = el.getAttribute("data-dl-platform") === "win" ? "win" : "mac";
+      const href = isCfWorkerHost
+        ? `/downloads/${plat}`
+        : `${PRIMARY_MIRROR_PREFIX}${RELEASE_ASSETS[plat]}`;
       el.setAttribute("href", href);
       el.addEventListener("click", () => {
         if (dlNote) {
           dlNote.textContent =
             plat === "win"
-              ? "已触发 Windows x64 自包含安装包（约 241 MB）流式下载，若浏览器无响应可点击卡片下方 GitHub 备用直链。"
-              : "已触发 macOS Apple Silicon 安装镜像（约 35 MB）流式下载，若浏览器无响应可点击卡片下方 GitHub 备用直链。";
+              ? "已触发 Windows x64 自包含安装包（约 241 MB）下载；如遇当前线路较慢，可改点卡片下方「国内备用 2 / 3」或「GitHub 原链」。"
+              : "已触发 macOS Apple Silicon 安装镜像（约 35 MB）下载；如遇当前线路较慢，可改点卡片下方「国内备用 2 / 3」或「GitHub 原链」。";
           dlNote.style.color = "#36d67e";
         }
       });
