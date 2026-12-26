@@ -182,8 +182,12 @@
     }
 
     .section.wb-coupled {
-      padding: 84px 28px 56px;
+      padding: 76px 28px 36px;
       border-top: 0;
+      display: flex;
+      align-items: center;
+      min-height: 100vh;
+      min-height: 100dvh;
     }
 
     .wb-reveal-inner {
@@ -1258,7 +1262,7 @@
       background: rgba(255, 255, 255, 0.04);
     }
 
-    /* ── Section 2.5: Cinema Video Showcase ── */
+    /* ── Section 2: One-Screen Split Video Cinema (coupled to 3D glass shatter) ── */
     .showcase-section {
       position: relative;
       overflow: hidden;
@@ -1270,18 +1274,59 @@
       inset: 0;
       pointer-events: none;
       background:
-        radial-gradient(760px circle at 22% 24%, rgba(99, 102, 241, 0.14), transparent 62%),
-        radial-gradient(640px circle at 82% 72%, rgba(56, 189, 248, 0.1), transparent 60%);
+        radial-gradient(820px circle at 24% 28%, rgba(99, 102, 241, 0.16), transparent 62%),
+        radial-gradient(640px circle at 84% 72%, rgba(56, 189, 248, 0.12), transparent 60%);
+    }
+
+    #showcase .container {
+      width: min(1240px, 100%);
+      position: relative;
+      z-index: 1;
+    }
+
+    .cinema-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .cinema-head .sec-eyebrow {
+      margin-bottom: 6px;
+    }
+
+    .cinema-head .sec-title {
+      font-size: clamp(24px, 2.8vw, 34px);
+      margin-bottom: 0;
+    }
+
+    .cinema-head-sub {
+      font-size: 13.5px;
+      color: var(--ink-2);
+      max-width: 440px;
+      line-height: 1.5;
+      text-align: right;
+    }
+
+    .cinema-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 326px;
+      gap: 16px;
+      align-items: stretch;
     }
 
     .cinema-shell {
       position: relative;
-      border-radius: 22px;
+      display: flex;
+      flex-direction: column;
+      border-radius: 20px;
       border: 1px solid rgba(255, 255, 255, 0.13);
-      background: linear-gradient(160deg, rgba(19, 23, 35, 0.92), rgba(9, 11, 18, 0.96));
+      background: linear-gradient(160deg, rgba(19, 23, 35, 0.94), rgba(9, 11, 18, 0.98));
       box-shadow:
-        0 34px 90px -28px rgba(0, 0, 0, 0.78),
-        0 0 0 1px rgba(129, 140, 248, 0.12),
+        0 30px 80px -28px rgba(0, 0, 0, 0.8),
+        0 0 0 1px rgba(129, 140, 248, 0.14),
         inset 0 1px 0 rgba(255, 255, 255, 0.1);
       overflow: hidden;
     }
@@ -1290,8 +1335,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding: 12px 18px;
+      gap: 10px;
+      padding: 10px 15px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
       background: rgba(255, 255, 255, 0.025);
     }
@@ -1299,7 +1344,7 @@
     .cinema-chrome-left {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       min-width: 0;
     }
 
@@ -1310,8 +1355,8 @@
     }
 
     .cinema-dots span {
-      width: 10px;
-      height: 10px;
+      width: 9px;
+      height: 9px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.18);
     }
@@ -1322,7 +1367,7 @@
 
     .cinema-title-bar {
       font-size: 13px;
-      font-weight: 500;
+      font-weight: 600;
       color: #f4f5f8;
       white-space: nowrap;
       overflow: hidden;
@@ -1332,29 +1377,37 @@
     .cinema-controls {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       flex-shrink: 0;
     }
 
     .cinema-ctrl-btn {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      height: 28px;
-      padding: 0 10px;
-      border-radius: 8px;
+      justify-content: center;
+      gap: 4px;
+      height: 26px;
+      padding: 0 9px;
+      border-radius: 7px;
       border: 1px solid rgba(255, 255, 255, 0.12);
       background: rgba(255, 255, 255, 0.05);
       color: rgba(255, 255, 255, 0.8);
-      font-size: 11.5px;
+      font-size: 11px;
       cursor: pointer;
+      white-space: nowrap;
       transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
     }
 
     .cinema-ctrl-btn:hover {
-      background: rgba(129, 140, 248, 0.2);
-      border-color: rgba(185, 171, 255, 0.45);
+      background: rgba(129, 140, 248, 0.22);
+      border-color: rgba(185, 171, 255, 0.48);
       color: #ffffff;
+    }
+
+    .cinema-ctrl-btn.is-on {
+      border-color: rgba(54, 214, 126, 0.42);
+      background: rgba(54, 214, 126, 0.12);
+      color: #6ee7b7;
     }
 
     .cinema-viewport {
@@ -1372,7 +1425,6 @@
       display: block;
       object-fit: cover;
       background: #060810;
-      transition: opacity 0.28s ease;
     }
 
     .cinema-play-overlay {
@@ -1381,10 +1433,10 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background: radial-gradient(circle at center, rgba(4, 5, 8, 0.18), rgba(4, 5, 8, 0.48));
+      background: radial-gradient(circle at center, rgba(4, 5, 8, 0.16), rgba(4, 5, 8, 0.44));
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.22s ease;
+      transition: opacity 0.2s ease;
     }
 
     .cinema-viewport.is-paused .cinema-play-overlay,
@@ -1393,14 +1445,14 @@
     }
 
     .cinema-play-circle {
-      width: 68px;
-      height: 68px;
+      width: 62px;
+      height: 62px;
       border-radius: 999px;
       display: flex;
       align-items: center;
       justify-content: center;
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.34);
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.36);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
@@ -1432,150 +1484,239 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding: 14px 20px;
+      gap: 10px;
+      padding: 12px 16px;
       border-top: 1px solid rgba(255, 255, 255, 0.07);
       background: rgba(255, 255, 255, 0.02);
     }
 
     .cinema-caption-desc {
-      font-size: 13.5px;
+      font-size: 12.6px;
       color: rgba(255, 255, 255, 0.78);
-      line-height: 1.55;
-      max-width: 680px;
+      line-height: 1.5;
+      flex: 1;
+      min-width: 240px;
     }
 
     .cinema-caption-tags {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: 5px;
+      flex-shrink: 0;
     }
 
     .cinema-tag {
-      padding: 3px 9px;
+      padding: 2px 8px;
       border-radius: 999px;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 500;
       color: #c4b5fd;
       background: rgba(129, 140, 248, 0.14);
       border: 1px solid rgba(167, 139, 250, 0.28);
     }
 
-    .cinema-reel-grid {
-      margin-top: 18px;
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
-    }
-
-    .reel-card {
-      position: relative;
+    /* Right side vertical playlist */
+    .cinema-playlist {
       display: flex;
       flex-direction: column;
-      border-radius: 15px;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      background: rgba(17, 20, 30, 0.72);
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: linear-gradient(170deg, rgba(16, 20, 32, 0.92), rgba(9, 11, 18, 0.96));
+      box-shadow: 0 26px 64px -26px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      padding: 12px;
       overflow: hidden;
+    }
+
+    .cinema-playlist-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 2px 6px 10px;
+      margin-bottom: 6px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 12px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .cinema-playlist-count {
+      font-size: 11px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: #c4b5fd;
+      background: rgba(129, 140, 248, 0.16);
+      border: 1px solid rgba(167, 139, 250, 0.26);
+      border-radius: 999px;
+      padding: 1px 8px;
+    }
+
+    .cinema-playlist-list {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .reel-item {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      background: rgba(255, 255, 255, 0.025);
       text-align: left;
       cursor: pointer;
-      padding: 0;
-      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
-    }
-
-    .reel-card:hover {
-      transform: translateY(-3px);
-      border-color: rgba(185, 171, 255, 0.42);
-      box-shadow: 0 18px 36px -18px rgba(99, 102, 241, 0.45);
-    }
-
-    .reel-card.is-active {
-      border-color: rgba(129, 140, 248, 0.85);
-      background: rgba(28, 33, 52, 0.92);
-      box-shadow: 0 0 0 1px rgba(129, 140, 248, 0.45), 0 18px 40px -18px rgba(56, 189, 248, 0.42);
-    }
-
-    .reel-thumb {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 2880 / 1654;
-      background: #0a0d16;
+      transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
       overflow: hidden;
     }
 
-    .reel-thumb img {
+    .reel-item::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 10px;
+      bottom: 10px;
+      width: 3px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #818cf8, #38bdf8, #36d67e);
+      opacity: 0;
+      transform: scaleY(0.5);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .reel-item:hover {
+      background: rgba(129, 140, 248, 0.1);
+      border-color: rgba(185, 171, 255, 0.28);
+    }
+
+    .reel-item.is-active {
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.22), rgba(14, 165, 233, 0.12));
+      border-color: rgba(129, 140, 248, 0.56);
+      box-shadow: 0 10px 24px -14px rgba(99, 102, 241, 0.6);
+    }
+
+    .reel-item.is-active::before {
+      opacity: 1;
+      transform: scaleY(1);
+    }
+
+    .reel-item-thumb {
+      position: relative;
+      width: 82px;
+      height: 47px;
+      flex-shrink: 0;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #0a0d16;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .reel-item-thumb img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
-      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .reel-card:hover .reel-thumb img {
-      transform: scale(1.045);
     }
 
     .reel-dur {
       position: absolute;
-      right: 8px;
-      bottom: 8px;
-      padding: 2px 7px;
-      border-radius: 6px;
-      background: rgba(4, 6, 12, 0.78);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      font-size: 10.5px;
+      right: 4px;
+      bottom: 4px;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: rgba(4, 6, 12, 0.8);
+      font-size: 9.5px;
       font-weight: 600;
       font-variant-numeric: tabular-nums;
       color: #f8fafc;
+      line-height: 1.3;
     }
 
-    .reel-playing-badge {
-      position: absolute;
-      left: 8px;
-      top: 8px;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: rgba(54, 214, 126, 0.9);
-      color: #04130b;
-      font-size: 10px;
-      font-weight: 700;
-      opacity: 0;
-      transform: translateY(-4px);
-      transition: opacity 0.2s ease, transform 0.2s ease;
+    .reel-item-body {
+      min-width: 0;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
     }
 
-    .reel-card.is-active .reel-playing-badge {
-      opacity: 1;
-      transform: translateY(0);
+    .reel-item-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
     }
 
-    .reel-meta {
-      padding: 11px 13px 13px;
-    }
-
-    .reel-name {
-      font-size: 13.5px;
+    .reel-item-name {
+      font-size: 12.8px;
       font-weight: 600;
       color: #f4f5f8;
-      margin-bottom: 3px;
-    }
-
-    .reel-sub {
-      font-size: 11.8px;
-      color: rgba(255, 255, 255, 0.56);
-      line-height: 1.45;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
+      white-space: nowrap;
       overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    @media (max-width: 960px) {
-      .cinema-reel-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .reel-item-sub {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.56);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    @media (max-width: 600px) {
-      .cinema-reel-grid { grid-template-columns: 1fr; }
+    .reel-eq {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 11px;
+      flex-shrink: 0;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .reel-item.is-active .reel-eq {
+      opacity: 1;
+    }
+
+    .reel-eq span {
+      width: 2.5px;
+      height: 4px;
+      border-radius: 999px;
+      background: #36d67e;
+      animation: reelEqBounce 1s ease-in-out infinite;
+    }
+
+    .reel-eq span:nth-child(2) { animation-delay: 0.18s; }
+    .reel-eq span:nth-child(3) { animation-delay: 0.36s; }
+
+    @keyframes reelEqBounce {
+      0%, 100% { height: 4px; }
+      50% { height: 11px; }
+    }
+
+    @media (max-width: 1080px) {
+      .section.wb-coupled { padding: 72px 18px 40px; min-height: auto; }
+      .cinema-head-sub { text-align: left; }
+      .cinema-split { grid-template-columns: 1fr; }
+      .cinema-playlist-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .cinema-playlist-list { grid-template-columns: 1fr; }
       .cinema-chrome { flex-wrap: wrap; }
+      .cinema-controls { width: 100%; justify-content: flex-end; flex-wrap: wrap; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reel-eq span { animation: none !important; height: 7px; }
     }
 
     .cta-title {
@@ -1849,7 +1990,6 @@
       <span>文识通</span>
     </a>
     <nav class="fnav-links">
-      <a href="#workbench">交互工作台</a>
       <a href="#showcase">实机演示</a>
       <a href="#features">核心能力</a>
       <a href="#privacy">隐私架构</a>
@@ -1866,7 +2006,7 @@
 
       <div id="domOverlay">
         <div class="panel-proxy" id="panelProxy">
-          <button type="button" class="hit-btn" id="btnNavWb" title="交互工作台"></button>
+          <button type="button" class="hit-btn" id="btnNavWb" title="实机演示"></button>
           <button type="button" class="hit-btn" id="btnNavFeat" title="核心能力"></button>
           <button type="button" class="hit-btn" id="btnNavPriv" title="隐私架构"></button>
           <button type="button" class="hit-btn" id="btnNavFlow" title="使用场景"></button>
@@ -1875,7 +2015,7 @@
         </div>
       </div>
 
-      <button type="button" class="scroll-cue" id="scrollCue">向下探索交互工作台 ↓</button>
+      <button type="button" class="scroll-cue" id="scrollCue">向下探索实机演示 ↓</button>
 
       <div id="fallbackHero">
         <div style="font-size:11.5px;letter-spacing:0.2em;color:var(--lavender);margin-bottom:14px;">MACOS & WINDOWS · 本地离线文档 AI</div>
@@ -1883,673 +2023,169 @@
         <p style="font-size:16px;color:var(--ink-2);max-width:520px;line-height:1.65;margin-bottom:26px;">本地大模型（MLX / Ollama）、混合语义知识库、光学 OCR 与票据核验。识读、检索、整理，全链路留驻你的电脑 —— 零云端上传。</p>
         <div style="display:flex;gap:12px;flex-wrap:wrap;">
           <button type="button" class="btn-primary-solid" data-open-download>下载桌面版</button>
-          <a href="#workbench" class="btn-secondary-glass" style="display:inline-flex;align-items:center;">探索产品工作台 ↓</a>
+          <a href="#showcase" class="btn-secondary-glass" style="display:inline-flex;align-items:center;">观看实机演示 ↓</a>
         </div>
       </div>
     </section>
 
     <div class="wb-sticky-shell">
-      <section class="section wb-coupled" id="workbench">
+      <section class="section wb-coupled showcase-section" id="showcase">
         <div class="container wb-reveal-inner" id="wbReveal">
-          <div class="sec-head">
-            <div class="sec-eyebrow">PRODUCT WORKBENCH</div>
-            <h2 class="sec-title">打开即用的端侧文档工作台。</h2>
-            <p class="sec-sub">告别网页网盘与在线工具来回上传，点击下方模块即可体验文识通全套端侧工作流。</p>
+          <div class="cinema-head">
+            <div>
+              <div class="sec-eyebrow">LIVE PRODUCT REEL · v0.76.0</div>
+              <h2 class="sec-title">六段真实录屏，一屏随心切换。</h2>
+            </div>
+            <p class="cinema-head-sub">全部画面来自桌面端实机录制（无声高清秒开），右侧点击任意功能即时切换，也可开启自动连播一镜到底。</p>
           </div>
 
-          <div class="wb-tabs">
-            <button type="button" class="wb-tab is-active" data-wb="home">工作台首页</button>
-            <button type="button" class="wb-tab" data-wb="chat">智能问答</button>
-            <button type="button" class="wb-tab" data-wb="translate">智能翻译</button>
-            <button type="button" class="wb-tab" data-wb="ocr">截图 OCR</button>
-            <button type="button" class="wb-tab" data-wb="invoice">发票票据</button>
-            <button type="button" class="wb-tab" data-wb="img2xls">图片转 Excel</button>
-            <button type="button" class="wb-tab" data-wb="convert">格式转换</button>
-            <button type="button" class="wb-tab" data-wb="diff">文档对比</button>
-            <button type="button" class="wb-tab" data-wb="kb">全部知识库</button>
-            <button type="button" class="wb-tab" data-wb="pet">3D 桌宠</button>
-          </div>
-
-          <div class="app-window">
-        <div class="app-titlebar">
-          <div class="traffic-lights" aria-hidden="true">
-            <span class="tl tl-r"></span>
-            <span class="tl tl-y"></span>
-            <span class="tl tl-g"></span>
-          </div>
-          <div style="font-size:12.5px;color:var(--ink-2);">文识通 · Apple Silicon 本地端侧中枢</div>
-          <div class="app-status-pill">
-            <span class="status-dot"></span>
-            <span>MLX 本地离线就绪 · 0 字节上传</span>
-          </div>
-        </div>
-
-        <div class="app-body">
-          <aside class="app-sidebar">
-            <div class="sb-brand-row">
-              <span class="sb-brand-badge" aria-hidden="true">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="13" y2="17"/></svg>
-              </span>
-              <span>文识通</span>
-            </div>
-            <div class="sb-search-fake" aria-hidden="true">
-              <span>快速搜索或跳转...</span>
-              <span class="kbd-pill">⌘K</span>
-            </div>
-
-            <div class="app-sb-group">工作台</div>
-            <button type="button" class="app-sb-item is-active" data-wb="home">
-              <span class="app-sb-item-l"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>首页</span></span>
-            </button>
-            <button type="button" class="app-sb-item" data-wb="chat">
-              <span class="app-sb-item-l"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>智能问答</span></span>
-              <span class="kbd-pill">⌘N</span>
-            </button>
-            <button type="button" class="app-sb-item" data-wb="ocr">
-              <span class="app-sb-item-l"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 8V5h3M17 5h3v3M20 16v3h-3M7 19H4v-3"/><rect x="8" y="8" width="8" height="8" rx="1"/></svg><span>截图 OCR</span></span>
-            </button>
-            <button type="button" class="app-sb-item" data-wb="invoice">
-              <span class="app-sb-item-l"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 2v20l3-2 3 2 3-2 3 2 4-2V2l-4 2-3-2-3 2-3-2-3 2Z"/><path d="M8 9h8M8 13h5"/></svg><span>发票票据</span></span>
-            </button>
-            <button type="button" class="app-sb-item" data-wb="img2xls">
-              <span class="app-sb-item-l"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg><span>图片转 Excel</span></span>
-            </button>
-            <button type="button" class="app-sb-item" data-wb="convert">
-              <span class="app-sb-item-l"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 16V4m0 0L3 8m4-4 4 4M17 8v12m0 0 4-4m-4 4-4-4"/></svg><span>格式转换</span></span>
-            </button>
-            <button type="button" class="app-sb-item" data-wb="diff">
-              <span class="app-sb-item-l"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M6 8.5v7a2 2 0 0 0 2 2h7.5"/></svg><span>文档对比</span></span>
-            </button>
-            <button type="button" class="app-sb-item" data-wb="translate">
-              <span class="app-sb-item-l"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></svg><span>智能翻译</span></span>
-            </button>
-
-            <div class="app-sb-group">知识库</div>
-            <button type="button" class="app-sb-item" data-wb="kb">
-              <span class="app-sb-item-l"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span>全部知识库</span></span>
-            </button>
-
-            <div class="app-sb-group">桌面伴侣</div>
-            <button type="button" class="app-sb-item" data-wb="pet">
-              <span class="app-sb-item-l"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="7"/><circle cx="9.5" cy="11" r="1" fill="currentColor"/><circle cx="14.5" cy="11" r="1" fill="currentColor"/><path d="M8 5.5 12 3l4 2.5"/></svg><span>3D 桌宠「小识」</span></span>
-            </button>
-          </aside>
-
-          <div class="app-main">
-            <!-- Pane 0: App Home (Faithful Interactive Recreation) -->
-            <div class="wb-pane is-active" id="pane-home">
-              <div class="home-header">
-                <div>
-                  <div class="home-greet">晚上好</div>
-                  <div class="home-sub">文识通已就绪 · 本地 MLX 模型离线运行 · 零数据外泄</div>
+          <div class="cinema-split">
+            <!-- 左侧宽屏主播放器 -->
+            <div class="cinema-shell">
+              <div class="cinema-chrome">
+                <div class="cinema-chrome-left">
+                  <div class="cinema-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                  <div class="cinema-title-bar" id="cinemaTitle">昼夜切换 · 3D 小识丝绸拉幕</div>
                 </div>
-                <div class="home-actions">
-                  <button type="button" class="home-btn-ghost" data-wb="kb">导入文档</button>
-                  <button type="button" class="home-btn-accent" data-wb="chat">+ 新建会话</button>
+                <div class="cinema-controls">
+                  <button type="button" class="cinema-ctrl-btn" id="cinemaPrevBtn" title="上一条">‹ 上一条</button>
+                  <button type="button" class="cinema-ctrl-btn" id="cinemaNextBtn" title="下一条">下一条 ›</button>
+                  <button type="button" class="cinema-ctrl-btn is-on" id="cinemaAutoBtn" title="播完自动切换下一段">连播：开</button>
+                  <button type="button" class="cinema-ctrl-btn" id="cinemaReplayBtn" title="从头播放">重播</button>
+                  <button type="button" class="cinema-ctrl-btn" id="cinemaFsBtn" title="全屏观看">全屏</button>
                 </div>
               </div>
 
-              <div>
-                <div class="home-lead-title">从一段文字、一个截图或一份 PDF 开始</div>
-                <div class="home-lead-desc">所有处理均在本地完成。按 ⌘⇧2 随时截图识字，按 ⌘K 快速检索全库与切换工具。</div>
+              <div class="cinema-viewport" id="cinemaViewport" role="button" tabindex="0" aria-label="播放或暂停当前功能展示视频">
+                <video
+                  id="cinemaVideo"
+                  poster="./media/theme-curtain.jpg"
+                  playsinline
+                  muted
+                  preload="metadata"
+                ></video>
+                <div class="cinema-play-overlay" aria-hidden="true">
+                  <div class="cinema-play-circle">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" style="margin-left:3px;">
+                      <path d="M8 5v14l11-7z"/>
+                    </svg>
+                  </div>
+                </div>
               </div>
 
-              <div class="home-tool-grid">
-                <button type="button" class="home-tool-card" data-wb="ocr">
-                  <div class="htc-top"><span class="htc-icon">⌖</span><span class="kbd-pill">⌘⇧2</span></div>
-                  <div class="htc-name">截图 OCR</div>
-                  <div class="htc-desc">框选识字与翻译</div>
+              <div class="cinema-progress" id="cinemaProgress" title="点击跳转播放进度">
+                <div class="cinema-progress-fill" id="cinemaProgressFill"></div>
+              </div>
+
+              <div class="cinema-caption">
+                <div class="cinema-caption-desc" id="cinemaDesc">点击右上角太阳/月亮图标时，3D 桌宠「小识」抓绳踩三步至三分之一处物理摆荡，随后丝绸波浪幕布平滑落下完成昼夜主题切换。</div>
+                <div class="cinema-caption-tags" id="cinemaTags">
+                  <span class="cinema-tag">3D 桌宠演出</span>
+                  <span class="cinema-tag">物理单摆</span>
+                  <span class="cinema-tag">丝绸双主题</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 右侧一屏 6 段剧目单 -->
+            <aside class="cinema-playlist" aria-label="实机功能演示列表">
+              <div class="cinema-playlist-head">
+                <span>全部功能演示</span>
+                <span class="cinema-playlist-count" id="cinemaIndexPill">1 / 6</span>
+              </div>
+              <div class="cinema-playlist-list">
+                <button type="button" class="reel-item is-active" data-reel="theme-curtain">
+                  <div class="reel-item-thumb">
+                    <img src="./media/theme-curtain.jpg" alt="昼夜切换 3D 丝绸拉幕" loading="lazy" />
+                    <span class="reel-dur">0:15</span>
+                  </div>
+                  <div class="reel-item-body">
+                    <div class="reel-item-top">
+                      <span class="reel-item-name">昼夜切换 · 3D 拉幕</span>
+                      <span class="reel-eq" aria-hidden="true"><span></span><span></span><span></span></span>
+                    </div>
+                    <div class="reel-item-sub">踩绳摆荡拉开丝绸波浪幕布</div>
+                  </div>
                 </button>
-                <button type="button" class="home-tool-card" data-wb="chat">
-                  <div class="htc-top"><span class="htc-icon">💬</span><span class="kbd-pill">⌘N</span></div>
-                  <div class="htc-name">智能问答</div>
-                  <div class="htc-desc">端侧模型 + 检索</div>
+
+                <button type="button" class="reel-item" data-reel="camera-scan">
+                  <div class="reel-item-thumb">
+                    <img src="./media/camera-scan.jpg" alt="拍照扫描揉雪球高抛预览" loading="lazy" />
+                    <span class="reel-dur">0:17</span>
+                  </div>
+                  <div class="reel-item-body">
+                    <div class="reel-item-top">
+                      <span class="reel-item-name">拍照扫描 · 揉雪球</span>
+                      <span class="reel-eq" aria-hidden="true"><span></span><span></span><span></span></span>
+                    </div>
+                    <div class="reel-item-sub">手写 OCR 与小识高抛预览</div>
+                  </div>
                 </button>
-                <button type="button" class="home-tool-card" data-wb="invoice">
-                  <div class="htc-top"><span class="htc-icon">🧾</span></div>
-                  <div class="htc-name">识别发票</div>
-                  <div class="htc-desc">批量抽表与核验</div>
+
+                <button type="button" class="reel-item" data-reel="knowledge-base">
+                  <div class="reel-item-thumb">
+                    <img src="./media/knowledge-base.jpg" alt="知识库 3D 星系知识图谱" loading="lazy" />
+                    <span class="reel-dur">0:53</span>
+                  </div>
+                  <div class="reel-item-body">
+                    <div class="reel-item-top">
+                      <span class="reel-item-name">知识库 · 3D 星系图</span>
+                      <span class="reel-eq" aria-hidden="true"><span></span><span></span><span></span></span>
+                    </div>
+                    <div class="reel-item-sub">语义星系推镜与目录热监听</div>
+                  </div>
                 </button>
-                <button type="button" class="home-tool-card" data-wb="img2xls">
-                  <div class="htc-top"><span class="htc-icon">⊞</span></div>
-                  <div class="htc-name">图片转 Excel</div>
-                  <div class="htc-desc">表线与合并还原</div>
+
+                <button type="button" class="reel-item" data-reel="format-convert">
+                  <div class="reel-item-thumb">
+                    <img src="./media/format-convert.jpg" alt="格式转换 3D 棱镜互转" loading="lazy" />
+                    <span class="reel-dur">0:21</span>
+                  </div>
+                  <div class="reel-item-body">
+                    <div class="reel-item-top">
+                      <span class="reel-item-name">格式转换 · 3D 棱镜</span>
+                      <span class="reel-eq" aria-hidden="true"><span></span><span></span><span></span></span>
+                    </div>
+                    <div class="reel-item-sub">40+ 格式离线批转版面重建</div>
+                  </div>
                 </button>
-                <button type="button" class="home-tool-card" data-wb="convert">
-                  <div class="htc-top"><span class="htc-icon">⇄</span></div>
-                  <div class="htc-name">格式转换</div>
-                  <div class="htc-desc">多格式本地批转</div>
+
+                <button type="button" class="reel-item" data-reel="ai-chat">
+                  <div class="reel-item-thumb">
+                    <img src="./media/ai-chat.jpg" alt="智能问答本地流式推理" loading="lazy" />
+                    <span class="reel-dur">0:38</span>
+                  </div>
+                  <div class="reel-item-body">
+                    <div class="reel-item-top">
+                      <span class="reel-item-name">智能问答 · 离线推理</span>
+                      <span class="reel-eq" aria-hidden="true"><span></span><span></span><span></span></span>
+                    </div>
+                    <div class="reel-item-sub">切片汇聚与扉页原文溯源</div>
+                  </div>
                 </button>
-                <button type="button" class="home-tool-card" data-wb="diff">
-                  <div class="htc-top"><span class="htc-icon">⌥</span></div>
-                  <div class="htc-name">文档对比</div>
-                  <div class="htc-desc">双版条款级差异</div>
+
+                <button type="button" class="reel-item" data-reel="tools-hub">
+                  <div class="reel-item-thumb">
+                    <img src="./media/tools-hub.jpg" alt="OCR 与效率工具箱 3D 翻转卡片" loading="lazy" />
+                    <span class="reel-dur">0:15</span>
+                  </div>
+                  <div class="reel-item-body">
+                    <div class="reel-item-top">
+                      <span class="reel-item-name">效率工具 · 3D 翻转</span>
+                      <span class="reel-eq" aria-hidden="true"><span></span><span></span><span></span></span>
+                    </div>
+                    <div class="reel-item-sub">截图发票 Excel 与 PDF 工具</div>
+                  </div>
                 </button>
-                <button type="button" class="home-tool-card" data-wb="translate">
-                  <div class="htc-top"><span class="htc-icon">译</span></div>
-                  <div class="htc-name">智能翻译</div>
-                  <div class="htc-desc">分段双语与术语表</div>
-                </button>
               </div>
-
-              <div class="home-stat-grid">
-                <div class="home-stat-card">
-                  <div class="htc-icon" style="color:#a5b4fc;">▤</div>
-                  <div class="hsc-val">81</div>
-                  <div class="hsc-title">知识库文档</div>
-                  <div class="hsc-note">2,460 个分块 · SQLite WAL</div>
-                </div>
-                <div class="home-stat-card">
-                  <div class="htc-icon" style="color:#7dd3fc;">💬</div>
-                  <div class="hsc-val">14</div>
-                  <div class="hsc-title">对话记录</div>
-                  <div class="hsc-note">端侧持久化留存本机</div>
-                </div>
-                <div class="home-stat-card">
-                  <div class="htc-icon" style="color:#36d67e;">⚡</div>
-                  <div class="hsc-val">在线</div>
-                  <div class="hsc-title">本地引擎</div>
-                  <div class="hsc-note">OCR · LLM · Embed · MLX</div>
-                </div>
-                <div class="home-stat-card">
-                  <div class="htc-icon" style="color:#fbbf24;">🛡</div>
-                  <div class="hsc-val">0</div>
-                  <div class="hsc-title">数据外泄</div>
-                  <div class="hsc-note">全程离线，不出本机</div>
-                </div>
-              </div>
-
-              <div class="home-bottom-grid">
-                <div class="home-panel">
-                  <div class="hp-head">
-                    <span>最近对话</span>
-                    <button type="button" style="border:0;background:transparent;color:#818cf8;font-size:11.5px;cursor:pointer;" data-wb="chat">进入问答 →</button>
-                  </div>
-                  <button type="button" class="recent-chat-row" data-wb="chat">
-                    <div>
-                      <div style="font-size:12.5px;color:#fff;font-weight:500;">供应商协议与补充条款违约金比对</div>
-                      <div style="font-size:11px;color:var(--ink-3);margin-top:2px;">已关联 2 份文档 · 原文页码溯源</div>
-                    </div>
-                    <span class="badge-ok">流式</span>
-                  </button>
-                  <button type="button" class="recent-chat-row" style="margin-bottom:0;" data-wb="kb">
-                    <div>
-                      <div style="font-size:12.5px;color:#fff;font-weight:500;">论文精读库 · 多方法实验对比梳理</div>
-                      <div style="font-size:11px;color:var(--ink-3);margin-top:2px;">混合召回 Top-8 分块 · 支持导出综述</div>
-                    </div>
-                    <span class="cite-pill">38 篇</span>
-                  </button>
-                </div>
-
-                <div class="home-panel">
-                  <div class="hp-head">
-                    <span>引擎状态</span>
-                    <span class="badge-ok">● 全部就绪</span>
-                  </div>
-                  <div class="engine-mini-grid">
-                    <div class="engine-mini-card">
-                      <div style="font-size:11px;color:var(--ink-3);">OCR 文字识别</div>
-                      <div style="font-size:15px;font-weight:600;color:#fff;margin-top:2px;">RapidOCR</div>
-                      <div style="font-size:10.5px;color:var(--ink-3);">本地光学推理</div>
-                      <div class="em-bar"><i style="width:100%;"></i></div>
-                    </div>
-                    <div class="engine-mini-card">
-                      <div style="font-size:11px;color:var(--ink-3);">大语言模型</div>
-                      <div style="font-size:15px;font-weight:600;color:#fff;margin-top:2px;">51.4 <span style="font-size:11px;font-weight:400;color:var(--ink-2);">tok/s</span></div>
-                      <div style="font-size:10.5px;color:var(--ink-3);">Apple Silicon 实测解码</div>
-                      <div class="em-bar"><i style="width:82%;"></i></div>
-                    </div>
-                    <div class="engine-mini-card">
-                      <div style="font-size:11px;color:var(--ink-3);">嵌入向量模型</div>
-                      <div style="font-size:15px;font-weight:600;color:#fff;margin-top:2px;">1024 dim</div>
-                      <div style="font-size:10.5px;color:var(--ink-3);">本地混合向量召回</div>
-                      <div class="em-bar"><i style="width:94%;"></i></div>
-                    </div>
-                    <div class="engine-mini-card">
-                      <div style="font-size:11px;color:var(--ink-3);">推理内存占用</div>
-                      <div style="font-size:15px;font-weight:600;color:#fff;margin-top:2px;">99 MB</div>
-                      <div style="font-size:10.5px;color:var(--ink-3);">按需加载 · 低常驻开销</div>
-                      <div class="em-bar"><i style="width:32%;background:#f59e0b;"></i></div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Pane 1: Streaming Blur Chat -->
-            <div class="wb-pane" id="pane-chat">
-              <div class="chat-chip-row">
-                <span class="file-chip">已关联：2026_供应商技术协议.pdf</span>
-                <span class="file-chip">补充条款_终稿.docx</span>
-              </div>
-              <div class="user-bubble">
-                请对比两份文件中的「验收宽限期」与「逾期违约金上限」，并列出关键原文页码。
-              </div>
-              <div class="ai-bubble" id="wbStreamBox"></div>
-              <div class="cite-row">
-                <div class="cite-pills">
-                  <span class="cite-pill">[1] 2026_供应商技术协议.pdf · 第 4 页</span>
-                  <span class="cite-pill">[2] 补充条款_终稿.docx · 第 2 条第 3 款</span>
-                </div>
-                <button type="button" class="replay-btn" id="replayChatBtn">重播流式输出</button>
-              </div>
-            </div>
-
-            <!-- Pane 2: Vision OCR -->
-            <div class="wb-pane" id="pane-ocr">
-              <div class="split-pane">
-                <div class="ocr-stage">
-                  <div class="ocr-beam"></div>
-                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-                    <span class="badge-ok">⌘⇧2 框选截图识字中</span>
-                    <span style="font-size:11px;color:var(--ink-3);">Vision + RapidOCR</span>
-                  </div>
-                  <div style="border:1px dashed rgba(34,211,238,0.45);border-radius:10px;padding:14px;background:rgba(255,255,255,0.03);font-size:12.5px;line-height:1.8;color:#cbd5e1;">
-                    <div style="color:#7dd3fc;font-size:11px;margin-bottom:6px;">[截图样本 · 英文财报与公式片段]</div>
-                    Operating Margin reached <strong>28.4%</strong> in Q4, driven by on-device inference throughput.<br />
-                    <span style="font-family:ui-monospace,monospace;color:#c7d2fe;">E = mc² · ∑(wᵢ × xᵢ) + b ≥ τ</span>
-                  </div>
-                </div>
-                <div class="sub-card" style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
-                  <div>
-                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-                      <span style="font-size:13.5px;font-weight:600;">离线识字与双语对照输出</span>
-                      <button type="button" class="replay-btn" id="ocrLangToggle">切换英文原文</button>
-                    </div>
-                    <div id="ocrResultText" style="font-size:13.5px;line-height:1.75;color:#edf0f7;background:rgba(255,255,255,0.025);border-radius:10px;padding:12px 14px;border:1px solid rgba(255,255,255,0.07);">
-                      第四季度营业利润率达到 <strong>28.4%</strong>，主要受益于端侧本地推理吞吐提升。识别结果已自动保留公式符号（E = mc² · ∑(wᵢ × xᵢ) + b ≥ τ），可直接复制文本或一键发往智能问答。
-                    </div>
-                  </div>
-                  <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--ink-3);">
-                    <span>本地 Vision + RapidOCR 耗时 0.18s</span>
-                    <button type="button" class="home-btn-ghost" data-wb="chat">带原文继续提问 →</button>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Pane 3: Interactive Invoice Verification -->
-            <div class="wb-pane" id="pane-invoice">
-              <div class="inv-grid">
-                <div class="inv-list">
-                  <div style="font-size:12px;color:var(--ink-3);margin-bottom:10px;">点击票据条目切换核验详情（3 份）</div>
-                  <button type="button" class="inv-row is-sel" data-inv="0" style="width:100%;text-align:left;background:rgba(129,140,248,0.14);cursor:pointer;">
-                    <span>数电专票_云计算服务费.pdf</span>
-                    <span class="badge-ok">核验通过</span>
-                  </button>
-                  <button type="button" class="inv-row" data-inv="1" style="width:100%;text-align:left;background:transparent;cursor:pointer;">
-                    <span>差旅住宿电子发票_0412.pdf</span>
-                    <span class="badge-warn">重号预警</span>
-                  </button>
-                  <button type="button" class="inv-row" data-inv="2" style="width:100%;text-align:left;background:transparent;cursor:pointer;">
-                    <span>办公设备采购清单_小票.jpg</span>
-                    <span class="badge-ok">已入表</span>
-                  </button>
-                </div>
-                <div class="inv-detail">
-                  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
-                    <span style="font-size:13.5px;font-weight:600;">结构化核验详情</span>
-                    <span class="badge-ok" id="invStatusBadge">价税勾稽一致（不含税 + 税额 = 合计）</span>
-                  </div>
-                  <div class="kv-grid">
-                    <div class="kv-cell"><div class="kv-k">发票号码</div><div class="kv-v" id="invNo">2631 2000 0048 9127</div></div>
-                    <div class="kv-cell"><div class="kv-k">开票日期</div><div class="kv-v" id="invDate">2026-11-18</div></div>
-                    <div class="kv-cell"><div class="kv-k">不含税金额</div><div class="kv-v" id="invPre">¥12,000.00</div></div>
-                    <div class="kv-cell"><div class="kv-k">税额</div><div class="kv-v" id="invTax">¥720.00 (6%)</div></div>
-                    <div class="kv-cell"><div class="kv-k">价税合计</div><div class="kv-v" id="invTotal" style="color:#6ee7b7;">¥12,720.00</div></div>
-                    <div class="kv-cell"><div class="kv-k">导出格式</div><div class="kv-v">标准汇总表 .xlsx</div></div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Pane 4: Image to Excel -->
-            <div class="wb-pane" id="pane-img2xls">
-              <div class="split-pane">
-                <div class="sub-card">
-                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-                    <span style="font-size:13px;font-weight:600;">扫描表线与合并单元格检测</span>
-                    <span class="badge-ok">网格对齐 99.4%</span>
-                  </div>
-                  <div style="border:1px solid rgba(129,140,248,0.35);border-radius:10px;padding:12px;background:rgba(15,18,28,0.85);">
-                    <div style="font-size:11px;color:#a5b4fc;margin-bottom:8px;">已识别表头跨列结构 & 数值小数对齐：</div>
-                    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;font-size:11px;">
-                      <div style="grid-column:span 3;border:1px dashed #38bdf8;padding:5px 8px;border-radius:5px;color:#e0f2fe;">跨列主表头：2026 年度研发采购季报汇总</div>
-                      <div style="border:1px dashed #818cf8;padding:6px 8px;border-radius:5px;">部门分组</div>
-                      <div style="border:1px dashed #818cf8;padding:6px 8px;border-radius:5px;">算力硬件</div>
-                      <div style="border:1px dashed #818cf8;padding:6px 8px;border-radius:5px;">存储节点</div>
-                    </div>
-                  </div>
-                </div>
-                <div class="sub-card">
-                  <div style="display:flex;justify-content:space-between;align-items:center;">
-                    <span style="font-size:13.5px;font-weight:600;">还原后可编辑 Excel 预览</span>
-                    <button type="button" class="replay-btn" id="exportXlsxBtn">导出标准 .xlsx</button>
-                  </div>
-                  <table class="excel-tbl">
-                    <thead>
-                      <tr><th colspan="3" style="text-align:center;">2026 年度研发采购季报汇总（自动保留合并单元格）</th></tr>
-                      <tr><th>部门名称</th><th>算力硬件 (元)</th><th>存储节点 (元)</th></tr>
-                    </thead>
-                    <tbody>
-                      <tr><td rowspan="2" style="font-weight:500;">端侧算法组</td><td>48,600.00</td><td>14,200.00</td></tr>
-                      <tr><td>32,400.00</td><td>9,800.00</td></tr>
-                      <tr class="total-row"><td>合计</td><td>81,000.00</td><td>24,000.00</td></tr>
-                    </tbody>
-                  </table>
-                  <div id="exportXlsxTip" style="font-size:11.5px;color:var(--ink-3);margin-top:8px;">支持多图合并写入多工作表 Sheet，全程本机生成。</div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Pane 5: Format Convert -->
-            <div class="wb-pane" id="pane-convert">
-              <div class="chat-chip-row">
-                <button type="button" class="replay-btn conv-preset is-active" data-preset="pdf-word">PDF ⇄ Word</button>
-                <button type="button" class="replay-btn conv-preset" data-preset="xls-pdf">Excel ⇄ PDF</button>
-                <button type="button" class="replay-btn conv-preset" data-preset="ppt-pdf">PPTX → PDF</button>
-                <button type="button" class="replay-btn conv-preset" data-preset="md-word">Markdown → Word</button>
-              </div>
-              <div class="sub-card">
-                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-                  <span style="font-size:13.5px;font-weight:600;">40+ 格式本地批量互转队列</span>
-                  <button type="button" class="home-btn-accent" id="runConvBtn">模拟本地批量转换</button>
-                </div>
-                <div class="conv-queue-item">
-                  <div>
-                    <div style="font-size:12.8px;color:#fff;" id="convFile1">2026_产品白皮书_定稿.pdf → .docx</div>
-                    <div style="font-size:11px;color:var(--ink-3);">保留排版章节、表格与批注结构 · 14.2 MB</div>
-                  </div>
-                  <div class="conv-prog"><span id="convBar1"></span></div>
-                </div>
-                <div class="conv-queue-item" style="margin-bottom:0;">
-                  <div>
-                    <div style="font-size:12.8px;color:#fff;" id="convFile2">季度财务预算明细表.pdf → .docx</div>
-                    <div style="font-size:11px;color:var(--ink-3);">无单次页数与体积卡限 · 纯离线输出</div>
-                  </div>
-                  <div class="conv-prog"><span id="convBar2"></span></div>
-                </div>
-                <div id="convStatusTip" style="font-size:12px;color:#6ee7b7;margin-top:10px;">就绪：不上传云端，批量导出保留原目录输出。</div>
-              </div>
-            </div>
-
-            <!-- Pane 6: Document Diff -->
-            <div class="wb-pane" id="pane-diff">
-              <div class="split-pane">
-                <div class="sub-card">
-                  <div style="font-size:12px;color:var(--ink-3);margin-bottom:8px;">原稿：2026_技术服务协议_初稿.docx</div>
-                  <div style="font-size:13px;line-height:1.8;color:#cbd5e1;">
-                    第四条 验收与违约责任：<br />
-                    1. 双方确认验收宽限期为 <span class="diff-del">15 个工作日</span>；<br />
-                    2. 逾期交付违约金累计上限不超过合同总金额的 <span class="diff-del">5%</span>；<br />
-                    3. 核心源代码与技术档案交付后保修期为 12 个月。
-                  </div>
-                </div>
-                <div class="sub-card">
-                  <div style="font-size:12px;color:var(--ink-3);margin-bottom:8px;">修订：对方反馈修改版.pdf</div>
-                  <div style="font-size:13px;line-height:1.8;color:#edf0f7;">
-                    第四条 验收与违约责任：<br />
-                    1. 双方确认验收宽限期为 <span class="diff-add">7 个工作日</span>；<br />
-                    2. 逾期交付违约金累计上限不超过合同总金额的 <span class="diff-add">8%</span>；<br />
-                    3. 核心源代码与技术档案交付后保修期为 12 个月。
-                  </div>
-                </div>
-              </div>
-              <div class="sub-card" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-color:rgba(185,171,255,0.28);">
-                <div style="font-size:12.5px;color:#e2e8f0;"><strong style="color:#b9abff;">端侧实质差异摘要：</strong> 检测到 2 处核心商务条款收紧（宽限期缩短 8 天、违约金上限上调 3%），建议法务复核。</div>
-                <button type="button" class="replay-btn" data-wb="chat">结合原文深挖风险 →</button>
-              </div>
-            </div>
-
-            <!-- Pane 7: Knowledge Base & Graph -->
-            <div class="wb-pane" id="pane-kb">
-              <div class="kb-cards">
-                <div class="kb-card" style="border-color:rgba(129,140,248,0.4);">
-                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-                    <span style="font-weight:600;font-size:14px;">论文精读库</span>
-                    <span class="badge-ok">热监听中</span>
-                  </div>
-                  <div style="font-size:12px;color:var(--ink-3);">38 份本地 PDF · 原路径直连同步</div>
-                </div>
-                <div class="kb-card">
-                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-                    <span style="font-weight:600;font-size:14px;">法务合同档案</span>
-                    <span class="badge-ok">已索引</span>
-                  </div>
-                  <div style="font-size:12px;color:var(--ink-3);">24 份 Word / PDF · 支持条款抽取</div>
-                </div>
-                <div class="kb-card">
-                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-                    <span style="font-weight:600;font-size:14px;">技术架构白皮书</span>
-                    <span class="badge-ok">已索引</span>
-                  </div>
-                  <div style="font-size:12px;color:var(--ink-3);">19 份 Markdown · 自动生成导图</div>
-                </div>
-              </div>
-              <div class="kb-graph-box">
-                <div>
-                  <div style="font-size:14px;font-weight:600;margin-bottom:6px;">语义关系图谱 & 思维导图联动</div>
-                  <div style="font-size:12.5px;color:var(--ink-2);max-width:360px;">自动聚类跨文档隐含主题，点击任意关联节点即可一键调起原文预览或追问。</div>
-                </div>
-                <svg width="240" height="92" viewBox="0 0 240 92" fill="none" aria-hidden="true">
-                  <path d="M44 46 L116 20 M44 46 L118 72 M116 20 L196 46 M118 72 L196 46 M116 20 L118 72" stroke="rgba(185,171,255,0.45)" stroke-width="1.4"/>
-                  <circle cx="44" cy="46" r="14" fill="rgba(129,140,248,0.22)" stroke="#818cf8" stroke-width="1.5"/>
-                  <circle cx="116" cy="20" r="11" fill="rgba(54,214,126,0.22)" stroke="#36d67e" stroke-width="1.5"/>
-                  <circle cx="118" cy="72" r="11" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.65)" stroke-width="1.4"/>
-                  <circle cx="196" cy="46" r="15" fill="rgba(185,171,255,0.25)" stroke="#b9abff" stroke-width="1.5"/>
-                </svg>
-              </div>
-            </div>
-
-            <!-- Pane 8: 3D Desktop Pet "Xiao Shi" Live Animation Stage -->
-            <div class="wb-pane" id="pane-pet">
-              <div class="split-pane">
-                <div class="pet-stage-wrap">
-                  <div class="pet-drop-chip" id="petDropChip">📄 合作协议_终稿.pdf</div>
-                  <div id="petStageMount" style="width:270px;height:270px;" aria-label="文识通 3D 桌面伴侣小识动画演示"></div>
-                  <div class="pet-speech">
-                    <span id="petSpeechText">你好！把文档拖给我，或在右侧切换动作查看实时 3D 状态响应。</span>
-                    <button type="button" class="replay-btn" id="petQuickAction" style="display:none;white-space:nowrap;" data-wb="chat">打开摘要</button>
-                  </div>
-                </div>
-                <div class="sub-card" style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
-                  <div>
-                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-                      <span style="font-size:13.5px;font-weight:600;">3D 伴侣「小识」实时交互演示</span>
-                      <button type="button" class="home-btn-accent" id="petSimDropBtn">模拟拖入 PDF 文件</button>
-                    </div>
-                    <div style="display:flex;flex-direction:column;gap:7px;">
-                      <button type="button" class="pet-mood-btn is-active" data-mood="idle"><span>待机巡航 (idle)</span><span style="font-size:11px;color:var(--ink-3);">自然呼吸悬浮 · 眨眼看鼠标</span></button>
-                      <button type="button" class="pet-mood-btn" data-mood="hover"><span>挥手迎客 (hover)</span><span style="font-size:11px;color:var(--ink-3);">右手轻挥招呼 · 准备接收投递</span></button>
-                      <button type="button" class="pet-mood-btn" data-mood="excited"><span>迎物兴奋 (excited)</span><span style="font-size:11px;color:var(--ink-3);">双臂跃起接住拖入文件</span></button>
-                      <button type="button" class="pet-mood-btn" data-mood="working"><span>青光扫读 (working)</span><span style="font-size:11px;color:var(--ink-3);">面罩青色激光扫描 + 光环加速</span></button>
-                      <button type="button" class="pet-mood-btn" data-mood="happy"><span>完成欢呼 (happy)</span><span style="font-size:11px;color:var(--ink-3);">笑眼弯弯 · 弹出分发动作气泡</span></button>
-                    </div>
-                  </div>
-                  <div style="font-size:11.5px;color:var(--ink-3);">桌面常驻时亦支持全局拖拽投递、快速问答或热监听提醒。</div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Pane 9: Offline Streaming & Segmented Document Translation -->
-            <div class="wb-pane" id="pane-translate">
-              <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
-                <div class="chat-chip-row">
-                  <button type="button" class="replay-btn tr-style-btn is-active" data-tr-style="academic">学术论文</button>
-                  <button type="button" class="replay-btn tr-style-btn" data-tr-style="legal">商务合同</button>
-                  <button type="button" class="replay-btn tr-style-btn" data-tr-style="technical">技术文档</button>
-                  <span class="file-chip">术语锁定：Apple Silicon → 苹果自研芯片</span>
-                  <span class="badge-ok">保留 LaTeX 公式与排版</span>
-                </div>
-                <div class="chat-chip-row">
-                  <button type="button" class="home-btn-ghost" id="trLangDirBtn">英 → 中</button>
-                  <button type="button" class="home-btn-accent" id="replayTrBtn">重播流式翻译</button>
-                </div>
-              </div>
-              <div class="split-pane">
-                <div class="sub-card">
-                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-                    <span style="font-size:12px;color:var(--ink-3);" id="trSrcLabel">原文（英语 · 分段 #1）</span>
-                    <span class="kbd-pill">本地 MLX 离线引擎 · 0 上传</span>
-                  </div>
-                  <div id="trSrcBox" style="font-size:13px;line-height:1.78;color:#cbd5e1;">
-                    Local-first inference on Apple Silicon guarantees strict data sovereignty: sensitive manuscripts containing equations ($E = mc^2$) and hybrid RAG vectors are never transmitted to third-party servers.
-                  </div>
-                </div>
-                <div class="sub-card" style="display:flex;flex-direction:column;justify-content:space-between;gap:10px;">
-                  <div>
-                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-                      <span style="font-size:12px;color:var(--ink-3);" id="trTgtLabel">译文（简体中文 · 学术论文风格）</span>
-                      <span class="badge-ok">流式对齐完成</span>
-                    </div>
-                    <div id="trStreamBox" style="font-size:13.2px;line-height:1.78;color:#edf0f7;min-height:92px;"></div>
-                  </div>
-                  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,0.08);padding-top:9px;">
-                    <span id="trExportTip" style="font-size:11.5px;color:var(--ink-3);">支持文档分段批量翻译与逐段双语 Word 导出</span>
-                    <button type="button" class="replay-btn" id="trExportDocxBtn">导出双语对照 .docx</button>
-                  </div>
-                </div>
-              </div>
-            </div>
+            </aside>
           </div>
         </div>
-      </div>
-    </div>
       </section>
     </div>
 
     <div class="hero-runway-pad" id="heroRunwayPad" aria-hidden="true"></div>
   </div>
-
-  <!-- ══ SECTION 2.5: Real App Video Showcase Cinema ══ -->
-  <section class="section showcase-section" id="showcase">
-    <div class="container">
-      <div class="sec-head reveal">
-        <div class="sec-eyebrow">LIVE PRODUCT REEL · v0.76.0</div>
-        <h2 class="sec-title">眼见为实，六段实机录屏全览。</h2>
-        <p class="sec-sub">全部画面均来自文识通桌面端真实操作录制 —— 从 3D 丝绸拉幕换肤、小识揉雪球高抛预览，到 3D 星系知识图谱与纯离线大模型问答。</p>
-      </div>
-
-      <div class="cinema-shell reveal" style="--rd:80ms">
-        <div class="cinema-chrome">
-          <div class="cinema-chrome-left">
-            <div class="cinema-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-            <div class="cinema-title-bar" id="cinemaTitle">昼夜切换 · 3D 小识丝绸拉幕</div>
-          </div>
-          <div class="cinema-controls">
-            <button type="button" class="cinema-ctrl-btn" id="cinemaMuteBtn" title="静音 / 取消静音">静音中</button>
-            <button type="button" class="cinema-ctrl-btn" id="cinemaReplayBtn" title="从头播放">重播</button>
-            <button type="button" class="cinema-ctrl-btn" id="cinemaFsBtn" title="全屏观看">全屏</button>
-          </div>
-        </div>
-
-        <div class="cinema-viewport" id="cinemaViewport" role="button" tabindex="0" aria-label="播放或暂停当前功能展示视频">
-          <video
-            id="cinemaVideo"
-            poster="./media/theme-curtain.jpg"
-            playsinline
-            muted
-            loop
-            preload="metadata"
-          ></video>
-          <div class="cinema-play-overlay" aria-hidden="true">
-            <div class="cinema-play-circle">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" style="margin-left:3px;">
-                <path d="M8 5v14l11-7z"/>
-              </svg>
-            </div>
-          </div>
-        </div>
-
-        <div class="cinema-progress" id="cinemaProgress" title="点击跳转播放进度">
-          <div class="cinema-progress-fill" id="cinemaProgressFill"></div>
-        </div>
-
-        <div class="cinema-caption">
-          <div class="cinema-caption-desc" id="cinemaDesc">点击右上角太阳/月亮图标时，3D 桌宠「小识」抓绳踩三步至三分之一处物理摆荡，随后丝绸波浪幕布平滑落下完成昼夜主题切换。</div>
-          <div class="cinema-caption-tags" id="cinemaTags">
-            <span class="cinema-tag">3D 桌宠演出</span>
-            <span class="cinema-tag">物理单摆</span>
-            <span class="cinema-tag">丝绸双主题</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="cinema-reel-grid reveal" style="--rd:140ms" id="cinemaReelGrid">
-        <button type="button" class="reel-card is-active" data-reel="theme-curtain">
-          <div class="reel-thumb">
-            <img src="./media/theme-curtain.jpg" alt="黑夜白天切换 3D 丝绸拉幕展示" loading="lazy" />
-            <span class="reel-playing-badge">正在播放</span>
-            <span class="reel-dur">0:15</span>
-          </div>
-          <div class="reel-meta">
-            <div class="reel-name">昼夜切换 · 3D 丝绸拉幕</div>
-            <div class="reel-sub">3D 机器人踩绳摆荡拉开丝绸波浪幕布，丝滑切换明暗双模式</div>
-          </div>
-        </button>
-
-        <button type="button" class="reel-card" data-reel="camera-scan">
-          <div class="reel-thumb">
-            <img src="./media/camera-scan.jpg" alt="离线拍照扫描与小识揉雪球高抛预览展示" loading="lazy" />
-            <span class="reel-playing-badge">正在播放</span>
-            <span class="reel-dur">0:17</span>
-          </div>
-          <div class="reel-meta">
-            <div class="reel-name">拍照扫描 · 揉雪球高抛预览</div>
-            <div class="reel-sub">自动透视拉直与手写 OCR，小识把扫描图揉成雪球高抛展开预览</div>
-          </div>
-        </button>
-
-        <button type="button" class="reel-card" data-reel="knowledge-base">
-          <div class="reel-thumb">
-            <img src="./media/knowledge-base.jpg" alt="知识库与 3D 星系知识图谱展示" loading="lazy" />
-            <span class="reel-playing-badge">正在播放</span>
-            <span class="reel-dur">0:53</span>
-          </div>
-          <div class="reel-meta">
-            <div class="reel-name">知识库中枢 · 3D 星系图谱</div>
-            <div class="reel-sub">WebGL 3D 语义星系旋转聚焦、混合向量检索与原目录热监听</div>
-          </div>
-        </button>
-
-        <button type="button" class="reel-card" data-reel="format-convert">
-          <div class="reel-thumb">
-            <img src="./media/format-convert.jpg" alt="格式转换中心 3D 棱镜互转展示" loading="lazy" />
-            <span class="reel-playing-badge">正在播放</span>
-            <span class="reel-dur">0:21</span>
-          </div>
-          <div class="reel-meta">
-            <div class="reel-name">格式转换 · 3D 棱镜保真互转</div>
-            <div class="reel-sub">40+ 格式纯离线互转，PDF ⇄ Word 版面重建与棱镜扫描动效</div>
-          </div>
-        </button>
-
-        <button type="button" class="reel-card" data-reel="ai-chat">
-          <div class="reel-thumb">
-            <img src="./media/ai-chat.jpg" alt="智能问答离线大模型流式推理展示" loading="lazy" />
-            <span class="reel-playing-badge">正在播放</span>
-            <span class="reel-dur">0:38</span>
-          </div>
-          <div class="reel-meta">
-            <div class="reel-name">智能问答 · 本地流式推理</div>
-            <div class="reel-sub">端侧 Qwen3 离线问答、3D 切片汇聚检索与引文扉页溯源</div>
-          </div>
-        </button>
-
-        <button type="button" class="reel-card" data-reel="tools-hub">
-          <div class="reel-thumb">
-            <img src="./media/tools-hub.jpg" alt="OCR 与效率工具箱 3D 翻转卡片展示" loading="lazy" />
-            <span class="reel-playing-badge">正在播放</span>
-            <span class="reel-dur">0:15</span>
-          </div>
-          <div class="reel-meta">
-            <div class="reel-name">效率工具箱 · 3D 翻转卡片</div>
-            <div class="reel-sub">截图 OCR、发票核验、图片转 Excel、PDF 3D 物理拆分合并水印</div>
-          </div>
-        </button>
-      </div>
-    </div>
-  </section>
 
   <!-- ══ SECTION 3: 4-Card Asymmetric Smoked-Glass Bento Grid ══ -->
   <section class="section" id="features">
@@ -2620,7 +2256,7 @@
             <div style="display:flex;flex-direction:column;gap:5px;">
               <span style="color:#fff;font-weight:500;">实时 3D 动画伴侣 · 拖入文件即时解析</span>
               <span style="font-size:12px;color:var(--ink-3);">访达原路径关联 · 保存即增量重建向量</span>
-              <button type="button" class="replay-btn" id="jumpPetDemoBtn" style="align-self:flex-start;margin-top:2px;">在工作台体验完整 3D 桌宠 →</button>
+              <button type="button" class="replay-btn" id="jumpPetDemoBtn" style="align-self:flex-start;margin-top:2px;">观看 3D 小识丝绸拉幕实录 →</button>
             </div>
             <div id="bentoPetMount" style="width:110px;height:110px;flex-shrink:0;" aria-label="小识 3D 实时预览动画"></div>
           </div>
@@ -2861,7 +2497,7 @@
     const floatingNav = document.getElementById("floatingNav");
     const heroStage = document.getElementById("hero");
     const heroGlassLayer = document.getElementById("heroGlassLayer");
-    const workbenchEl = document.getElementById("workbench");
+    const workbenchEl = document.getElementById("showcase");
     const wbReveal = document.getElementById("wbReveal");
     const heroRunwayPad = document.getElementById("heroRunwayPad");
     const scrollCueEl = document.getElementById("scrollCue");
@@ -2941,7 +2577,7 @@
     function scrollToSection(sel) {
       if (sel === "#hero") {
         scrollToHero(1450);
-      } else if (sel === "#workbench") {
+      } else if (sel === "#showcase" || sel === "#workbench") {
         scrollToWorkbench(1650);
       } else {
         const target = document.querySelector(sel);
@@ -3351,9 +2987,7 @@
       };
     }
 
-    let petStageCtrl = null;
     try {
-      petStageCtrl = mountXiaoShiPet(document.getElementById("petStageMount"), { size: 270, autoDemo: false, initialActive: false });
       mountXiaoShiPet(document.getElementById("bentoPetMount"), { size: 110, autoDemo: true, initialActive: true });
     } catch (e) { console.warn("Pet 3D fallback:", e); }
 
@@ -3366,7 +3000,6 @@
     };
 
     function setPetMoodUI(m, showQuickAction = false) {
-      petStageCtrl?.setMood(m);
       document.querySelectorAll(".pet-mood-btn").forEach((b) => b.classList.toggle("is-active", b.dataset.mood === m));
       const sp = document.getElementById("petSpeechText");
       if (sp && PET_SPEECH[m]) sp.textContent = PET_SPEECH[m];
@@ -3398,7 +3031,6 @@
       document.querySelectorAll(".wb-pane").forEach((p) => {
         p.classList.toggle("is-active", p.id === `pane-${key}`);
       });
-      petStageCtrl?.setActive(key === "pet");
       if (key === "chat") playWorkbenchStream();
       if (key === "translate") playTranslateStream();
     }
@@ -3509,8 +3141,8 @@
     });
     document.getElementById("replayChatBtn")?.addEventListener("click", playWorkbenchStream);
     document.getElementById("jumpPetDemoBtn")?.addEventListener("click", () => {
-      switchWorkbenchTab("pet");
-      scrollToWorkbench(1100);
+      selectReel("theme-curtain", true);
+      scrollToWorkbench(950);
     });
 
     // OCR Language Toggle
@@ -3721,18 +3353,25 @@
     const cinemaTags = document.getElementById("cinemaTags");
     const cinemaProgress = document.getElementById("cinemaProgress");
     const cinemaProgressFill = document.getElementById("cinemaProgressFill");
-    const cinemaMuteBtn = document.getElementById("cinemaMuteBtn");
+    const cinemaPrevBtn = document.getElementById("cinemaPrevBtn");
+    const cinemaNextBtn = document.getElementById("cinemaNextBtn");
+    const cinemaAutoBtn = document.getElementById("cinemaAutoBtn");
     const cinemaReplayBtn = document.getElementById("cinemaReplayBtn");
     const cinemaFsBtn = document.getElementById("cinemaFsBtn");
-    const reelButtons = Array.from(document.querySelectorAll(".reel-card[data-reel]"));
+    const cinemaIndexPill = document.getElementById("cinemaIndexPill");
+    const reelButtons = Array.from(document.querySelectorAll(".reel-item[data-reel]"));
     let activeReelKey = "theme-curtain";
     let cinemaLoadedOnce = false;
+    let autoNext = true;
 
     function selectReel(key, autoPlay = true) {
       const item = REEL_DATA[key];
       if (!item || !cinemaVideo) return;
       activeReelKey = key;
       cinemaLoadedOnce = true;
+
+      const idx = REEL_ORDER.indexOf(key);
+      if (cinemaIndexPill) cinemaIndexPill.textContent = `${idx + 1} / ${REEL_ORDER.length}`;
 
       reelButtons.forEach((btn) => {
         btn.classList.toggle("is-active", btn.getAttribute("data-reel") === key);
@@ -3744,6 +3383,8 @@
       }
       if (cinemaProgressFill) cinemaProgressFill.style.width = "0%";
 
+      cinemaVideo.muted = true;
+      cinemaVideo.loop = !autoNext;
       cinemaVideo.poster = item.poster;
       if (cinemaVideo.getAttribute("src") !== item.src) {
         cinemaVideo.setAttribute("src", item.src);
@@ -3759,6 +3400,12 @@
           p.catch(() => cinemaViewport?.classList.add("is-paused"));
         }
       }
+    }
+
+    function stepReel(delta) {
+      const curIdx = REEL_ORDER.indexOf(activeReelKey);
+      const nextIdx = (curIdx + delta + REEL_ORDER.length) % REEL_ORDER.length;
+      selectReel(REEL_ORDER[nextIdx], true);
     }
 
     reelButtons.forEach((btn) => {
@@ -3786,11 +3433,12 @@
         if (e.key === " " || e.key === "Enter") {
           e.preventDefault();
           togglePlay();
-        } else if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+        } else if (e.key === "ArrowRight") {
           e.preventDefault();
-          const curIdx = REEL_ORDER.indexOf(activeReelKey);
-          const nextIdx = (curIdx + (e.key === "ArrowRight" ? 1 : -1) + REEL_ORDER.length) % REEL_ORDER.length;
-          selectReel(REEL_ORDER[nextIdx], true);
+          stepReel(1);
+        } else if (e.key === "ArrowLeft") {
+          e.preventDefault();
+          stepReel(-1);
         }
       });
 
@@ -3800,6 +3448,9 @@
       });
       cinemaVideo.addEventListener("pause", () => {
         cinemaViewport.classList.add("is-paused");
+      });
+      cinemaVideo.addEventListener("ended", () => {
+        if (autoNext) stepReel(1);
       });
       cinemaVideo.addEventListener("timeupdate", () => {
         if (cinemaProgressFill && cinemaVideo.duration > 0) {
@@ -3814,9 +3465,13 @@
         cinemaVideo.currentTime = ratio * cinemaVideo.duration;
       });
 
-      cinemaMuteBtn?.addEventListener("click", () => {
-        cinemaVideo.muted = !cinemaVideo.muted;
-        cinemaMuteBtn.textContent = cinemaVideo.muted ? "静音中" : "已开启声音";
+      cinemaPrevBtn?.addEventListener("click", () => stepReel(-1));
+      cinemaNextBtn?.addEventListener("click", () => stepReel(1));
+      cinemaAutoBtn?.addEventListener("click", () => {
+        autoNext = !autoNext;
+        cinemaVideo.loop = !autoNext;
+        cinemaAutoBtn.textContent = autoNext ? "连播：开" : "连播：关";
+        cinemaAutoBtn.classList.toggle("is-on", autoNext);
       });
       cinemaReplayBtn?.addEventListener("click", () => {
         if (!cinemaLoadedOnce) selectReel(activeReelKey, true);
@@ -3830,12 +3485,12 @@
         else if (cinemaVideo.webkitEnterFullscreen) cinemaVideo.webkitEnterFullscreen();
       });
 
-      // 仅当影院板块滚动进入视口时按需懒加载当前首片，避免首屏抢带宽
+      // 当页面无 WebGL 或直接滚动到影院区域时按需懒加载首片
       const showcaseEl = document.getElementById("showcase");
       if (showcaseEl && "IntersectionObserver" in window) {
         const io = new IntersectionObserver(
           ([entry]) => {
-            if (entry.isIntersecting && !cinemaLoadedOnce) {
+            if (entry.isIntersecting && !cinemaLoadedOnce && (!heroWebGLActive || smoothP > 0.65)) {
               selectReel(activeReelKey, true);
               io.disconnect();
             }
@@ -4085,7 +3740,7 @@
         if (!isPortrait) {
           ctx.font = `500 ${Math.max(12, Math.round(13.5 * S))}px "Inter", "PingFang SC", sans-serif`;
           ctx.textAlign = "center";
-          const links = ["交互工作台", "核心能力", "隐私架构", "使用场景", "常见问题"];
+          const links = ["实机演示", "核心能力", "隐私架构", "使用场景", "常见问题"];
           const linkStep = Math.max(88, Math.min(132, 146 * S));
           const midX = blockW * 0.485;
           links.forEach((label, i) => {
@@ -4432,7 +4087,7 @@
       btnPrimary?.addEventListener("click", openDlModal);
 
       [
-        ["btnNavWb", "#workbench"],
+        ["btnNavWb", "#showcase"],
         ["btnNavFeat", "#features"],
         ["btnNavPriv", "#privacy"],
         ["btnNavFlow", "#workflows"],
@@ -4506,6 +4161,7 @@
           wbReveal.style.opacity = wbEase.toFixed(3);
           wbReveal.style.transform = `translate3d(0, ${((1 - wbEase) * 28).toFixed(1)}px, 0) scale(${(0.945 + wbEase * 0.055).toFixed(4)})`;
           wbReveal.classList.toggle("is-interactive", smoothP > 0.82);
+          if (smoothP > 0.72 && !cinemaLoadedOnce) selectReel(activeReelKey, true);
         }
 
         // Top floating nav & scroll cue transitions
