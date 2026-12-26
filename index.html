@@ -1199,11 +1199,383 @@
     }
 
     .cta-spotlight {
-      padding: 54px 32px;
+      position: relative;
+      overflow: hidden;
+      padding: 60px 32px;
       text-align: center;
+      border-color: rgba(185, 171, 255, 0.2);
       background:
-        radial-gradient(600px circle at 50% 0%, rgba(185, 171, 255, 0.14), transparent 72%),
-        linear-gradient(155deg, rgba(24, 27, 38, 0.85), rgba(11, 13, 19, 0.96));
+        radial-gradient(640px circle at 50% 0%, rgba(129, 140, 248, 0.22), transparent 70%),
+        radial-gradient(520px circle at 85% 100%, rgba(54, 214, 126, 0.14), transparent 65%),
+        linear-gradient(155deg, rgba(22, 26, 40, 0.9), rgba(9, 11, 18, 0.98));
+      box-shadow: 0 28px 80px -30px rgba(79, 70, 229, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    .ver-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(54, 214, 126, 0.34);
+      background: rgba(54, 214, 126, 0.1);
+      color: #6ee7b7;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      margin-bottom: 18px;
+    }
+
+    .ver-pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #36d67e;
+      box-shadow: 0 0 10px rgba(54, 214, 126, 0.9);
+      animation: verPulse 2.2s ease-in-out infinite;
+    }
+
+    @keyframes verPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.82); }
+    }
+
+    .cta-highlights {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: -10px auto 26px;
+      max-width: 780px;
+    }
+
+    .cta-chip {
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    /* ── Section 2.5: Cinema Video Showcase ── */
+    .showcase-section {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .showcase-section::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(760px circle at 22% 24%, rgba(99, 102, 241, 0.14), transparent 62%),
+        radial-gradient(640px circle at 82% 72%, rgba(56, 189, 248, 0.1), transparent 60%);
+    }
+
+    .cinema-shell {
+      position: relative;
+      border-radius: 22px;
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      background: linear-gradient(160deg, rgba(19, 23, 35, 0.92), rgba(9, 11, 18, 0.96));
+      box-shadow:
+        0 34px 90px -28px rgba(0, 0, 0, 0.78),
+        0 0 0 1px rgba(129, 140, 248, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+    }
+
+    .cinema-chrome {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.025);
+    }
+
+    .cinema-chrome-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .cinema-dots {
+      display: inline-flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .cinema-dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .cinema-dots span:nth-child(1) { background: #ff5f57; }
+    .cinema-dots span:nth-child(2) { background: #febc2e; }
+    .cinema-dots span:nth-child(3) { background: #28c840; }
+
+    .cinema-title-bar {
+      font-size: 13px;
+      font-weight: 500;
+      color: #f4f5f8;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .cinema-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .cinema-ctrl-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 28px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.05);
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 11.5px;
+      cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    }
+
+    .cinema-ctrl-btn:hover {
+      background: rgba(129, 140, 248, 0.2);
+      border-color: rgba(185, 171, 255, 0.45);
+      color: #ffffff;
+    }
+
+    .cinema-viewport {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 2880 / 1654;
+      background: #060810;
+      cursor: pointer;
+      overflow: hidden;
+    }
+
+    .cinema-viewport video {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      background: #060810;
+      transition: opacity 0.28s ease;
+    }
+
+    .cinema-play-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at center, rgba(4, 5, 8, 0.18), rgba(4, 5, 8, 0.48));
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+
+    .cinema-viewport.is-paused .cinema-play-overlay,
+    .cinema-viewport:not(.has-started) .cinema-play-overlay {
+      opacity: 1;
+    }
+
+    .cinema-play-circle {
+      width: 68px;
+      height: 68px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+      color: #ffffff;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .cinema-viewport:hover .cinema-play-circle {
+      transform: scale(1.06);
+      background: rgba(129, 140, 248, 0.45);
+    }
+
+    .cinema-progress {
+      position: relative;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.08);
+      cursor: pointer;
+    }
+
+    .cinema-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #818cf8, #38bdf8, #36d67e);
+      transition: width 0.12s linear;
+    }
+
+    .cinema-caption {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .cinema-caption-desc {
+      font-size: 13.5px;
+      color: rgba(255, 255, 255, 0.78);
+      line-height: 1.55;
+      max-width: 680px;
+    }
+
+    .cinema-caption-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .cinema-tag {
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 500;
+      color: #c4b5fd;
+      background: rgba(129, 140, 248, 0.14);
+      border: 1px solid rgba(167, 139, 250, 0.28);
+    }
+
+    .cinema-reel-grid {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .reel-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      border-radius: 15px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(17, 20, 30, 0.72);
+      overflow: hidden;
+      text-align: left;
+      cursor: pointer;
+      padding: 0;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
+    }
+
+    .reel-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(185, 171, 255, 0.42);
+      box-shadow: 0 18px 36px -18px rgba(99, 102, 241, 0.45);
+    }
+
+    .reel-card.is-active {
+      border-color: rgba(129, 140, 248, 0.85);
+      background: rgba(28, 33, 52, 0.92);
+      box-shadow: 0 0 0 1px rgba(129, 140, 248, 0.45), 0 18px 40px -18px rgba(56, 189, 248, 0.42);
+    }
+
+    .reel-thumb {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 2880 / 1654;
+      background: #0a0d16;
+      overflow: hidden;
+    }
+
+    .reel-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reel-card:hover .reel-thumb img {
+      transform: scale(1.045);
+    }
+
+    .reel-dur {
+      position: absolute;
+      right: 8px;
+      bottom: 8px;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: rgba(4, 6, 12, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: 10.5px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: #f8fafc;
+    }
+
+    .reel-playing-badge {
+      position: absolute;
+      left: 8px;
+      top: 8px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(54, 214, 126, 0.9);
+      color: #04130b;
+      font-size: 10px;
+      font-weight: 700;
+      opacity: 0;
+      transform: translateY(-4px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .reel-card.is-active .reel-playing-badge {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reel-meta {
+      padding: 11px 13px 13px;
+    }
+
+    .reel-name {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #f4f5f8;
+      margin-bottom: 3px;
+    }
+
+    .reel-sub {
+      font-size: 11.8px;
+      color: rgba(255, 255, 255, 0.56);
+      line-height: 1.45;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    @media (max-width: 960px) {
+      .cinema-reel-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 600px) {
+      .cinema-reel-grid { grid-template-columns: 1fr; }
+      .cinema-chrome { flex-wrap: wrap; }
     }
 
     .cta-title {
@@ -1478,12 +1850,13 @@
     </a>
     <nav class="fnav-links">
       <a href="#workbench">交互工作台</a>
+      <a href="#showcase">实机演示</a>
       <a href="#features">核心能力</a>
       <a href="#privacy">隐私架构</a>
       <a href="#workflows">使用场景</a>
       <a href="#faq">常见问题</a>
     </nav>
-    <button type="button" class="fnav-cta" data-open-download>下载桌面版</button>
+    <button type="button" class="fnav-cta" data-open-download>下载 v0.76.0</button>
   </header>
 
   <!-- ══ SECTION 1 & 2: Scroll-Driven 3D Optical Glass Shatter -> Workbench ══ -->
@@ -2048,6 +2421,136 @@
     <div class="hero-runway-pad" id="heroRunwayPad" aria-hidden="true"></div>
   </div>
 
+  <!-- ══ SECTION 2.5: Real App Video Showcase Cinema ══ -->
+  <section class="section showcase-section" id="showcase">
+    <div class="container">
+      <div class="sec-head reveal">
+        <div class="sec-eyebrow">LIVE PRODUCT REEL · v0.76.0</div>
+        <h2 class="sec-title">眼见为实，六段实机录屏全览。</h2>
+        <p class="sec-sub">全部画面均来自文识通桌面端真实操作录制 —— 从 3D 丝绸拉幕换肤、小识揉雪球高抛预览，到 3D 星系知识图谱与纯离线大模型问答。</p>
+      </div>
+
+      <div class="cinema-shell reveal" style="--rd:80ms">
+        <div class="cinema-chrome">
+          <div class="cinema-chrome-left">
+            <div class="cinema-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+            <div class="cinema-title-bar" id="cinemaTitle">昼夜切换 · 3D 小识丝绸拉幕</div>
+          </div>
+          <div class="cinema-controls">
+            <button type="button" class="cinema-ctrl-btn" id="cinemaMuteBtn" title="静音 / 取消静音">静音中</button>
+            <button type="button" class="cinema-ctrl-btn" id="cinemaReplayBtn" title="从头播放">重播</button>
+            <button type="button" class="cinema-ctrl-btn" id="cinemaFsBtn" title="全屏观看">全屏</button>
+          </div>
+        </div>
+
+        <div class="cinema-viewport" id="cinemaViewport" role="button" tabindex="0" aria-label="播放或暂停当前功能展示视频">
+          <video
+            id="cinemaVideo"
+            poster="./media/theme-curtain.jpg"
+            playsinline
+            muted
+            loop
+            preload="metadata"
+          ></video>
+          <div class="cinema-play-overlay" aria-hidden="true">
+            <div class="cinema-play-circle">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" style="margin-left:3px;">
+                <path d="M8 5v14l11-7z"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="cinema-progress" id="cinemaProgress" title="点击跳转播放进度">
+          <div class="cinema-progress-fill" id="cinemaProgressFill"></div>
+        </div>
+
+        <div class="cinema-caption">
+          <div class="cinema-caption-desc" id="cinemaDesc">点击右上角太阳/月亮图标时，3D 桌宠「小识」抓绳踩三步至三分之一处物理摆荡，随后丝绸波浪幕布平滑落下完成昼夜主题切换。</div>
+          <div class="cinema-caption-tags" id="cinemaTags">
+            <span class="cinema-tag">3D 桌宠演出</span>
+            <span class="cinema-tag">物理单摆</span>
+            <span class="cinema-tag">丝绸双主题</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="cinema-reel-grid reveal" style="--rd:140ms" id="cinemaReelGrid">
+        <button type="button" class="reel-card is-active" data-reel="theme-curtain">
+          <div class="reel-thumb">
+            <img src="./media/theme-curtain.jpg" alt="黑夜白天切换 3D 丝绸拉幕展示" loading="lazy" />
+            <span class="reel-playing-badge">正在播放</span>
+            <span class="reel-dur">0:15</span>
+          </div>
+          <div class="reel-meta">
+            <div class="reel-name">昼夜切换 · 3D 丝绸拉幕</div>
+            <div class="reel-sub">3D 机器人踩绳摆荡拉开丝绸波浪幕布，丝滑切换明暗双模式</div>
+          </div>
+        </button>
+
+        <button type="button" class="reel-card" data-reel="camera-scan">
+          <div class="reel-thumb">
+            <img src="./media/camera-scan.jpg" alt="离线拍照扫描与小识揉雪球高抛预览展示" loading="lazy" />
+            <span class="reel-playing-badge">正在播放</span>
+            <span class="reel-dur">0:17</span>
+          </div>
+          <div class="reel-meta">
+            <div class="reel-name">拍照扫描 · 揉雪球高抛预览</div>
+            <div class="reel-sub">自动透视拉直与手写 OCR，小识把扫描图揉成雪球高抛展开预览</div>
+          </div>
+        </button>
+
+        <button type="button" class="reel-card" data-reel="knowledge-base">
+          <div class="reel-thumb">
+            <img src="./media/knowledge-base.jpg" alt="知识库与 3D 星系知识图谱展示" loading="lazy" />
+            <span class="reel-playing-badge">正在播放</span>
+            <span class="reel-dur">0:53</span>
+          </div>
+          <div class="reel-meta">
+            <div class="reel-name">知识库中枢 · 3D 星系图谱</div>
+            <div class="reel-sub">WebGL 3D 语义星系旋转聚焦、混合向量检索与原目录热监听</div>
+          </div>
+        </button>
+
+        <button type="button" class="reel-card" data-reel="format-convert">
+          <div class="reel-thumb">
+            <img src="./media/format-convert.jpg" alt="格式转换中心 3D 棱镜互转展示" loading="lazy" />
+            <span class="reel-playing-badge">正在播放</span>
+            <span class="reel-dur">0:21</span>
+          </div>
+          <div class="reel-meta">
+            <div class="reel-name">格式转换 · 3D 棱镜保真互转</div>
+            <div class="reel-sub">40+ 格式纯离线互转，PDF ⇄ Word 版面重建与棱镜扫描动效</div>
+          </div>
+        </button>
+
+        <button type="button" class="reel-card" data-reel="ai-chat">
+          <div class="reel-thumb">
+            <img src="./media/ai-chat.jpg" alt="智能问答离线大模型流式推理展示" loading="lazy" />
+            <span class="reel-playing-badge">正在播放</span>
+            <span class="reel-dur">0:38</span>
+          </div>
+          <div class="reel-meta">
+            <div class="reel-name">智能问答 · 本地流式推理</div>
+            <div class="reel-sub">端侧 Qwen3 离线问答、3D 切片汇聚检索与引文扉页溯源</div>
+          </div>
+        </button>
+
+        <button type="button" class="reel-card" data-reel="tools-hub">
+          <div class="reel-thumb">
+            <img src="./media/tools-hub.jpg" alt="OCR 与效率工具箱 3D 翻转卡片展示" loading="lazy" />
+            <span class="reel-playing-badge">正在播放</span>
+            <span class="reel-dur">0:15</span>
+          </div>
+          <div class="reel-meta">
+            <div class="reel-name">效率工具箱 · 3D 翻转卡片</div>
+            <div class="reel-sub">截图 OCR、发票核验、图片转 Excel、PDF 3D 物理拆分合并水印</div>
+          </div>
+        </button>
+      </div>
+    </div>
+  </section>
+
   <!-- ══ SECTION 3: 4-Card Asymmetric Smoked-Glass Bento Grid ══ -->
   <section class="section" id="features">
     <div class="container">
@@ -2060,9 +2563,9 @@
       <div class="bento-grid">
         <article class="glass-box bento-7 reveal" style="--rd:60ms">
           <div>
-            <div class="bento-tag">01 · HYBRID RAG & MINDMAP</div>
-            <h3 class="bento-title">长文精读、精准引文与离线思维导图</h3>
-            <p class="bento-desc">融合关键词命中与语义向量召回，上百页合同与论文提问均直指原文页码。按需一键生成交互式思维导图、批量抽取结构化矩阵表或导出排版规范的汇报文档。</p>
+            <div class="bento-tag">01 · 3D GALAXY RAG & MINDMAP</div>
+            <h3 class="bento-title">3D 星系知识图谱、精准引文与离线思维导图</h3>
+            <p class="bento-desc">融合关键词与语义向量召回，文档自动汇聚为可 360° 拖拽聚焦的 WebGL 3D 星系图谱。提问触发 3D 切片汇聚并直指原文扉页溯源，一键导出导图与矩阵表。</p>
           </div>
           <div class="bento-vis">
             <span>引文精准定位原文分块 · 导出 .docx / .xlsx</span>
@@ -2077,9 +2580,9 @@
 
         <article class="glass-box bento-5 reveal" style="--rd:120ms">
           <div>
-            <div class="bento-tag">02 · VISION OCR & INVOICE</div>
-            <h3 class="bento-title">全局截图 OCR 与图片转 Excel</h3>
-            <p class="bento-desc">按下 ⌘⇧2 框选屏幕任意区域，离线识别中英混排、公式与扫描表格，自动保留合并单元格并生成标准 Excel；拖入票据还可同步核验价税合计与重号。</p>
+            <div class="bento-tag">02 · CAMERA SCAN & HANDWRITING OCR</div>
+            <h3 class="bento-title">离线拍照扫描、手写融合 OCR 与 3D 雪球预览</h3>
+            <p class="bento-desc">接入高拍仪或拖入照片即可自动透视拉直、去阴影，双引擎融合识别印刷体与手写字。生成文档时 3D 小识将图片揉成雪球高抛展开实时正文预览，另支持 ⌘⇧2 截图识字与票据核验。</p>
           </div>
           <div class="bento-vis">
             <span>macOS 原生 Vision + RapidOCR</span>
@@ -2093,9 +2596,9 @@
 
         <article class="glass-box bento-5 reveal" style="--rd:160ms">
           <div>
-            <div class="bento-tag">03 · CONVERT & DIFF</div>
-            <h3 class="bento-title">40+ 格式本地互转与跨文档对比</h3>
-            <p class="bento-desc">Word、PDF、PPTX、Excel、Markdown 与图片在本地无损批转，摆脱网页大小卡限；同时可逐段对比两份文档的增删改实质性差异并导出审校意见。</p>
+            <div class="bento-tag">03 · 3D PRISM CONVERT & PDF</div>
+            <h3 class="bento-title">40+ 格式 3D 棱镜互转与 PDF 物理工具箱</h3>
+            <p class="bento-desc">PDF、Word、PPTX、Excel、Markdown 与多图合并本地离线转换，搭配 3D 棱镜扫描变形舞台与 PDF 扇形合并/拆分/水印实时样张，以及双页书本式跨文档差异对比。</p>
           </div>
           <div class="bento-vis">
             <span>PDF ⇄ DOCX ⇄ XLSX ⇄ MD</span>
@@ -2109,9 +2612,9 @@
 
         <article class="glass-box bento-7 reveal" style="--rd:220ms">
           <div>
-            <div class="bento-tag">04 · DESKTOP PET & WATCHER</div>
-            <h3 class="bento-title">3D 桌面伴侣「小识」与目录热监听</h3>
-            <p class="bento-desc">常驻桌面的轻量 3D 伴侣可随时接住拖入的文件，一键分发至识字、摘要、转换或提问。绑定本机文件夹到知识库后，新文件自动增量入库并主动提醒。</p>
+            <div class="bento-tag">04 · 3D PET & SILK CURTAIN</div>
+            <h3 class="bento-title">3D 桌面伴侣「小识」、丝绸拉幕换肤与目录监听</h3>
+            <p class="bento-desc">开屏光球无缝化身桌面 3D 伴侣，支持浮窗快捷问答与拖入文件一键分发；切换明暗外观时更会亲自抓绳摆荡拉开丝绸波浪幕布。绑定本机目录后新文件自动增量入库。</p>
           </div>
           <div class="bento-vis" style="padding:10px 16px;">
             <div style="display:flex;flex-direction:column;gap:5px;">
@@ -2243,12 +2746,23 @@
       </div>
 
       <div class="glass-box cta-spotlight reveal" id="download" style="--rd:120ms">
+        <div class="ver-pill">
+          <span class="ver-pill-dot" aria-hidden="true"></span>
+          <span>v0.76.0 · 全链路 3D 交互正式版</span>
+        </div>
         <h2 class="cta-title">准备好把文档智能带回本机了吗？</h2>
         <p class="cta-sub">立即下载文识通桌面应用（macOS / Windows 双平台），让论文、合同与财务单据在你的电脑上安全运转。</p>
+        <div class="cta-highlights">
+          <span class="cta-chip">3D 星系知识图谱</span>
+          <span class="cta-chip">小识揉雪球高抛预览</span>
+          <span class="cta-chip">丝绸波浪昼夜拉幕</span>
+          <span class="cta-chip">手写 + 印刷双引擎 OCR</span>
+          <span class="cta-chip">国内双线直连加速</span>
+        </div>
         <div class="cta-actions">
-          <a href="https://ghfile.geekertao.top/https://github.com/1217748944/wenshitong/releases/download/v0.75.4/Wenshitong-0.75.4-macOS-arm64.dmg" data-dl-platform="mac" class="btn-primary-solid" style="display:inline-flex;align-items:center;gap:6px;">下载 macOS 版 (.dmg)</a>
-          <a href="https://ghfile.geekertao.top/https://github.com/1217748944/wenshitong/releases/download/v0.75.4/Wenshitong-0.75.4-Windows-x64-setup.exe" data-dl-platform="win" class="btn-primary-solid" style="display:inline-flex;align-items:center;gap:6px;background:var(--emerald);color:#06140c;">下载 Windows 版 (.exe)</a>
-          <button type="button" class="btn-secondary-glass" data-open-download>查看校验与安装说明</button>
+          <a href="https://ghfile.geekertao.top/https://github.com/1217748944/wenshitong/releases/download/v0.76.0/Wenshitong-0.76.0-macOS-arm64.dmg" data-dl-platform="mac" class="btn-primary-solid" style="display:inline-flex;align-items:center;gap:6px;">下载 macOS 版 (.dmg · 406 MB)</a>
+          <a href="https://ghfile.geekertao.top/https://github.com/1217748944/wenshitong/releases/download/v0.76.0/Wenshitong-0.76.0-Windows-x64-setup.exe" data-dl-platform="win" class="btn-primary-solid" style="display:inline-flex;align-items:center;gap:6px;background:var(--emerald);color:#06140c;">下载 Windows 版 (.exe · 242 MB)</a>
+          <button type="button" class="btn-secondary-glass" data-open-download>备用线路与 SHA256 校验</button>
           <a href="#hero" class="btn-secondary-glass" style="display:inline-flex;align-items:center;">回到首页 ↑</a>
         </div>
       </div>
@@ -2268,36 +2782,35 @@
       <div class="modal-head">
         <div style="display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600;" id="dlModalTitle">
           <span class="status-dot"></span>
-          <span>下载文识通桌面应用 · v0.75.4</span>
+          <span>下载文识通桌面应用 · v0.76.0</span>
         </div>
         <button type="button" class="modal-close" id="closeDlModal">关闭 Esc</button>
       </div>
       <p style="font-size:13.5px;color:var(--ink-2);line-height:1.7;">
-        提供多条国内直连加速线路与 GitHub 原链，如遇某条线路偏慢可随时切换下方备用节点。
+        已提供 2 条实测畅通的国内直连加速线路与 GitHub 原链，如遇某条线路偏慢可随时切换下方备用节点。
       </p>
 
       <div class="dl-platform-grid">
         <div class="dl-platform-card">
           <div style="display:flex;flex-direction:column;gap:8px;">
             <div class="dl-platform-badge" style="background:rgba(167,139,250,0.16);color:#c4b5fd;border:1px solid rgba(167,139,250,0.28);">
-              macOS · Apple Silicon (arm64)
+              macOS · Apple Silicon · v0.76.0 最新全 3D 版
             </div>
             <div style="font-size:16px;font-weight:600;color:#fff;">文识通 macOS 安装镜像</div>
             <div class="dl-platform-meta">
               · 格式：<code style="font-family:var(--mono);">.dmg</code>（约 406 MB · 全自包含免装 Python）<br />
-              · 原生 Apple MLX GPU 推理 · 内置 OCR/ONNX 向量 · OCR+AI 高保真转 Word<br />
-              · 兼容 M1 / M2 / M3 / M4 系列芯片
+              · 含 3D 星系图谱、丝绸拉幕换肤、小识揉雪球高抛预览、手写 OCR<br />
+              · 原生 Apple MLX GPU 加速 · 兼容 M1 / M2 / M3 / M4 系列芯片
             </div>
           </div>
           <div style="display:flex;flex-direction:column;gap:10px;">
-            <a href="https://ghfile.geekertao.top/https://github.com/1217748944/wenshitong/releases/download/v0.75.4/Wenshitong-0.75.4-macOS-arm64.dmg" data-dl-platform="mac" class="btn-primary-solid" style="display:inline-flex;justify-content:center;align-items:center;text-align:center;">
+            <a href="https://ghfile.geekertao.top/https://github.com/1217748944/wenshitong/releases/download/v0.76.0/Wenshitong-0.76.0-macOS-arm64.dmg" data-dl-platform="mac" class="btn-primary-solid" style="display:inline-flex;justify-content:center;align-items:center;text-align:center;">
               国内高速下载 (.dmg · 406 MB)
             </a>
             <div class="dl-sub-actions">
-              <a href="https://gh.ddlc.top/https://github.com/1217748944/wenshitong/releases/download/v0.75.4/Wenshitong-0.75.4-macOS-arm64.dmg" target="_blank" rel="noopener noreferrer">国内备用 2</a>
-              <a href="https://gh.dpik.top/https://github.com/1217748944/wenshitong/releases/download/v0.75.4/Wenshitong-0.75.4-macOS-arm64.dmg" target="_blank" rel="noopener noreferrer">国内备用 3</a>
-              <a href="https://github.com/1217748944/wenshitong/releases/download/v0.75.4/Wenshitong-0.75.4-macOS-arm64.dmg" target="_blank" rel="noopener noreferrer">GitHub 原链</a>
-              <button type="button" class="dl-copy-btn" data-copy-sha="f314b31746a8caeeea2483c69ce2cb9dc6a3a09c1db7e82980737dbe22e8e2b0">复制 SHA256</button>
+              <a href="https://gh-proxy.com/https://github.com/1217748944/wenshitong/releases/download/v0.76.0/Wenshitong-0.76.0-macOS-arm64.dmg" target="_blank" rel="noopener noreferrer">国内备用 2</a>
+              <a href="https://github.com/1217748944/wenshitong/releases/download/v0.76.0/Wenshitong-0.76.0-macOS-arm64.dmg" target="_blank" rel="noopener noreferrer">GitHub 原链</a>
+              <button type="button" class="dl-copy-btn" data-copy-sha="d0a6e3cc72ace573ac77bebc0d00cca4de66e20727c7f2ac0edceb1664c737b4">复制 SHA256</button>
             </div>
           </div>
         </div>
@@ -2310,18 +2823,17 @@
             <div style="font-size:16px;font-weight:600;color:#fff;">文识通 Windows 安装包</div>
             <div class="dl-platform-meta">
               · 格式：<code style="font-family:var(--mono);">.exe</code>（约 242 MB · 免装 Python）<br />
-              · 内置 RapidOCR + ONNX 向量 + Pandoc · OCR+AI 高保真转 Word<br />
-              · 魔搭国内高速源一键装 Ollama 本地模型或 API Key
+              · 内置 RapidOCR + ONNX 向量 + Pandoc · 魔搭源一键装 Ollama<br />
+              · Windows 端 3D 交互源码已同步，本版附带最新已打包 64 位安装器
             </div>
           </div>
           <div style="display:flex;flex-direction:column;gap:10px;">
-            <a href="https://ghfile.geekertao.top/https://github.com/1217748944/wenshitong/releases/download/v0.75.4/Wenshitong-0.75.4-Windows-x64-setup.exe" data-dl-platform="win" class="btn-primary-solid" style="display:inline-flex;justify-content:center;align-items:center;text-align:center;background:var(--emerald);color:#06140c;">
+            <a href="https://ghfile.geekertao.top/https://github.com/1217748944/wenshitong/releases/download/v0.76.0/Wenshitong-0.76.0-Windows-x64-setup.exe" data-dl-platform="win" class="btn-primary-solid" style="display:inline-flex;justify-content:center;align-items:center;text-align:center;background:var(--emerald);color:#06140c;">
               国内高速下载 (.exe · 242 MB)
             </a>
             <div class="dl-sub-actions">
-              <a href="https://gh.ddlc.top/https://github.com/1217748944/wenshitong/releases/download/v0.75.4/Wenshitong-0.75.4-Windows-x64-setup.exe" target="_blank" rel="noopener noreferrer">国内备用 2</a>
-              <a href="https://gh.dpik.top/https://github.com/1217748944/wenshitong/releases/download/v0.75.4/Wenshitong-0.75.4-Windows-x64-setup.exe" target="_blank" rel="noopener noreferrer">国内备用 3</a>
-              <a href="https://github.com/1217748944/wenshitong/releases/download/v0.75.4/Wenshitong-0.75.4-Windows-x64-setup.exe" target="_blank" rel="noopener noreferrer">GitHub 原链</a>
+              <a href="https://gh-proxy.com/https://github.com/1217748944/wenshitong/releases/download/v0.76.0/Wenshitong-0.76.0-Windows-x64-setup.exe" target="_blank" rel="noopener noreferrer">国内备用 2</a>
+              <a href="https://github.com/1217748944/wenshitong/releases/download/v0.76.0/Wenshitong-0.76.0-Windows-x64-setup.exe" target="_blank" rel="noopener noreferrer">GitHub 原链</a>
               <button type="button" class="dl-copy-btn" data-copy-sha="7aeceefb47b52a54cfa2e02e55dba96ab79bcccabf95e7ad4703291ff71e5381">复制 SHA256</button>
             </div>
           </div>
@@ -2332,7 +2844,7 @@
         <strong>首次打开提示：</strong>macOS 安装版如提示“无法验证开发者”，请在「系统设置 → 隐私与安全性」底部点击<strong>仍要打开</strong>；Windows 版如遇 SmartScreen 提示，点击<strong>更多信息 → 仍要运行</strong>即可。
       </div>
       <div id="dlNote" style="margin-top:12px;font-size:12.5px;color:var(--ink-3);">
-        所有安装包均附带 GitHub Release 公开校验指纹（v0.75.4），可点击卡片下方按钮核对 SHA256。
+        所有安装包均附带 GitHub Release 公开校验指纹（v0.76.0），可点击卡片下方按钮核对 SHA256。
       </div>
     </div>
   </div>
@@ -3132,8 +3644,8 @@
     const dlModal = document.getElementById("downloadModal");
     const dlNote = document.getElementById("dlNote");
     const RELEASE_ASSETS = {
-      mac: "https://github.com/1217748944/wenshitong/releases/download/v0.75.4/Wenshitong-0.75.4-macOS-arm64.dmg",
-      win: "https://github.com/1217748944/wenshitong/releases/download/v0.75.4/Wenshitong-0.75.4-Windows-x64-setup.exe",
+      mac: "https://github.com/1217748944/wenshitong/releases/download/v0.76.0/Wenshitong-0.76.0-macOS-arm64.dmg",
+      win: "https://github.com/1217748944/wenshitong/releases/download/v0.76.0/Wenshitong-0.76.0-Windows-x64-setup.exe",
     };
     const PRIMARY_MIRROR_PREFIX = "https://ghfile.geekertao.top/";
     const isCfWorkerHost = window.location.hostname.endsWith(".workers.dev");
@@ -3148,12 +3660,191 @@
         if (dlNote) {
           dlNote.textContent =
             plat === "win"
-              ? "已触发 Windows x64 自包含安装包（约 241 MB）下载；如遇当前线路较慢，可改点卡片下方「国内备用 2 / 3」或「GitHub 原链」。"
-              : "已触发 macOS Apple Silicon 全自包含安装镜像（约 404 MB）下载；如遇当前线路较慢，可改点卡片下方「国内备用 2 / 3」或「GitHub 原链」。";
+              ? "已触发 Windows x64 自包含安装包（约 242 MB）下载；如遇当前线路较慢，可改点卡片下方「国内备用 2」或「GitHub 原链」。"
+              : "已触发 macOS Apple Silicon v0.76.0 全自包含安装镜像（约 406 MB）下载；如遇当前线路较慢，可改点卡片下方「国内备用 2」或「GitHub 原链」。";
           dlNote.style.color = "#36d67e";
         }
       });
     });
+
+    /* ══ Section 2.5: Live Product Video Showcase Cinema Logic ══ */
+    const REEL_DATA = {
+      "theme-curtain": {
+        title: "昼夜切换 · 3D 小识丝绸拉幕",
+        src: "./media/theme-curtain.mp4",
+        poster: "./media/theme-curtain.jpg",
+        desc: "点击右上角太阳/月亮图标时，3D 桌宠「小识」抓绳踩三步至三分之一处物理摆荡，随后丝绸波浪幕布平滑落下完成昼夜主题切换。",
+        tags: ["3D 桌宠演出", "物理单摆", "丝绸双主题"],
+      },
+      "camera-scan": {
+        title: "离线拍照扫描 · 3D 揉雪球高抛预览",
+        src: "./media/camera-scan.mp4",
+        poster: "./media/camera-scan.jpg",
+        desc: "高拍仪或导入照片离线透视拉直、去阴影，双引擎融合识别印刷体与手写字；点击生成文档后 3D 小识将所有图片揉成纸雪球高抛展开真实预览。",
+        tags: ["透视纠偏", "手写 OCR", "3D 揉雪球预览"],
+      },
+      "knowledge-base": {
+        title: "知识库中枢 · 3D 星系知识图谱",
+        src: "./media/knowledge-base.mp4",
+        poster: "./media/knowledge-base.jpg",
+        desc: "文档自动聚成可 360° 拖拽旋转与镜头聚焦的 WebGL 3D 语义星系，搭配原目录直连监听、关键词+向量混合检索与离线思维导图。",
+        tags: ["WebGL 3D 星系", "混合向量检索", "原目录热监听"],
+      },
+      "format-convert": {
+        title: "格式转换中心 · 3D 棱镜保真互转",
+        src: "./media/format-convert.mp4",
+        poster: "./media/format-convert.jpg",
+        desc: "上传自动识别源格式，40+ 文档/表格/PPT/图片/PDF 纯本机互转与多图合拼，实时呈现 3D 棱镜扫描变形舞台与版面重建结果。",
+        tags: ["40+ 本地格式", "PDF ⇄ Word 重建", "3D 棱镜舞台"],
+      },
+      "ai-chat": {
+        title: "智能问答 · 本地大模型流式推理",
+        src: "./media/ai-chat.mp4",
+        poster: "./media/ai-chat.jpg",
+        desc: "端侧 MLX / Ollama 原生离线推理，提问触发 3D 文档切片汇聚检索微动效，回答引文支持右侧 3D 扉页折入原文溯源预览。",
+        tags: ["纯离线推理", "3D 切片汇聚", "扉页原文溯源"],
+      },
+      "tools-hub": {
+        title: "OCR 与效率工具箱 · 3D 翻转卡片",
+        src: "./media/tools-hub.mp4",
+        poster: "./media/tools-hub.jpg",
+        desc: "鼠标悬停即刻 3D 翻转预览动态功能演示，集成截图识字、发票核验、图片转 Excel、PDF 3D 物理合并/拆分/水印与跨文档双页对比。",
+        tags: ["3D 翻转卡", "PDF 物理舞台", "发票 / Excel"],
+      },
+    };
+
+    const REEL_ORDER = Object.keys(REEL_DATA);
+    const cinemaVideo = document.getElementById("cinemaVideo");
+    const cinemaViewport = document.getElementById("cinemaViewport");
+    const cinemaTitle = document.getElementById("cinemaTitle");
+    const cinemaDesc = document.getElementById("cinemaDesc");
+    const cinemaTags = document.getElementById("cinemaTags");
+    const cinemaProgress = document.getElementById("cinemaProgress");
+    const cinemaProgressFill = document.getElementById("cinemaProgressFill");
+    const cinemaMuteBtn = document.getElementById("cinemaMuteBtn");
+    const cinemaReplayBtn = document.getElementById("cinemaReplayBtn");
+    const cinemaFsBtn = document.getElementById("cinemaFsBtn");
+    const reelButtons = Array.from(document.querySelectorAll(".reel-card[data-reel]"));
+    let activeReelKey = "theme-curtain";
+    let cinemaLoadedOnce = false;
+
+    function selectReel(key, autoPlay = true) {
+      const item = REEL_DATA[key];
+      if (!item || !cinemaVideo) return;
+      activeReelKey = key;
+      cinemaLoadedOnce = true;
+
+      reelButtons.forEach((btn) => {
+        btn.classList.toggle("is-active", btn.getAttribute("data-reel") === key);
+      });
+      if (cinemaTitle) cinemaTitle.textContent = item.title;
+      if (cinemaDesc) cinemaDesc.textContent = item.desc;
+      if (cinemaTags) {
+        cinemaTags.innerHTML = item.tags.map((t) => `<span class="cinema-tag">${t}</span>`).join("");
+      }
+      if (cinemaProgressFill) cinemaProgressFill.style.width = "0%";
+
+      cinemaVideo.poster = item.poster;
+      if (cinemaVideo.getAttribute("src") !== item.src) {
+        cinemaVideo.setAttribute("src", item.src);
+        cinemaVideo.load();
+      } else {
+        cinemaVideo.currentTime = 0;
+      }
+
+      if (autoPlay) {
+        cinemaViewport?.classList.add("has-started");
+        const p = cinemaVideo.play();
+        if (p && typeof p.catch === "function") {
+          p.catch(() => cinemaViewport?.classList.add("is-paused"));
+        }
+      }
+    }
+
+    reelButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.getAttribute("data-reel");
+        if (key) selectReel(key, true);
+      });
+    });
+
+    if (cinemaVideo && cinemaViewport) {
+      const togglePlay = () => {
+        if (!cinemaLoadedOnce) {
+          selectReel(activeReelKey, true);
+          return;
+        }
+        if (cinemaVideo.paused) {
+          cinemaViewport.classList.add("has-started");
+          cinemaVideo.play().catch(() => {});
+        } else {
+          cinemaVideo.pause();
+        }
+      };
+      cinemaViewport.addEventListener("click", togglePlay);
+      cinemaViewport.addEventListener("keydown", (e) => {
+        if (e.key === " " || e.key === "Enter") {
+          e.preventDefault();
+          togglePlay();
+        } else if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+          e.preventDefault();
+          const curIdx = REEL_ORDER.indexOf(activeReelKey);
+          const nextIdx = (curIdx + (e.key === "ArrowRight" ? 1 : -1) + REEL_ORDER.length) % REEL_ORDER.length;
+          selectReel(REEL_ORDER[nextIdx], true);
+        }
+      });
+
+      cinemaVideo.addEventListener("play", () => {
+        cinemaViewport.classList.remove("is-paused");
+        cinemaViewport.classList.add("has-started");
+      });
+      cinemaVideo.addEventListener("pause", () => {
+        cinemaViewport.classList.add("is-paused");
+      });
+      cinemaVideo.addEventListener("timeupdate", () => {
+        if (cinemaProgressFill && cinemaVideo.duration > 0) {
+          cinemaProgressFill.style.width = `${(cinemaVideo.currentTime / cinemaVideo.duration) * 100}%`;
+        }
+      });
+
+      cinemaProgress?.addEventListener("click", (e) => {
+        if (!cinemaVideo.duration) return;
+        const rect = cinemaProgress.getBoundingClientRect();
+        const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+        cinemaVideo.currentTime = ratio * cinemaVideo.duration;
+      });
+
+      cinemaMuteBtn?.addEventListener("click", () => {
+        cinemaVideo.muted = !cinemaVideo.muted;
+        cinemaMuteBtn.textContent = cinemaVideo.muted ? "静音中" : "已开启声音";
+      });
+      cinemaReplayBtn?.addEventListener("click", () => {
+        if (!cinemaLoadedOnce) selectReel(activeReelKey, true);
+        else {
+          cinemaVideo.currentTime = 0;
+          cinemaVideo.play().catch(() => {});
+        }
+      });
+      cinemaFsBtn?.addEventListener("click", () => {
+        if (cinemaVideo.requestFullscreen) cinemaVideo.requestFullscreen().catch(() => {});
+        else if (cinemaVideo.webkitEnterFullscreen) cinemaVideo.webkitEnterFullscreen();
+      });
+
+      // 仅当影院板块滚动进入视口时按需懒加载当前首片，避免首屏抢带宽
+      const showcaseEl = document.getElementById("showcase");
+      if (showcaseEl && "IntersectionObserver" in window) {
+        const io = new IntersectionObserver(
+          ([entry]) => {
+            if (entry.isIntersecting && !cinemaLoadedOnce) {
+              selectReel(activeReelKey, true);
+              io.disconnect();
+            }
+          },
+          { threshold: 0.25 }
+        );
+        io.observe(showcaseEl);
+      }
+    }
 
     document.querySelectorAll("[data-copy-sha]").forEach((btn) => {
       btn.addEventListener("click", async () => {
